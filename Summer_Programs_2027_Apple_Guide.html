@@ -525,11 +525,50 @@
             .detail-label { width: auto; }
             .filter-section { position: static; }
         }
+
+        /* Top-left Breadcrumb Navigation */
+        .breadcrumb-nav {
+            max-width: 980px;
+            margin: 0 auto 16px auto;
+            padding: 0 4px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            text-align: left;
+        }
+        .breadcrumb-nav a {
+            color: #0071e3;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: opacity 0.2s ease;
+        }
+        .breadcrumb-nav a:hover {
+            text-decoration: underline;
+            opacity: 0.85;
+        }
+        .breadcrumb-sep {
+            color: #86868b;
+            font-size: 13px;
+            user-select: none;
+        }
+        .breadcrumb-current {
+            color: #86868b;
+            font-weight: 500;
+        }
     </style>
 </head>
 <body>
 
 <div class="container">
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <a href="index.html">Homepage</a>
+        <span class="breadcrumb-sep">&gt;</span>
+        <span class="breadcrumb-current">2027 Summer School List (Ivy Compass)</span>
+    </nav>
     <div class="header">
         <h1>2027 顶尖美本夏校数据库</h1>
         <p class="subtitle">整合 4 份夏校 PDF 全量数据（商科经济 · 计算机与网络安全 · 工程与机器人 · IvyCompass 2027 权威榜单），默认仅展示核心指标，点击可展开申请细节。</p>

@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Michael Yang — Project Portfolio</title>
+    <style>
+        :root {
+            --bg-color: #f5f5f7;
+            --card-bg: rgba(255, 255, 255, 0.88);
+            --text-primary: #1d1d1f;
+            --text-secondary: #6e6e73;
+            --accent-blue: #0071e3;
+            --accent-blue-hover: #0077ed;
+            --game-purple: #5856d6;
+            --edu-green: #248a3d;
+            --music-pink: #d70040;
+            --econ-orange: #c93400;
+            --border-radius-lg: 20px;
+            --border-radius-md: 14px;
+            --border-radius-sm: 10px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.55;
+            padding: 36px 20px 64px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+        }
+
+        .top-nav {
+            margin-bottom: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--accent-blue);
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            padding: 8px 14px;
+            background: #ffffff;
+            border-radius: 999px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .back-link:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        header {
+            margin-bottom: 32px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 38px;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            color: var(--text-primary);
+        }
+
+        /* Section Headings */
+        section {
+            margin-bottom: 44px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 18px;
+        }
+
+        h2 {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+
+        .section-sub {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        /* Filter Bar */
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .filter-btn {
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            background: #ffffff;
+            color: var(--text-primary);
+            padding: 7px 15px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--accent-blue);
+            color: var(--accent-blue);
+        }
+
+        .filter-btn.active {
+            background: var(--accent-blue);
+            color: #ffffff;
+            border-color: var(--accent-blue);
+        }
+
+        /* Collection Table */
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: saturate(180%) blur(20px);
+            -webkit-backdrop-filter: saturate(180%) blur(20px);
+            border-radius: var(--border-radius-lg);
+            padding: 24px;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th {
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            padding: 14px 16px;
+            border-bottom: 2px solid rgba(0, 0, 0, 0.08);
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 18px 16px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+            font-size: 14.5px;
+            vertical-align: top;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr:hover {
+            background-color: rgba(0, 113, 227, 0.02);
+        }
+
+        /* Category Badges */
+        .cat-badge {
+            display: inline-block;
+            padding: 5px 11px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            line-height: 1.2;
+            white-space: nowrap;
+        }
+
+        .cat-game {
+            background: rgba(88, 86, 214, 0.12);
+            color: var(--game-purple);
+        }
+
+        .cat-edu {
+            background: rgba(52, 199, 89, 0.14);
+            color: var(--edu-green);
+        }
+
+        .cat-music {
+            background: rgba(215, 0, 64, 0.1);
+            color: var(--music-pink);
+        }
+
+        .cat-econ {
+            background: rgba(255, 159, 10, 0.16);
+            color: var(--econ-orange);
+        }
+
+        .prog-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 3px;
+        }
+
+        .prog-subtitle {
+            font-size: 13px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .intro-text {
+            color: var(--text-primary);
+        }
+
+        .btn-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: var(--accent-blue);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 8px 14px;
+            border-radius: 999px;
+            white-space: nowrap;
+            transition: background-color 0.15s ease, transform 0.15s ease;
+        }
+
+        .btn-link:hover {
+            background: var(--accent-blue-hover);
+            transform: translateY(-1px);
+        }
+
+        .url-caption {
+            display: block;
+            font-size: 11.5px;
+            color: var(--text-secondary);
+            margin-top: 6px;
+            word-break: break-all;
+        }
+
+        .status-pill {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            background: rgba(110, 110, 115, 0.12);
+            color: var(--text-secondary);
+            white-space: nowrap;
+        }
+
+        @media (max-width: 640px) {
+            h1 {
+                font-size: 28px;
+            }
+            .card {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="top-nav">
+        <a href="index.html" class="back-link">‹ 返回主页 (Back to Overview)</a>
+    </div>
+
+    <header>
+        <h1>Michael Yang — Project Portfolio</h1>
+    </header>
+
+    <!-- Master Collection Table Section -->
+    <section>
+        <div class="section-header">
+            <div class="filter-bar">
+                <button class="filter-btn active" onclick="filterProjects('all', this)">All Projects (全部)</button>
+                <button class="filter-btn" onclick="filterProjects('Interactive Game Design', this)">Interactive Game Design</button>
+                <button class="filter-btn" onclick="filterProjects('Educational Platform', this)">Educational Platform</button>
+                <button class="filter-btn" onclick="filterProjects('Specialty & R&D', this)">Econ / Music / AI R&amp;D</button>
+            </div>
+        </div>
+
+        <div class="card table-container">
+            <table id="portfolio-table">
+                <thead>
+                    <tr>
+                        <th style="width: 20%;">Program Category<br><span style="font-weight: 400; font-size: 11.5px;">项目类别</span></th>
+                        <th style="width: 22%;">Program Name<br><span style="font-weight: 400; font-size: 11.5px;">项目名称</span></th>
+                        <th style="width: 40%;">Program Intro<br><span style="font-weight: 400; font-size: 11.5px;">项目简介</span></th>
+                        <th style="width: 18%;">Link<br><span style="font-weight: 400; font-size: 11.5px;">在线体验链接</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- 01 BattleGrid Commander -->
+                    <tr data-category="Interactive Game Design">
+                        <td>
+                            <span class="cat-badge cat-game">Interactive Game Design</span>
+                            <div style="font-size: 12px; color: var(--text-secondary); margin-top: 6px;">交互式策略游戏设计</div>
+                        </td>
+                        <td>
+                            <div class="prog-title">01. BattleGrid Commander</div>
+                            <div class="prog-subtitle">Browser-Based Strategy Game &amp; Battle Simulator</div>
+                        </td>
+                        <td>
+                            <p class="intro-text">
+                                Browser-based strategy game and combat simulator where players build armies using a resource system, deploy units across battlefields, and test tactics in Sandbox and Campaign modes.
+                            </p>
+                        </td>
+                        <td>
+                            <a href="https://xcodevoid.github.io/Battlegrid-Commander/" target="_blank" rel="noopener noreferrer" class="btn-link">Launch App ↗</a>
+                            <span class="url-caption">xcodevoid.github.io/Battlegrid-Commander/</span>
+                        </td>
+                    </tr>
+
+                    <!-- 02 Blackjack Simulator -->
+                    <tr data-category="Interactive Game Design">
+                        <td>
+                            <span class="cat-badge cat-game">Interactive Game Design</span>
+                            <div style="font-size: 12px; color: var(--text-secondary); margin-top: 6px;">概率博弈与统计模拟</div>
+                        </td>
+                        <td>
+                            <div class="prog-title">02. Blackjack Simulator</div>
+                            <div class="prog-subtitle">Probability-Based Card Game &amp; Statistical Simulation</div>
+                        </td>
+                        <td>
+                            <p class="intro-text">
+                                Browser-based card game that recreates Blackjack mechanics and automated dealer logic, allowing players to make strategic decisions based on probability and risk assessment.
+                            </p>
+                        </td>
+                        <td>
+                            <a href="https://xcodevoid.github.io/BlackJack-Simulator-Game/" target="_blank" rel="noopener noreferrer" class="btn-link">Launch App ↗</a>
+                            <span class="url-caption">xcodevoid.github.io/BlackJack-Simulator-Game/</span>
+                        </td>
+                    </tr>
+
+                    <!-- 03 Reading Like A Pro -->
+                    <tr data-category="Educational Platform">
+                        <td>
+                            <span class="cat-badge cat-edu">Educational Platform</span>
+                            <div style="font-size: 12px; color: var(--text-secondary); margin-top: 6px;">AI 助学与阅读增强平台</div>
+                        </td>
+                        <td>
+                            <div class="prog-title">03. Reading Like A Pro</div>
+                            <div class="prog-subtitle">AI-Powered Study &amp; Reading Enhancement Tool</div>
+                        </td>
+                        <td>
+                            <p class="intro-text">
+                                Web-based study application designed to improve reading efficiency, comprehension, and retention through structured reading support, active highlighting, and focus tools.
+                            </p>
+                        </td>
+                        <td>
+                            <a href="https://xcodevoid.github.io/Reading-Like-A-Pro/" target="_blank" rel="noopener noreferrer" class="btn-link">Launch App ↗</a>
+                            <span class="url-caption">xcodevoid.github.io/Reading-Like-A-Pro/</span>
+                        </td>
+                    </tr>
+
+                    <!-- 04 AP Chinese Exam Review -->
+                    <tr data-category="Educational Platform">
+                        <td>
+                            <span class="cat-badge cat-edu">Educational Platform</span>
+                            <div style="font-size: 12px; color: var(--text-secondary); margin-top: 6px;">课堂真实部署备考平台</div>
+                        </td>
+                        <td>
+                            <div class="prog-title">04. AP Chinese Exam Review</div>
+                            <div class="prog-subtitle">Unit-Based Learning Tool (Deployed In Class)</div>
+                        </td>
+                        <td>
+                            <p class="intro-text">
+                                Unit-based interactive study platform aligned with AP Chinese curriculum themes for vocabulary and reading comprehension review, deployed for classroom use at Los Altos High School.
+                            </p>
+                        </td>
+                        <td>
+                            <a href="https://xcodevoid.github.io/apchineseunit6/" target="_blank" rel="noopener noreferrer" class="btn-link">Launch App ↗</a>
+                            <span class="url-caption">xcodevoid.github.io/apchineseunit6/</span>
+                        </td>
+                    </tr>
+
+                    <!-- 05 Crack AP -->
+                    <tr data-category="Educational Platform">
+                        <td>
+                            <span class="cat-badge cat-edu">Educational Platform</span>
+                            <div style="font-size: 12px; color: var(--text-secondary); margin-top: 6px;">自适应 AP 与 SAT 备考系统</div>
+                        </td>
+                        <td>
+                            <div class="prog-title">05. Crack AP</div>
+                            <div class="prog-subtitle">Adaptive AP &amp; SAT Study Coach</div>
+                        </td>
+                        <td>
+                            <p class="intro-text">
+                                Free, local-first adaptive study coach for 25+ AP courses and the Digital SAT. Features a 5-minute concept diagnostic, concept-level mastery tracking, 5-part mistake analysis, connected concept chains, and spaced repetition review (1→3→7→14→30 days).
+                            </p>
+                        </td>
+                        <td>
+                            <a href="https://xcodevoid.github.io/Crack-AP/#/" target="_blank" rel="noopener noreferrer" class="btn-link">Launch App ↗</a>
+                            <span class="url-caption">xcodevoid.github.io/Crack-AP/#/</span>
+                        </td>
+                    </tr>
+
+                    <!-- 06 Music That Can Be Seen -->
+                    <tr data-category="Specialty & R&D">
+                        <td>
+                            <span class="cat-badge cat-music">Music Tech &amp; Accessibility</span>
+                            <div style="font-size: 12px; color: var(--text-secondary); margin-top: 6px;">无障碍视听交互科技</div>
+                        </td>
+                        <td>
+                            <div class="prog-title">06. “Music That Can Be Seen”</div>
+                            <div class="prog-subtitle">Audio-Visual Piano App for the Hearing-Impaired</div>
+                        </td>
+                        <td>
+                            <p class="intro-text">
+                                Translates piano notes into synchronized dynamic lighting and visual patterns to help hearing-impaired learners perceive music and learn piano.
+                            </p>
+                        </td>
+                        <td>
+                            <span class="status-pill">iPad / Web Prototype</span>
+                        </td>
+                    </tr>
+
+                    <!-- 07 Behavioral Econ AP Vocab & Formula Suite -->
+                    <tr data-category="Specialty & R&D">
+                        <td>
+                            <span class="cat-badge cat-econ">EdTech &amp; Behavioral Econ</span>
+                            <div style="font-size: 12px; color: var(--text-secondary); margin-top: 6px;">行为经济学×多学科工具</div>
+                        </td>
+                        <td>
+                            <div class="prog-title">07. AP Vocab (Nudge) &amp; Formula Graphing Suite</div>
+                            <div class="prog-subtitle">Behavioral Economics Habit App, Multi-Subject Formula &amp; StudentOS</div>
+                        </td>
+                        <td>
+                            <p class="intro-text">
+                                AP/SAT vocabulary platform incorporating Behavioral Economics “Nudge” mechanisms for habit retention, alongside a Multi-Subject Formula &amp; Graphing Visualization app and StudentOS.
+                            </p>
+                        </td>
+                        <td>
+                            <span class="status-pill">Active Iteration</span>
+                        </td>
+                    </tr>
+
+                    <!-- 08 Chess Strategy Analyzer -->
+                    <tr data-category="Specialty & R&D">
+                        <td>
+                            <span class="cat-badge cat-game">Strategy &amp; Data Analytics</span>
+                            <div style="font-size: 12px; color: var(--text-secondary); margin-top: 6px;">国际象棋数据复盘系统</div>
+                        </td>
+                        <td>
+                            <div class="prog-title">08. Chess Strategy Analyzer</div>
+                            <div class="prog-subtitle">Historical Match Data Review &amp; Tactical Recommendation Tool</div>
+                        </td>
+                        <td>
+                            <p class="intro-text">
+                                AI-assisted chess review tool that analyzes player and opponent match histories to identify tactical improvements.
+                            </p>
+                        </td>
+                        <td>
+                            <span class="status-pill">Internal AI Tool</span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
+
+<script>
+    function filterProjects(category, btn) {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const rows = document.querySelectorAll('#portfolio-table tbody tr');
+        rows.forEach(row => {
+            if (category === 'all' || row.getAttribute('data-category') === category) {
+                row.style.display = '';
+            } else {
+                row.style.display = 'none';
+            }
+        });
+    }
+</script>
+
+</body>
+</html>

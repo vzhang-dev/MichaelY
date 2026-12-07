@@ -224,6 +224,43 @@
             text-align: center;
             margin-bottom: 20px;
         }
+
+        /* Collapsible Calendar Styles */
+        details.calendar-card > summary.cal-header {
+            list-style: none;
+            cursor: pointer;
+            margin-bottom: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            user-select: none;
+        }
+
+        details.calendar-card > summary.cal-header::-webkit-details-marker {
+            display: none;
+        }
+
+        details.calendar-card[open] > summary.cal-header {
+            margin-bottom: 20px;
+        }
+
+        .cal-toggle-badge {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--accent-blue);
+            background: rgba(0, 113, 227, 0.1);
+            padding: 3px 10px;
+            border-radius: 12px;
+        }
+
+        details.calendar-card > summary.cal-header .cal-toggle-badge::after {
+            content: "点击展开 ▾";
+        }
+
+        details.calendar-card[open] > summary.cal-header .cal-toggle-badge::after {
+            content: "点击收起 ▴";
+        }
         
         .cal-grid {
             display: grid;
@@ -317,9 +354,11 @@
         <h2>Reminder</h2>
         <div class="reminder-card">
             <ol class="reminder-list">
-                <li>Tell James to reschedule 12.6 class</li>
+                <li>TOEFL Dec 12, 2026, print Exam Entry permit</li>
+                <li>Check on Summer School 6/12 availability</li>
+                <li>Talk to Microeconomics teacher on recommendation</li>
                 <li>SAT class</li>
-                <li>报名哥大英才计划，写文书</li>
+                <li>报名哥大英才计划（文书）</li>
             </ol>
         </div>
     </section>
@@ -352,6 +391,13 @@
     <!-- Section 2: Extracurricular Activities -->
     <section>
         <h2>课外活动</h2>
+
+        <div class="academic-group" style="margin-bottom: 24px;">
+            <h3>个人项目</h3>
+            <div class="list-card">
+                <a href="project_portfolio.html" class="list-item">Project Portfolio 个人项目作品集 (AI &amp; Web Apps)</a>
+            </div>
+        </div>
 
         <div class="academic-group" style="margin-bottom: 24px;">
             <h3>夏校/项目汇总</h3>
@@ -388,25 +434,10 @@
                         <td></td>
                     </tr>
                     <tr>
-                        <td>CNEC</td>
-                        <td><span class="badge no">否 (No)</span></td>
-                        <td>待定 (TBD)</td>
-                        <td></td>
-                    </tr>
-                    <tr>
                         <td>康莱德 (Conrad)</td>
                         <td><span class="badge yes">是 (Yes)</span></td>
                         <td>待定 (TBD)</td>
                         <td></td>
-                    </tr>
-                    <tr>
-                        <td>元培 (Yuanpei)</td>
-                        <td><span class="badge no">否 (No)</span></td>
-                        <td>12月 (Dec)</td>
-                        <td>
-                            <a href="https://rwz06e4m52t.feishu.cn/share/base/form/shrcnZDbcSyvDVqgZHPgwvt2mz5" target="_blank" class="link-text">报名链接</a><br>
-                            <a href="https://rwz06e4m52t.feishu.cn/share/base/form/shrcnhDuQFwWEvee2963JT5nhrg" target="_blank" class="link-text" style="margin-top: 4px; display: inline-block;">推荐信链接</a>
-                        </td>
                     </tr>
                     <tr>
                         <td>哥伦比亚大学全球中心2027英才计划</td>
@@ -416,7 +447,7 @@
                     </tr>
                     <tr>
                         <td>哈佛交换生项目</td>
-                        <td><span class="badge no">否 (No)</span></td>
+                        <td><span class="badge yes">是 (Yes)</span></td>
                         <td>2027年1月27日–2月3日<br>（12月6日报名截止）</td>
                         <td><a href="https://rwz06e4m52t.feishu.cn/share/base/form/shrcnXmXNmjXOk0L7NTtCvrZqPb" target="_blank" class="link-text">报名链接</a></td>
                     </tr>
@@ -439,8 +470,8 @@
     <!-- Section 4: Real Calendar -->
     <section>
         <h2>日历</h2>
-        <div class="calendar-card">
-            <div class="cal-header">11月 (November)</div>
+        <details class="calendar-card">
+            <summary class="cal-header">11月 (November) <span class="cal-toggle-badge"></span></summary>
             <div class="cal-grid">
                 <!-- Weekdays -->
                 <div class="cal-weekday">日 (Sun)</div>
@@ -546,7 +577,7 @@
                 <div class="cal-day empty"></div>
                 <div class="cal-day empty"></div>
             </div>
-        </div>
+        </details>
 
         <div class="calendar-card">
             <div class="cal-header">12月 (December)</div>
@@ -622,6 +653,89 @@
                 <div class="cal-day"><div class="cal-date">29</div></div>
                 <div class="cal-day"><div class="cal-date">30</div></div>
                 <div class="cal-day"><div class="cal-date">31</div></div>
+                <div class="cal-day empty"></div>
+                <div class="cal-day empty"></div>
+            </div>
+        </div>
+
+        <div class="calendar-card">
+            <div class="cal-header">2027年1月 (January 2027)</div>
+            <div class="cal-grid">
+                <!-- Weekdays -->
+                <div class="cal-weekday">日 (Sun)</div>
+                <div class="cal-weekday">一 (Mon)</div>
+                <div class="cal-weekday">二 (Tue)</div>
+                <div class="cal-weekday">三 (Wed)</div>
+                <div class="cal-weekday">四 (Thu)</div>
+                <div class="cal-weekday">五 (Fri)</div>
+                <div class="cal-weekday">六 (Sat)</div>
+
+                <!-- Week 1 -->
+                <div class="cal-day empty"></div>
+                <div class="cal-day empty"></div>
+                <div class="cal-day empty"></div>
+                <div class="cal-day empty"></div>
+                <div class="cal-day empty"></div>
+                <div class="cal-day"><div class="cal-date">1</div></div>
+                <div class="cal-day"><div class="cal-date">2</div></div>
+
+                <!-- Week 2 -->
+                <div class="cal-day">
+                    <div class="cal-date">3</div>
+                    <div class="cal-event course">10:00 James课</div>
+                </div>
+                <div class="cal-day"><div class="cal-date">4</div></div>
+                <div class="cal-day"><div class="cal-date">5</div></div>
+                <div class="cal-day"><div class="cal-date">6</div></div>
+                <div class="cal-day"><div class="cal-date">7</div></div>
+                <div class="cal-day"><div class="cal-date">8</div></div>
+                <div class="cal-day"><div class="cal-date">9</div></div>
+
+                <!-- Week 3 -->
+                <div class="cal-day">
+                    <div class="cal-date">10</div>
+                    <div class="cal-event course">10:00 James课</div>
+                </div>
+                <div class="cal-day"><div class="cal-date">11</div></div>
+                <div class="cal-day"><div class="cal-date">12</div></div>
+                <div class="cal-day"><div class="cal-date">13</div></div>
+                <div class="cal-day"><div class="cal-date">14</div></div>
+                <div class="cal-day"><div class="cal-date">15</div></div>
+                <div class="cal-day"><div class="cal-date">16</div></div>
+
+                <!-- Week 4 -->
+                <div class="cal-day">
+                    <div class="cal-date">17</div>
+                    <div class="cal-event course">10:00 James课</div>
+                </div>
+                <div class="cal-day"><div class="cal-date">18</div></div>
+                <div class="cal-day"><div class="cal-date">19</div></div>
+                <div class="cal-day"><div class="cal-date">20</div></div>
+                <div class="cal-day"><div class="cal-date">21</div></div>
+                <div class="cal-day"><div class="cal-date">22</div></div>
+                <div class="cal-day"><div class="cal-date">23</div></div>
+
+                <!-- Week 5 -->
+                <div class="cal-day">
+                    <div class="cal-date">24</div>
+                    <div class="cal-event course">10:00 James课</div>
+                </div>
+                <div class="cal-day"><div class="cal-date">25</div></div>
+                <div class="cal-day"><div class="cal-date">26</div></div>
+                <div class="cal-day"><div class="cal-date">27</div></div>
+                <div class="cal-day"><div class="cal-date">28</div></div>
+                <div class="cal-day"><div class="cal-date">29</div></div>
+                <div class="cal-day"><div class="cal-date">30</div></div>
+
+                <!-- Week 6 -->
+                <div class="cal-day">
+                    <div class="cal-date">31</div>
+                    <div class="cal-event course">10:00 James课</div>
+                </div>
+                <div class="cal-day empty"></div>
+                <div class="cal-day empty"></div>
+                <div class="cal-day empty"></div>
+                <div class="cal-day empty"></div>
                 <div class="cal-day empty"></div>
                 <div class="cal-day empty"></div>
             </div>

@@ -1,0 +1,12 @@
+# Private local documents & counselor/application files (never push to public GitHub)
+*.docx
+*.pages
+*.pdf
+*.numbers
+*.xlsx
+*.zip
+.DS_Store
+
+# Personal profile & application markdown drafts
+Michael_Yang_Profile.md
+Dean_List_*.md

@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Wharton Global Youth Summer Programs (2027)</title>
+<style>
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    color: #1d1d1f;
+    padding: 32px;
+    max-width: 1000px;
+    margin: 0 auto;
+    line-height: 1.5;
+    background-color: #ffffff;
+  }
+  .wg-header {
+    margin-bottom: 32px;
+    border-bottom: 2px solid #007AFF;
+    padding-bottom: 16px;
+  }
+  .wg-h1 { font-size: 28px; font-weight: 700; margin: 0 0 8px 0; color: #1d1d1f; }
+  .wg-h2 { font-size: 18px; font-weight: 400; margin: 0; color: #666; }
+  .wg-link { display: inline-block; margin-top: 12px; font-size: 14px; color: #007AFF; text-decoration: none; font-weight: 500; }
+  .wg-h3 {
+    font-size: 18px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #007AFF;
+    margin: 32px 0 16px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .wg-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .wg-card {
+    background: #f5f5f7;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #d2d2d7;
+  }
+  .wg-table-container {
+    overflow-x: auto;
+    background: #f5f5f7;
+    border-radius: 12px;
+    border: 1px solid #d2d2d7;
+  }
+  .wg-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    text-align: left;
+  }
+  .wg-table th {
+    background: #e8e8ed;
+    padding: 12px 16px;
+    font-weight: 600;
+    border-bottom: 2px solid #d2d2d7;
+    color: #1d1d1f;
+    white-space: nowrap;
+  }
+  .wg-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid #d2d2d7;
+    vertical-align: top;
+  }
+  .wg-table tr:last-child td { border-bottom: none; }
+  .wg-badge {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-right: 4px;
+  }
+  .wg-badge-inperson { background: rgba(0, 122, 255, 0.15); color: #007AFF; }
+  .wg-badge-online { background: rgba(52, 199, 89, 0.15); color: #34c759; }
+  .wg-list { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+  .wg-list li { margin-bottom: 6px; }
+  .wg-note {
+    font-size: 13px;
+    padding: 12px;
+    background: rgba(255, 149, 0, 0.1);
+    border-left: 3px solid #ff9500;
+    border-radius: 4px;
+    margin-top: 16px;
+  }
+  
+  /* Modal Styles */
+  .program-link {
+    color: #007AFF;
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-style: dotted;
+    text-underline-offset: 4px;
+    font-weight: 600;
+    transition: opacity 0.2s;
+  }
+  .program-link:hover {
+    opacity: 0.7;
+  }
+  
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(2px);
+  }
+  
+  .modal-overlay.active {
+    display: flex;
+  }
+  
+  .modal-content {
+    background: #fff;
+    padding: 32px;
+    border-radius: 16px;
+    max-width: 650px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    position: relative;
+  }
+  
+  .modal-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: #f5f5f7;
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 16px;
+    cursor: pointer;
+    font-size: 18px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #666;
+    transition: background 0.2s;
+  }
+  .modal-close:hover {
+    background: #e8e8ed;
+  }
+  
+  #modal-title {
+    margin-top: 0;
+    color: #1d1d1f;
+    font-size: 22px;
+    padding-right: 30px;
+    border-bottom: 2px solid #f5f5f7;
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+  }
+  
+  #modal-body {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #333;
+  }
+  
+  .overview-section {
+    background: rgba(0, 122, 255, 0.05);
+    padding: 16px;
+    border-radius: 8px;
+    border: 1px solid rgba(0, 122, 255, 0.1);
+    margin-bottom: 24px;
+  }
+  
+  .course-link {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 8px 16px;
+    background: #007AFF;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 500;
+    font-size: 14px;
+    transition: background 0.2s;
+  }
+  .course-link:hover {
+    background: #0056b3;
+  }
+
+  .essay-prompt {
+    background: #f9f9fb;
+    padding: 16px;
+    border-radius: 8px;
+    border-left: 4px solid #007AFF;
+    margin-bottom: 16px;
+  }
+
+  /* Top-left Breadcrumb Navigation */
+  .breadcrumb-nav {
+    margin: 0 auto 16px auto;
+    padding: 0 4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: left;
+  }
+  .breadcrumb-nav a {
+    color: #0071e3;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: opacity 0.2s ease;
+  }
+  .breadcrumb-nav a:hover {
+    text-decoration: underline;
+    opacity: 0.85;
+  }
+  .breadcrumb-sep {
+    color: #86868b;
+    font-size: 13px;
+    user-select: none;
+  }
+  .breadcrumb-current {
+    color: #86868b;
+    font-weight: 500;
+  }
+</style>
+</head>
+<body>
+
+  <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+    <a href="index.html">Homepage</a>
+    <span class="breadcrumb-sep">&gt;</span>
+    <span class="breadcrumb-current">Wharton Global Youth Summer Programs (2027)</span>
+  </nav>
+
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="essay-modal" onclick="closeModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal(event)">×</button>
+      <h2 id="modal-title">Program Name</h2>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <header class="wg-header">
+    <h1 class="wg-h1">Wharton Global Youth Summer Programs (2027)</h1>
+    <h2 class="wg-h2">Complete Application Information & Program Directory</h2>
+    <p style="margin-top: 12px; font-size: 14px; display: flex; gap: 16px;">
+      <a href="https://globalyouth.wharton.upenn.edu/application-information/" target="_blank" class="wg-link">
+        🔗 View Application Information Page
+      </a>
+      <a href="https://globalyouth.wharton.upenn.edu/wp-content/uploads/2026/10/2027-Application-Essays-Prompts.pdf" target="_blank" class="wg-link">
+        📝 View Official 2027 Essay Prompts PDF
+      </a>
+    </p>
+  </header>
+
+  <div class="wg-stack">
+    <!-- Deadlines -->
+    <div class="wg-card">
+      <h3 style="margin-top:0;" class="wg-h3">Key Deadlines</h3>
+      <div style="margin-bottom: 16px;">
+        <div style="font-size: 12px; color: #666; font-weight: 600;">PRIORITY DEADLINE</div>
+        <div style="font-size: 16px; font-weight: 600;">Jan 27, 2027 <span style="font-weight: 400; color: #666;">(5:00 pm ET)</span></div>
+        <div style="font-size: 13px; color: #555;">Decisions: March 17, 2027</div>
+      </div>
+      <div>
+        <div style="font-size: 12px; color: #666; font-weight: 600;">FINAL DEADLINE</div>
+        <div style="font-size: 16px; font-weight: 600;">Mar 19, 2027 <span style="font-weight: 400; color: #666;">(5:00 pm ET)</span></div>
+        <div style="font-size: 13px; color: #555;">Decisions: April 21, 2027</div>
+      </div>
+      <div class="wg-note">
+        <strong>Important:</strong> <i>Leadership in the Business World (LBW)</i> and <i>Management & Technology Summer Institute (M&TSI)</i> applications close entirely on <strong>Jan 27</strong>. Online programs roll after the priority deadline.
+      </div>
+    </div>
+
+    <!-- Requirements -->
+    <div class="wg-card">
+      <h3 style="margin-top:0;" class="wg-h3">Application Requirements</h3>
+      <ul class="wg-list">
+        <li><strong>Application Form & Fee:</strong> A separate application is required for each program. A $100 non-refundable fee is required (waivers available for Philadelphia public/charter students or official partner nominees).</li>
+        <li><strong>Academic Records:</strong> High school transcripts/grade reports (equivalent to grades 9-11). Must be in English and show full name/school. Acceptable: transcripts, report cards, progress reports, marksheets, narrative assessments, written evals, and student-portal screenshots. 9th-grade applicants submit the previous year's record.</li>
+        <li><strong>Teacher Recommendation:</strong> Required from a counselor, teacher, or advisor. <strong>1 required</strong> for most programs; <strong>2 required</strong> for M&TSI (requires formal letters), Moneyball Academy, Moneyball Training Camp, and Sports Business Academy. Recommenders get 7 days after the deadline to complete it.</li>
+        <li><strong>Short Essays:</strong> Click on a program name in the chart below to view the specific 2027 essay prompts. The committee prioritizes thoughtful, unique, and well-crafted responses over length. Generative AI may be used for brainstorming but not to replace your unique voice.</li>
+        <li><strong>Standardized Test Scores:</strong> Required <strong>ONLY</strong> for the M&TSI program. Accepted tests: PSAT, SAT, ACT, or Pre-ACT (unofficial PDF allowed).</li>
+        <li><strong>English Language Proficiency:</strong> International applicants must submit scores unless their school's primary instruction is in English. Minimums: TOEFL iBT 100 (or 5+ on new scale), IELTS 7, Duolingo 130.</li>
+        <li><strong>Responsibility:</strong> Applications are only reviewed once ALL materials (including recommendations and grades) are received. It is the student's responsibility to monitor the portal.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 class="wg-h3">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:8px; vertical-align: bottom;"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+    Program Comparison Chart <span style="font-size:12px; font-weight:normal; text-transform:none; color:#666; margin-left:8px;">(Click a program to view details)</span>
+  </h3>
+
+  <div class="wg-table-container">
+    <table class="wg-table">
+      <thead>
+        <tr>
+          <th>Program</th>
+          <th>Format</th>
+          <th>Eligibility (Grad Year)</th>
+          <th>Duration</th>
+          <th>2027 Dates / Sessions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><a class="program-link" onclick="openModal('Essentials of Entrepreneurship')">Essentials of Entrepreneurship</a><br><span style="color:#666; font-size:11px;">Venture creation, business dev</span></td>
+          <td><span class="wg-badge wg-badge-inperson">In-Person</span></td>
+          <td>2028; 2029; 2030</td>
+          <td>2 Weeks</td>
+          <td>S1: Jun 6-19 | S2: Jun 20-Jul 3<br>S3: Jul 11-24 | S4: Jul 25-Aug 7</td>
+        </tr>
+        <tr>
+          <td><a class="program-link" onclick="openModal('Essentials of Finance')">Essentials of Finance</a><br><span style="color:#666; font-size:11px;">Finance, accounting, investing</span></td>
+          <td><span class="wg-badge wg-badge-inperson">In-Person</span></td>
+          <td>2028; 2029; 2030</td>
+          <td>2 Weeks</td>
+          <td>S1: Jun 6-19 | S2: Jun 20-Jul 3<br>S3: Jul 11-24 | S4: Jul 25-Aug 7</td>
+        </tr>
+        <tr>
+          <td><a class="program-link" onclick="openModal('Leadership in the Business World')">Leadership in the Business World</a><br><span style="color:#666; font-size:11px;">Leadership, mgmt, strategy</span></td>
+          <td><span class="wg-badge wg-badge-inperson">In-Person</span></td>
+          <td>2028</td>
+          <td>3 Weeks</td>
+          <td>S1: Jun 6-26 | S2: Jun 27-Jul 17<br>S3: Jul 18-Aug 7</td>
+        </tr>
+        <tr>
+          <td><a class="program-link" onclick="openModal('Data Science Academy')">Data Science Academy</a><br><span style="color:#666; font-size:11px;">Data science, ML, programming</span></td>
+          <td><span class="wg-badge wg-badge-inperson">In-Person</span></td>
+          <td>2028; 2029</td>
+          <td>3 Weeks</td>
+          <td>Jun 13 - Jul 3</td>
+        </tr>
+        <tr>
+          <td><a class="program-link" onclick="openModal('Moneyball Academy')">Moneyball Academy</a><br><span style="color:#666; font-size:11px;">Sports analytics, data analysis</span></td>
+          <td><span class="wg-badge wg-badge-inperson">In-Person</span></td>
+          <td>2028; 2029</td>
+          <td>3 Weeks</td>
+          <td>Jun 27 - Jul 17</td>
+        </tr>
+        <tr>
+          <td><a class="program-link" onclick="openModal('Management & Technology Summer Institute')">Management & Technology Summer Institute</a><br><span style="color:#666; font-size:11px;">Engineering, entrepreneurship</span></td>
+          <td><span class="wg-badge wg-badge-inperson">In-Person</span></td>
+          <td>2028</td>
+          <td>3 Weeks</td>
+          <td>Jul 11 - Jul 31</td>
+        </tr>
+        <tr>
+          <td><a class="program-link" onclick="openModal('Product Design Academy')">Product Design Academy</a><br><span style="color:#666; font-size:11px;">Design thinking, prototyping</span></td>
+          <td><span class="wg-badge wg-badge-inperson">In-Person</span></td>
+          <td>2028; 2029</td>
+          <td>3 Weeks</td>
+          <td>Jun 6 - Jun 26</td>
+        </tr>
+        <tr>
+          <td><a class="program-link" onclick="openModal('AI Leadership')">AI Leadership</a><br><span style="color:#666; font-size:11px;">Artificial intelligence, innovation</span></td>
+          <td><span class="wg-badge wg-badge-inperson">In-Person</span></td>
+          <td>2028; 2029; 2030</td>
+          <td>2 Weeks</td>
+          <td>Jun 20 - Jul 3</td>
+        </tr>
+        <tr>
+          <td><a class="program-link" onclick="openModal('Innovation and Startup Culture')">Innovation and Startup Culture</a><br><span style="color:#666; font-size:11px;">Commercial/social innovation</span></td>
+          <td><span class="wg-badge wg-badge-inperson">In-Person</span></td>
+          <td>2028; 2029; 2030</td>
+          <td>2 Weeks</td>
+          <td>S1: Jun 20-Jul 3 | S2: Jul 11-24</td>
+        </tr>
+        <tr>
+          <td><a class="program-link" onclick="openModal('Future of the Business World')">Future of the Business World</a><br><span style="color:#666; font-size:11px;">Innovation, emerging tech</span></td>
+          <td><span class="wg-badge wg-badge-online">Online</span></td>
+          <td>2027; 2028; 2029; 2030</td>
+          <td>2 Weeks</td>
+          <td>S1: Jun 14-25 | S2: Jul 5-16</td>
+        </tr>
+        <tr>
+          <td><a class="program-link" onclick="openModal('Leadership in Action')">Leadership in Action</a><br><span style="color:#666; font-size:11px;">Leadership, teamwork</span></td>
+          <td><span class="wg-badge wg-badge-online">Online</span></td>
+          <td>2027; 2028; 2029; 2030</td>
+          <td>2 Weeks</td>
+          <td>S1: Jun 14-25 | S2: Jul 5-16</td>
+        </tr>
+        <tr>
+          <td><a class="program-link" onclick="openModal('Financial Decision Making')">Financial Decision Making</a><br><span style="color:#666; font-size:11px;">Finance, economics</span></td>
+          <td><span class="wg-badge wg-badge-online">Online</span></td>
+          <td>2027; 2028; 2029; 2030</td>
+          <td>2 Weeks</td>
+          <td>S1: Jun 14-25 | S2: Jul 5-16</td>
+        </tr>
+        <tr>
+          <td><a class="program-link" onclick="openModal('Moneyball: Training Camp')">Moneyball: Training Camp</a><br><span style="color:#666; font-size:11px;">Statistics, sports analytics</span></td>
+          <td><span class="wg-badge wg-badge-online">Online</span></td>
+          <td>2027; 2028; 2029; 2030</td>
+          <td>1 Week</td>
+          <td>S1: Jun 21-25 | S2: Jul 19-23</td>
+        </tr>
+        <tr>
+          <td><a class="program-link" onclick="openModal('Sports Business Academy')">Sports Business Academy</a><br><span style="color:#666; font-size:11px;">Leadership, sports marketing</span></td>
+          <td><span class="wg-badge wg-badge-online">Online</span></td>
+          <td>2028; 2029</td>
+          <td>3 Weeks</td>
+          <td>Jul 5 - Jul 23</td>
+        </tr>
+        <tr>
+          <td><a class="program-link" onclick="openModal('Moneyball FLEX')">Moneyball FLEX</a><br><span style="color:#666; font-size:11px;">Statistics, sports analytics</span></td>
+          <td><span class="wg-badge wg-badge-online">Online</span></td>
+          <td>2027; 2028; 2029; 2030</td>
+          <td>4 Weeks</td>
+          <td>Jun 20 - Jul 24</td>
+        </tr>
+        <tr>
+          <td><a class="program-link" onclick="openModal('Understanding Investing & Portfolio Management')">Understanding Investing & Portfolio Management</a><br><span style="color:#666; font-size:11px;">Personal finance, investing</span></td>
+          <td><span class="wg-badge wg-badge-online">Online</span></td>
+          <td>2027; 2028; 2029; 2030</td>
+          <td>16-18 Hrs</td>
+          <td>Rolling Admission (Self-Paced)</td>
+        </tr>
+        <tr>
+          <td><a class="program-link" onclick="openModal('Pre-Baccalaureate Program')">Pre-Baccalaureate Program</a><br><span style="color:#666; font-size:11px;">College-level coursework</span></td>
+          <td><span class="wg-badge wg-badge-online">Online</span></td>
+          <td>2028; 2029</td>
+          <td>5.5 Weeks</td>
+          <td>S1: Jun 1-Jul 8 | S2: Jul 9-Aug 13</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  
+  <div style="margin-top: 24px;">
+    <h3 class="wg-h3" style="margin-top:0; margin-bottom: 8px;">Tips, Policies & Reminders</h3>
+    <ul class="wg-list">
+      <li><strong>Apply Early:</strong> Submit by the priority deadline for the best chance of admission into preferred dates. International applicants are strongly encouraged to apply early for visa processing.</li>
+      <li><strong>One Application Per Program:</strong> You cannot submit a second application to the same program during the final round if you applied in the priority round.</li>
+      <li><strong>Space is Limited:</strong> Final deadline applications are reviewed only if space remains. Once full, applications are no longer reviewed.</li>
+      <li><strong>AI Tool Policy:</strong> ChatGPT/GenAI may be used ethically to brainstorm, but do not submit AI-generated content as your own. Plagiarism results in denial.</li>
+    </ul>
+  </div>
+
+  <script>
+    const programData = {
+      "Essentials of Entrepreneurship": {
+        "overview": "With a two-week schedule filled with lectures, recitations, and activities, students will walk away from the Essentials of Entrepreneurship program with a better understanding of how to design a creative and useful product from scratch and what it takes to truly be an entrepreneur.",
+        "link": "https://globalyouth.wharton.upenn.edu/programs-courses/essentials-of-entrepreneurship/",
+        "prompts": [
+          "Tell us what we should know about you beyond your application. What has shaped your interests and goals, and why are you a strong fit for this program? (Written: 150-300 words OR Video: up to 60 seconds)",
+          "What cause are you passionate about, and how would you address it through entrepreneurship? (150-200 words)"
+        ]
+      },
+      "Essentials of Finance": {
+        "overview": "Essentials of Finance provides an introduction to the theory, the methods and the concerns of the world of finance. Learn about the fundamentals of both personal and corporate finance. Delve into the topics such as the time value of money, the trade-off between risk and return, equities and corporate accounting.",
+        "link": "https://globalyouth.wharton.upenn.edu/programs-courses/essentials-of-finance/",
+        "prompts": [
+          "Tell us what we should know about you beyond your application. What has shaped your interests and goals, and why are you a strong fit for this program? (Written: 150-300 words OR Video: up to 60 seconds)",
+          "Imagine you have received $1,000 that you can either spend, save, or invest. How would you decide what to do with the money, and what factors would influence your decision? (150-200 words)"
+        ]
+      },
+      "Leadership in the Business World": {
+        "overview": "Designed to provide students with a glimpse of Wharton's undergraduate curriculum, LBW offers opportunities to learn about leadership in 21st century organizations through a dynamic and rigorous mix of classes with Wharton professors and business leaders, real-time business simulations, and team-building activities.",
+        "link": "https://globalyouth.wharton.upenn.edu/programs-courses/leadership-in-the-business-world/",
+        "prompts": [
+          "Tell us what we should know about you beyond your application. What has shaped your interests and goals, and why are you a strong fit for this program? (Written: 150-300 words OR Video: up to 60 seconds)",
+          "VIDEO SUBMISSION OR WRITTEN SUPPLEMENT: In a 90-second video or a written statement of 300 words or less, tell us about a leadership experience that has had a meaningful impact on you. What challenges did you face, what did you learn about yourself as a leader, and how has that experience shaped the way you lead today?"
+        ]
+      },
+      "Data Science Academy": {
+        "overview": "The Data Science Academy develops essential data science techniques like data visualization and data wrangling, while teaching modern machine learning methodologies — the building blocks for today's AI field.",
+        "link": "https://globalyouth.wharton.upenn.edu/programs-courses/data-science-academy/",
+        "prompts": [
+          "In 100-250 words, please describe a global issue you are most passionate about and why.",
+          "Please list and briefly explain up to three of your hobbies."
+        ]
+      },
+      "Moneyball Academy": {
+        "overview": "Explore sports analytics in the Moneyball Academy and learn how real-life professionals use computer programming, statistical thinking, and data to make deep discoveries in sports. A strong background in math and a love of sports is welcomed.",
+        "link": "https://globalyouth.wharton.upenn.edu/programs-courses/moneyball-academy/",
+        "prompts": [
+          "In 300-400 words, explain what inspires your interest in Sports Analytics and Statistics. How will you use that inspiration to make the most of your experience at Wharton Moneyball Academy?",
+          "What do you think is/where have you seen the best use of sports statistics in the past year?",
+          "Think back to a time you were watching or playing a sport or a game and had a question you couldn’t let go of. What is the question? (100-150 words)",
+          "List your top 3 favorite sports to either consume or play.",
+          "What major USA sports league do you follow most closely?"
+        ]
+      },
+      "Management & Technology Summer Institute": {
+        "overview": "The Jerome Fisher Program in Management & Technology Summer Institute (M&TSI) is a rigorous and rewarding for-credit summer program for rising high school seniors and a select number of rising high school juniors interested in exploring the integration of technological concepts and management principles.",
+        "link": "https://fisher.wharton.upenn.edu/management-technology-summer-institute/",
+        "prompts": [
+          "In 500 words or less, describe a problem you solved using your technical and/or business creativity and skills.",
+          "VIDEO SUBMISSION OR WRITTEN SUPPLEMENT: Please record a 90-second video of yourself sharing any additional comments you might have. Feel free to speak about yourself, your application, your interest in M&TSI, or anything you feel will help us get to know you better. Provide the URL of your video within your application. If submitting a video supplement is not possible, you may submit a 500-word written statement as a substitute."
+        ]
+      },
+      "Product Design Academy": {
+        "overview": "Wharton's Product Design Academy is a three-week deep dive into design thinking and product development. Through this studio-based program, students will identify customer needs, generate product concepts, prototype, and design a physical product for showcase.",
+        "link": "https://globalyouth.wharton.upenn.edu/programs-courses/product-design-academy/",
+        "prompts": [
+          "Tell us what we should know about you beyond your application. What has shaped your interests and goals, and why are you a strong fit for this program? (Written: 150-300 words OR Video: up to 60 seconds)",
+          "Choose a product that most people might overlook, but you think deserves more attention, whether for its oddness, brilliance, or both. What makes its design interesting? (150-200 words)"
+        ]
+      },
+      "AI Leadership": {
+        "overview": "The AI Leadership program puts students at the frontier of the transformational technology of artificial intelligence, focused on its impacts on business and society. During the nine-day program, students will engage directly with AI and GenAI tools.",
+        "link": "https://globalyouth.wharton.upenn.edu/programs-courses/ai-leadership/",
+        "prompts": [
+          "Tell us what we should know about you beyond your application. What has shaped your interests and goals, and why are you a strong fit for this program? (Written: 150-300 words OR Video: up to 60 seconds)",
+          "What is a real challenge or risk you see in the use of generative AI? Why is it important to address, and how would you approach it? (150-200 words)"
+        ]
+      },
+      "Innovation and Startup Culture": {
+        "overview": "For students who love asking “why?” and \"how might we?\", Wharton’s Innovation and Startup Culture program is a two-week deep dive into the world of ideas, exploration, and commercial and social innovation.",
+        "link": "https://globalyouth.wharton.upenn.edu/programs-courses/innovation-and-startup-culture/",
+        "prompts": [
+          "Tell us what we should know about you beyond your application. What has shaped your interests and goals, and why are you a strong fit for this program? (Written: 150-300 words OR Video: up to 60 seconds)",
+          "Identify a product, business model, or system that feels inefficient or outdated. What would you change, and why? (150-200 words)"
+        ]
+      },
+      "Future of the Business World": {
+        "overview": "Led by Wharton faculty, Future of the Business World introduces the foundations of a Wharton education. Explore real-time business themes and engage with big questions through group work, project-based learning, business simulations, and more.",
+        "link": "https://globalyouth.wharton.upenn.edu/programs-courses/future-of-the-business-world/",
+        "prompts": [
+          "Some of today’s most successful businesses prioritize people over profits. Share an example of a real company or service that you believe truly meets human needs. What makes its approach meaningful to you? (150-200 words)"
+        ]
+      },
+      "Leadership in Action": {
+        "overview": "Get an introduction to undergraduate business education in Essentials of Leadership (Now Leadership in Action). Develop outstanding leadership, teamwork, and communication skills with Wharton faculty, guest speakers, and peers around the world.",
+        "link": "https://globalyouth.wharton.upenn.edu/programs-courses/leadership-in-action/",
+        "prompts": [
+          "Leadership means different things to different people. How do you personally define leadership, and what values or qualities do you believe matter most? Use a real or personal example to illustrate how you strive to lead this way. (150-200 words)"
+        ]
+      },
+      "Financial Decision Making": {
+        "overview": "Financial Decision Making explores the basics of economics and fundamental financial principles. Students will develop a robust understanding of financial concepts and navigate the complexities of the financial world confidently.",
+        "link": "https://globalyouth.wharton.upenn.edu/programs-courses/financial-decision-making/",
+        "prompts": [
+          "Describe a time you had to make a financial decision. What factors influenced your approach, and what did you learn from the outcome? (150-200 words)"
+        ]
+      },
+      "Sports Business Academy": {
+        "overview": "In the Sports Business Academy, examine various academic disciplines as they apply to the sports industry with an overview of the business and legal aspects of various intercollegiate, Olympic, and professional sports enterprises.",
+        "link": "https://globalyouth.wharton.upenn.edu/programs-courses/sports-business-academy/",
+        "prompts": [
+          "In 300-450 words, tell us why you are interested in learning about the business of sports as a possible area for study and professional career path.",
+          "Because this is a leadership-based program, please provide an example(s) of where you have exhibited leadership outside of the classroom. Do not exceed 450 words",
+          "List your top 3 favorite sports to either consume or play."
+        ]
+      },
+      "Moneyball: Training Camp": {
+        "overview": "At the Wharton Moneyball Training Camp, learn the fundamental principles of sports statistics from Wharton Prof. Adi Wyner, guest faculty, and PhD students. Strong math skills and an interest in sports are welcomed.",
+        "link": "https://globalyouth.wharton.upenn.edu/programs-courses/moneyball-training-camp/",
+        "prompts": [
+          "In 300-400 words, explain what inspires your interest in Sports Analytics and Statistics. How will you use that inspiration to make the most of your experience in the Wharton Moneyball program?",
+          "What do you think is/where have you seen the best use of sports statistics in the past year?",
+          "List your top 3 favorite sports to either consume or play.",
+          "What major USA sports league do you follow most closely?"
+        ]
+      },
+      "Moneyball FLEX": {
+        "overview": "Moneyball Academy FLEX is a flexible, online program that introduces statistics and coding through a sports lens. Learn how to use data to make deep discoveries in sports.",
+        "link": "https://globalyouth.wharton.upenn.edu/programs-courses/moneyball-flex/",
+        "prompts": [
+          "What do you think is/where have you seen the best use of sports statistics in the past year?",
+          "List your top 3 favorite sports to either consume or play.",
+          "What major USA sports league do you follow most closely?"
+        ]
+      },
+      "Understanding Investing & Portfolio Management": {
+        "overview": "This self-paced, asynchronous course introduces high school students to the principles of investing and portfolio management. Learn core concepts like asset classes, risk/reward trade-offs, and diversification.",
+        "link": "https://globalyouth.wharton.upenn.edu/programs-courses/understanding-investing-and-portfolio-management/",
+        "prompts": [
+          "No specific short essay prompt provided in the 2027 Application Essays Prompts PDF for this self-paced course."
+        ]
+      },
+      "Pre-Baccalaureate Program": {
+        "overview": "The Pre-Baccalaureate Program is an academically intensive opportunity for exceptional high school juniors and seniors to enroll in Wharton online courses alongside undergraduate students.",
+        "link": "https://globalyouth.wharton.upenn.edu/programs-courses/pre-baccalaureate-program/",
+        "prompts": [
+          "How do you see the Wharton Pre-Baccalaureate program supporting your academic or personal goals? What do you hope to learn from it? (150-200 words)",
+          "Share a personal story that reveals who you are and how you’ve grown. How has this experience shaped your values or direction? (150-200 words)"
+        ]
+      }
+    };
+
+    function openModal(programName) {
+      const data = programData[programName];
+      document.getElementById('modal-title').innerText = programName;
+      
+      let html = "";
+      
+      if (data) {
+        html += `
+          <div class="overview-section">
+            <h4 style="margin-top:0; color:#007AFF; font-size:16px;">Program Overview</h4>
+            <p style="margin-bottom:0;">${data.overview}</p>
+            <a href="${data.link}" target="_blank" class="course-link">View Full Course Details ↗</a>
+          </div>
+        `;
+        
+        html += `<h4 style="color:#1d1d1f; margin-bottom:12px; font-size:16px;">2027 Essay Prompts</h4>`;
+        data.prompts.forEach((prompt, idx) => {
+          html += `<div class="essay-prompt"><strong>Prompt ${idx + 1}:</strong><br/>${prompt}</div>`;
+        });
+      } else {
+        html = "<p>No data found.</p>";
+      }
+      
+      document.getElementById('modal-body').innerHTML = html;
+      document.getElementById('essay-modal').classList.add('active');
+      document.body.style.overflow = "hidden"; // Prevent background scrolling
+    }
+
+    function closeModal(e) {
+      document.getElementById('essay-modal').classList.remove('active');
+      document.body.style.overflow = "auto";
+    }
+  </script>
+
+</body>
+</html>

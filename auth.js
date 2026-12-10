@@ -1,28 +1,146 @@
 /**
  * Client-Side Access Control (Apple-Style Lock Screen)
- * Protects all HTML pages on GitHub Pages using salted SHA-256 verification.
+ * Protects index.html using salted SHA-256 verification.
  */
 (function () {
+    // Only enforce password on index.html (or root path)
+    const path = decodeURIComponent(window.location.pathname || '');
+    const fileName = path.split('/').pop().toLowerCase();
+    if (fileName !== '' && fileName !== 'index.html') {
+        return;
+    }
+
     const STORAGE_KEY = 'michael_portal_auth_v1';
     const SALT = 'michael_salt_2027:';
     const VALID_HASHES = [
         'f110daff46b09b2fc7fe7e3d6cb9e595406b7fb0ccf2d0764de13a3a3f308d2a'
     ];
 
-    function isAuthorized() {
+    function getStoredToken() {
         try {
             const token = localStorage.getItem(STORAGE_KEY) || sessionStorage.getItem(STORAGE_KEY);
-            return token && VALID_HASHES.includes(token);
-        } catch (e) {
-            return false;
+            if (token) return token;
+        } catch (e) {}
+        try {
+            if (window.name && window.name.indexOf(STORAGE_KEY + '=') === 0) {
+                return window.name.slice((STORAGE_KEY + '=').length);
+            }
+        } catch (e) {}
+        return null;
+    }
+
+    function saveToken(hash, rememberDevice) {
+        try {
+            if (rememberDevice) {
+                localStorage.setItem(STORAGE_KEY, hash);
+            } else {
+                sessionStorage.setItem(STORAGE_KEY, hash);
+            }
+        } catch (e) {}
+        try {
+            window.name = STORAGE_KEY + '=' + hash;
+        } catch (e) {}
+    }
+
+    function clearToken() {
+        try {
+            localStorage.removeItem(STORAGE_KEY);
+            sessionStorage.removeItem(STORAGE_KEY);
+        } catch (e) {}
+        try {
+            if (window.name && window.name.indexOf(STORAGE_KEY + '=') === 0) {
+                window.name = '';
+            }
+        } catch (e) {}
+    }
+
+    function isAuthorized() {
+        const token = getStoredToken();
+        return Boolean(token && VALID_HASHES.includes(token));
+    }
+
+    // Pure-JS SHA-256 fallback for non-secure contexts (e.g. file://)
+    function sha256Fallback(ascii) {
+        function rightRotate(value, amount) {
+            return (value >>> amount) | (value << (32 - amount));
         }
+        const mathPow = Math.pow;
+        const maxWord = mathPow(2, 32);
+        const lengthProperty = 'length';
+        let i, j;
+        let result = '';
+        const words = [];
+        const asciiBitLength = ascii[lengthProperty] * 8;
+        let hash = sha256Fallback.h = sha256Fallback.h || [];
+        const k = sha256Fallback.k = sha256Fallback.k || [];
+        let primeCounter = k[lengthProperty];
+        const isComposite = {};
+        for (let candidate = 2; primeCounter < 64; candidate++) {
+            if (!isComposite[candidate]) {
+                for (i = 0; i < 313; i += candidate) {
+                    isComposite[i] = candidate;
+                }
+                hash[primeCounter] = (mathPow(candidate, .5) * maxWord) | 0;
+                k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
+            }
+        }
+        ascii += '\x80';
+        while (ascii[lengthProperty] % 64 - 56) ascii += '\x00';
+        for (i = 0; i < ascii[lengthProperty]; i++) {
+            j = ascii.charCodeAt(i);
+            if (j >> 8) return '';
+            words[i >> 2] |= j << ((3 - i) % 4) * 8;
+        }
+        words[words[lengthProperty]] = ((asciiBitLength / maxWord) | 0);
+        words[words[lengthProperty]] = (asciiBitLength);
+        for (j = 0; j < words[lengthProperty];) {
+            const w = words.slice(j, j += 16);
+            const oldHash = hash;
+            hash = hash.slice(0, 8);
+            for (i = 0; i < 64; i++) {
+                const i2 = i + j;
+                const w15 = w[i - 15], w2 = w[i - 2];
+                const a = hash[0], e = hash[4];
+                const temp1 = hash[7]
+                    + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25))
+                    + ((e & hash[5]) ^ ((~e) & hash[6]))
+                    + k[i]
+                    + (w[i] = (i < 16) ? w[i] : (
+                        w[i - 16]
+                        + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3))
+                        + w[i - 7]
+                        + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))
+                    ) | 0);
+                const temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22))
+                    + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+                hash = [(temp1 + temp2) | 0].concat(hash);
+                hash[4] = (hash[4] + temp1) | 0;
+            }
+            for (i = 0; i < 8; i++) {
+                hash[i] = (hash[i] + oldHash[i]) | 0;
+            }
+        }
+        for (i = 0; i < 8; i++) {
+            for (j = 3; j + 1; j--) {
+                const b = (hash[i] >> (j * 8)) & 255;
+                result += ((b < 16) ? 0 : '') + b.toString(16);
+            }
+        }
+        return result;
     }
 
     async function sha256WithSalt(input) {
-        const msgBuffer = new TextEncoder().encode(SALT + input.trim());
-        const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
-        const hashArray = Array.from(new Uint8Array(hashBuffer));
-        return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+        const raw = SALT + input.trim();
+        if (window.crypto && window.crypto.subtle && typeof window.crypto.subtle.digest === 'function') {
+            try {
+                const msgBuffer = new TextEncoder().encode(raw);
+                const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+                const hashArray = Array.from(new Uint8Array(hashBuffer));
+                return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+            } catch (e) {}
+        }
+        const utf8 = unescape(encodeURIComponent(raw));
+        return sha256Fallback(utf8);
     }
 
     function addLockButton() {
@@ -53,10 +171,7 @@
         btn.onmouseenter = function () { btn.style.transform = 'scale(1.04)'; };
         btn.onmouseleave = function () { btn.style.transform = 'scale(1)'; };
         btn.onclick = function () {
-            try {
-                localStorage.removeItem(STORAGE_KEY);
-                sessionStorage.removeItem(STORAGE_KEY);
-            } catch (e) {}
+            clearToken();
             window.location.reload();
         };
         document.body.appendChild(btn);
@@ -89,7 +204,7 @@
         }
     `;
     document.documentElement.classList.add('portal-locked');
-    document.head.appendChild(hideStyle);
+    (document.head || document.documentElement).appendChild(hideStyle);
 
     function mountLockScreen() {
         if (document.getElementById('portal-auth-overlay')) return;
@@ -99,21 +214,21 @@
         overlay.style.cssText = [
             'position:fixed',
             'inset:0',
-            'z-index:2147483647',
+            'z-index:99999',
             'display:flex',
             'align-items:center',
             'justify-content:center',
-            'padding:20px',
-            'background:radial-gradient(circle at 50% 20%, #ffffff 0%, #f2f2f7 65%, #e5e5ea 100%)',
-            'font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",sans-serif',
-            'color:#1d1d1f'
+            'padding:24px',
+            'background:radial-gradient(circle at 50% 20%, #ffffff 0%, #f5f5f7 65%, #e8e8ed 100%)',
+            'font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Helvetica Neue",Arial,sans-serif',
+            '-webkit-font-smoothing:antialiased'
         ].join(';');
 
         overlay.innerHTML = `
             <div id="portal-auth-card" style="
                 width: 100%;
                 max-width: 380px;
-                background: rgba(255, 255, 255, 0.86);
+                background: rgba(255, 255, 255, 0.85);
                 backdrop-filter: saturate(180%) blur(24px);
                 -webkit-backdrop-filter: saturate(180%) blur(24px);
                 border-radius: 24px;
@@ -121,30 +236,34 @@
                 box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.04);
                 border: 1px solid rgba(255, 255, 255, 0.7);
                 text-align: center;
-                box-sizing: border-box;
+                color: #1d1d1f;
             ">
                 <div style="
                     width: 56px;
                     height: 56px;
                     margin: 0 auto 18px;
                     border-radius: 16px;
-                    background: linear-gradient(135deg, #0071e3 0%, #409cff 100%);
+                    background: linear-gradient(135deg, #0071e3 0%, #42a1ec 100%);
                     display: flex;
                     align-items: center;
                     justify-content: center;
                     box-shadow: 0 8px 20px rgba(0, 113, 227, 0.28);
-                ">
-                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-                    </svg>
-                </div>
-                <h2 style="margin: 0 0 6px; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; color: #1d1d1f;">
-                    Private Academic Portal
-                </h2>
-                <p style="margin: 0 0 24px; font-size: 13.5px; color: #86868b; line-height: 1.45;">
-                    Please enter the access passcode to view this page.<br>请输入访问密码以解锁内容
-                </p>
+                    font-size: 26px;
+                    color: #fff;
+                ">🔒</div>
+                <h2 style="
+                    margin: 0 0 6px;
+                    font-size: 22px;
+                    font-weight: 700;
+                    letter-spacing: -0.01em;
+                    color: #1d1d1f;
+                ">Activities Portal</h2>
+                <p style="
+                    margin: 0 0 24px;
+                    font-size: 13.5px;
+                    color: #86868b;
+                    line-height: 1.45;
+                ">Please enter the access passcode to view.<br>请输入访问密码以解锁页面</p>
                 <form id="portal-auth-form" style="display: flex; flex-direction: column; gap: 12px; margin: 0;">
                     <input
                         id="portal-auth-input"
@@ -237,13 +356,7 @@
             const val = input.value || '';
             const hash = await sha256WithSalt(val);
             if (VALID_HASHES.includes(hash)) {
-                try {
-                    if (remember.checked) {
-                        localStorage.setItem(STORAGE_KEY, hash);
-                    } else {
-                        sessionStorage.setItem(STORAGE_KEY, hash);
-                    }
-                } catch (err) {}
+                saveToken(hash, remember.checked);
                 document.documentElement.classList.remove('portal-locked');
                 if (hideStyle.parentNode) hideStyle.parentNode.removeChild(hideStyle);
                 if (overlay.parentNode) overlay.parentNode.removeChild(overlay);

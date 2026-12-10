@@ -1,0 +1,2551 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2027 海外大学夏校项目手册 (完整去重版)</title>
+    <style>
+        :root {
+            --bg-color: #f5f5f7;
+            --card-bg: rgba(255, 255, 255, 0.85);
+            --text-main: #1d1d1f;
+            --text-secondary: #86868b;
+            --accent-color: #0071e3;
+            --accent-hover: #0077ed;
+            --border-color: rgba(210, 210, 215, 0.5);
+            --radius-lg: 20px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+            --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.02);
+            --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.06);
+            --shadow-hover: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        h1 {
+            font-size: 42px;
+            font-weight: 700;
+            letter-spacing: -0.015em;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: var(--text-secondary);
+            font-weight: 400;
+            margin: 0;
+        }
+
+        .guide-banner {
+            background: #fff;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 24px;
+            overflow: hidden;
+        }
+
+        .guide-header {
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 16px;
+            user-select: none;
+            background: rgba(0, 113, 227, 0.04);
+            transition: background 0.2s;
+        }
+
+        .guide-header:hover {
+            background: rgba(0, 113, 227, 0.08);
+        }
+
+        .guide-toggle-text {
+            font-size: 13px;
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+
+        .guide-body {
+            display: none;
+            padding: 20px 24px;
+            border-top: 1px solid var(--border-color);
+            font-size: 14px;
+            color: #333;
+            line-height: 1.65;
+        }
+
+        .guide-body.open {
+            display: block;
+        }
+
+        .guide-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 24px;
+        }
+
+        @media (max-width: 768px) {
+            .guide-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .guide-body h3 {
+            margin: 0 0 10px 0;
+            font-size: 15px;
+            color: var(--text-main);
+        }
+
+        .guide-body ol, .guide-body ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .guide-body li {
+            margin-bottom: 6px;
+        }
+
+        .controls {
+            position: sticky;
+            top: 20px;
+            z-index: 100;
+            background: rgba(245, 245, 247, 0.88);
+            backdrop-filter: saturate(180%) blur(20px);
+            -webkit-backdrop-filter: saturate(180%) blur(20px);
+            padding: 20px;
+            border-radius: var(--radius-lg);
+            margin-bottom: 32px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .search-row {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .search-bar {
+            flex: 1;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 14px 20px 14px 44px;
+            font-size: 16px;
+            border-radius: var(--radius-md);
+            border: 1px solid #d2d2d7;
+            background: #fff url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2386868b" viewBox="0 0 16 16"><path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/></svg>') no-repeat 16px center;
+            outline: none;
+            transition: all 0.2s ease;
+            box-sizing: border-box;
+        }
+
+        .search-bar input:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.15);
+        }
+
+        .filter-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .filter-btn {
+            background: #fff;
+            border: 1px solid #d2d2d7;
+            color: var(--text-main);
+            padding: 8px 15px;
+            border-radius: 980px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .filter-btn:hover {
+            background: #f5f5f7;
+        }
+
+        .filter-btn.active {
+            background: var(--text-main);
+            color: #fff;
+            border-color: var(--text-main);
+        }
+
+        .result-count {
+            font-size: 13px;
+            color: var(--text-secondary);
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .school-name {
+            font-size: 13px;
+            color: var(--text-secondary);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin-bottom: 6px;
+        }
+
+        .program-name {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin: 0 0 12px 0;
+            line-height: 1.3;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .tag {
+            font-size: 12px;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-weight: 600;
+            background: rgba(0, 113, 227, 0.1);
+            color: var(--accent-color);
+        }
+
+        .tag.grade { background: rgba(52, 199, 89, 0.1); color: #248a3d; }
+        .tag.category { background: rgba(255, 149, 0, 0.1); color: #b26800; }
+
+        .info-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 16px 0;
+            font-size: 14px;
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .info-list li {
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .info-list strong {
+            width: 72px;
+            flex-shrink: 0;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .info-list span {
+            flex-grow: 1;
+        }
+
+        .deadline {
+            color: #d93626;
+            font-weight: 600;
+        }
+
+        .short-intro {
+            font-size: 14.5px;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .card-actions {
+            margin-top: auto;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 10px 16px;
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            transition: all 0.2s;
+            flex: 1;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--text-main);
+            color: #fff;
+        }
+        .btn-primary:hover { background-color: #333; }
+
+        .btn-secondary {
+            background-color: rgba(0,0,0,0.05);
+            color: var(--text-main);
+        }
+        .btn-secondary:hover { background-color: rgba(0,0,0,0.1); }
+
+        .details-drawer {
+            display: none;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+            font-size: 14px;
+            color: var(--text-main);
+            animation: slideDown 0.25s ease;
+        }
+
+        .details-drawer.open {
+            display: block;
+        }
+
+        .details-drawer h4 {
+            margin: 14px 0 6px 0;
+            font-size: 14.5px;
+            color: var(--text-main);
+        }
+        
+        .details-drawer h4:first-child {
+            margin-top: 0;
+        }
+
+        .details-drawer p {
+            margin: 0 0 12px 0;
+            color: #444;
+            line-height: 1.6;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .no-results {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 60px;
+            font-size: 18px;
+            color: var(--text-secondary);
+        }
+    
+        /* Top-left Breadcrumb Navigation */
+        .breadcrumb-nav {
+            margin: 0 auto 16px auto;
+            padding: 0 4px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            text-align: left;
+        }
+        .breadcrumb-nav a {
+            color: #0071e3;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: opacity 0.2s ease;
+        }
+        .breadcrumb-nav a:hover {
+            text-decoration: underline;
+            opacity: 0.85;
+        }
+        .breadcrumb-sep {
+            color: #86868b;
+            font-size: 13px;
+            user-select: none;
+        }
+        .breadcrumb-current {
+            color: #86868b;
+            font-weight: 500;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <a href="index.html">Homepage</a>
+        <span class="breadcrumb-sep">&gt;</span>
+        <span class="breadcrumb-current">2027 Summer School List (101中学)</span>
+    </nav>
+    <header>
+        <h1>2027 年暑期课程信息汇总</h1>
+        <p class="subtitle">北京一零一中学国际部升学指导中心 · 完整核对去重版（共 100 个项目）</p>
+    </header>
+
+    <section class="guide-banner">
+        <div class="guide-header" onclick="toggleGuide()">
+            <span>📌 手册必读：夏校申请七大注意事项（第3页）与方向选校建议（第73页）</span>
+            <span class="guide-toggle-text" id="guideToggleText">展开查看 ▾</span>
+        </div>
+        <div class="guide-body" id="guideBody">
+            <div class="guide-grid">
+                <div>
+                    <h3>📋 夏校申请注意事项（手册第3页）</h3>
+                    <ol>
+                        <li><strong>排名与更新：</strong>大学顺序按照 2027 年 U.S. News 排名排列；如有心仪夏校暂未列出或尚未更新 2027 信息，请持续关注官网。</li>
+                        <li><strong>校内课业与考试优先：</strong>如夏校时间与上课、期末考试或合格性考试重合，建议优先按时参加学校课程与考试；如确有必要参加夏校，错过期末考试需开学补考，错过合格性考试则 2027 秋季学期补报，相关风险请提前咨询留学指导老师。</li>
+                        <li><strong>选校两大核心原则：</strong>一是补充学术活动，所选项目或课程最好与拟申报专业相关；二是若已确定 ED 目标校，优先申请该校夏校——例如<strong>圣路易斯华盛顿大学(WashU)、弗吉尼亚大学(UVA)、塔夫茨大学(Tufts)、纽约大学(NYU)及众多文理学院</strong>非常看重学生是否参加过本校夏校。专业类顶尖夏校则无需在意综合排名。</li>
+                        <li><strong>有学分 vs 无学分：</strong>有学分项目提供夏校官方成绩单（未来大学申请时必须提交），课业压力相对较大；无学分课程重在体验，无成绩单。夏校含金量及学术水平与有无学分无直接关系。</li>
+                        <li><strong>多元科研与活动补充：</strong>除大学夏校外，各类科研及社会资源项目也可补充学术、科技、志愿服务等活动背景，大家可根据兴趣自愿报名。</li>
+                        <li><strong>校内协助申请：</strong>有想申请的夏校请联系各自的升学指导老师，学校提供成绩单等支持材料并协助完成申请。</li>
+                    </ol>
+                </div>
+                <div>
+                    <h3>🧭 商科与领导力匹配建议（手册第73页）</h3>
+                    <ul>
+                        <li><strong>想了解商科细分分支：</strong>可重点比较 <code>Michigan Ross</code>、<code>Georgetown</code>、<code>USC</code>、<code>NYU Stern</code>。</li>
+                        <li><strong>想实际体验创业：</strong>可重点比较 <code>Babson</code>、<code>LaunchX</code>、<code>UC Berkeley B-BAY</code>。</li>
+                        <li><strong>已有扎实数学与经济学基础：</strong>可重点冲击 <code>UPenn Wharton (LBW / M&TSI / WGYP)</code>。</li>
+                        <li><strong>想重点培养综合领导力与社会议题洞察：</strong>可重点关注 <code>Notre Dame Leadership Seminars</code>、<code>Brown Leadership Institute</code>。</li>
+                    </ul>
+                    <h3 style="margin-top:16px;">ℹ️ 手册中未开放国际高中生项目的院校说明</h3>
+                    <ul>
+                        <li><strong>#2 Princeton University 普林斯顿大学：</strong>手册注明未开设给国际学生（P5）。</li>
+                        <li><strong>#12 Dartmouth College 达特茅斯学院：</strong>手册注明未开设给高中生（P25）。</li>
+                        <li><strong>#34 University of Florida & UT Austin：</strong>手册仅列院校标题，未设通用国际高中生夏校条目（P48）。</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="controls">
+        <div class="search-row">
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="搜索学校名称、项目名称、课程方向或申请要求关键字...">
+            </div>
+        </div>
+        <div class="filter-row">
+            <div class="filters" id="categoryFilter">
+                <button class="filter-btn active" data-cat="all">全部类别</button>
+                <button class="filter-btn" data-cat="综合性大学">一、综合性大学</button>
+                <button class="filter-btn" data-cat="文理学院">二、文理学院</button>
+                <button class="filter-btn" data-cat="人文社科">三、人文社科</button>
+                <button class="filter-btn" data-cat="商科">四、商科领导力</button>
+                <button class="filter-btn" data-cat="数学">五、数学类</button>
+                <button class="filter-btn" data-cat="科学">六、科学类</button>
+                <button class="filter-btn" data-cat="传媒">七、新闻传媒</button>
+                <button class="filter-btn" data-cat="艺术">八、艺术与音乐</button>
+            </div>
+            <div class="result-count" id="resultCount">共 100 个项目</div>
+        </div>
+    </div>
+
+    <main class="grid" id="programGrid"></main>
+</div>
+
+<script>
+window.summerProgramsData = [
+  {
+    "school": "Massachusetts Institute of Technology (MIT) 麻省理工学院",
+    "name": "Research Science Institute (RSI)",
+    "category": "综合性大学, 科学",
+    "tags": [
+      "科研",
+      "免费"
+    ],
+    "grades": "11年级",
+    "applyDate": "TBD",
+    "deadline": "Dec 11, 2026",
+    "programDate": "June 20–July 31 (MIT) / June 27–Aug 7 (Stanford)",
+    "website": "https://www.cee.org/programs/apply-rsi",
+    "shortIntro": "MIT与CEE主办的顶尖免费科研夏校，参与开放式科学探究，录取率低于5%。",
+    "details": "由MIT与美国精英教育中心(CEE)合办，全球招收约100名高中生（2027新增50个名额在斯坦福大学上课）。周期6周：含1周高强度STEM理论课程与5周独立实验室课题研究，结业做口头和书面学术报告。参加学员悉数被美国Top 10名校录取。",
+    "requirements": "2-3封推荐信（至少1位STEM教师）；成绩单需注明所有数学/科学/计算机/工程课程及完成周期；建议具备Python/MATLAB/Mathematica/R/Java/C++建模数据分析经验；强烈推荐参加PSAT（建议数学≥740、EBRW≥700，或ACT数学≥33、Verbal≥34）。只允许使用AI工具检查语法和拼写。",
+    "language": "TOEFL, IELTS, DuoLingo等",
+    "fees": "免费"
+  },
+  {
+    "school": "Massachusetts Institute of Technology (MIT) 麻省理工学院",
+    "name": "Summer Science Program (SSP)",
+    "category": "综合性大学, 科学",
+    "tags": [
+      "科研",
+      "STEM"
+    ],
+    "grades": "11年级 (15-19岁)",
+    "applyDate": "Jan 4, 2027",
+    "deadline": "Early Dec 2026 (参考)",
+    "programDate": "Mid-June 2027 (5周)",
+    "website": "https://ssp.org/program-overview/",
+    "shortIntro": "全国持续时间最长的STEM沉浸式体验项目，三人一组在顶尖科学家指导下开展大学水平科研。",
+    "details": "始于1959年，共设12个项目校区，每个项目接纳35名学生与8名教职员工共同生活学习39天（5周），每3人一组完成真实原创科研课题（收集并分析原始数据），含科学家客座讲座。四大方向：天体物理(近地小行星轨道与天文观测)、细菌基因组(微生物抗应激演化)、生物化学(抑制真菌感染酶的分子设计)、细胞生物学(利用CRISPR编辑酿酒酵母癌症相关基因)。",
+    "requirements": "在校成绩单、推荐信、申请文书。建议提交语言成绩。",
+    "language": "选择性提交但建议提交",
+    "fees": "详情见官网"
+  },
+  {
+    "school": "Harvard University 哈佛大学",
+    "name": "Pre-College Summer School Program",
+    "category": "综合性大学",
+    "tags": [
+      "预科",
+      "无学分"
+    ],
+    "grades": "9-11年级",
+    "applyDate": "Dec 1, 2026",
+    "deadline": "March 31, 2027 (EA: Jan 13, RA: Feb 10)",
+    "programDate": "Session I: Jun 21-Jul 2 / Session II: Jul 12-23 / Session III: Jul 26-Aug 6",
+    "website": "https://summer.harvard.edu/high-school-programs/pre-college-program/",
+    "shortIntro": "为期2周的无学分体验项目，包含近30门课程选择。结束后提供书面评估与成绩单。",
+    "details": "课程涵盖：演讲写作、心理学、公共卫生、法律政治、商业领导力、性别与伦理等。无大学学分，但有AR或NM官方评估。",
+    "requirements": "9-11年级成绩单，Counselor Report。可提交InitialView面试和写作补充，但不替代语言成绩。",
+    "language": "TOEFL iBT 105+, IELTS 7.5+, Duolingo 135+",
+    "fees": "$6,250 + $75申请费"
+  },
+  {
+    "school": "Yale University 耶鲁大学",
+    "name": "Yale Young Global Scholars (YYGS)",
+    "category": "综合性大学, 人文社科, 科学",
+    "tags": [
+      "青年学者",
+      "跨学科"
+    ],
+    "grades": "10-11年级 (年满16岁)",
+    "applyDate": "Now Open",
+    "deadline": "Jan 6, 2027",
+    "programDate": "Session I: Jun 20-Jul 2 / Session II: Jul 4-16 / Session III: Jul 18-30",
+    "website": "https://globalscholars.yale.edu/",
+    "shortIntro": "全球知名的高中生学术拓展项目，包含STEM、社科与跨学科主题。",
+    "details": "围绕三个主题：科技创新 (IST) / 政治法律与经济 (PLE) / 解决全球挑战 (SGC)。学生体验高度协作与全球化视角讨论。",
+    "requirements": "活动列表，400字与200字文书，280字符fast take，成绩单，1封推荐信。",
+    "language": "可选提交 TOEFL 或 DuoLingo",
+    "fees": "$100申请费"
+  },
+  {
+    "school": "Yale University 耶鲁大学",
+    "name": "Yale Young Writers' Workshop (YYWW)",
+    "category": "综合性大学, 人文社科",
+    "tags": [
+      "创意写作"
+    ],
+    "grades": "11年级 (16-18岁)",
+    "applyDate": "Now Open",
+    "deadline": "April 1 (Rolling)",
+    "programDate": "Session I: Jun 7-11 / Session II: Jun 14-18 / YYWW: Jun 28-Jul 2",
+    "website": "https://summer.yale.edu/programs/yale-writers-workshop-0",
+    "shortIntro": "5天密集写作工作坊，寻找个人创作声音，涵盖小说、诗歌等。",
+    "details": "通过工作坊、阅读活动和作家交流获取反馈，锤炼创作技艺。适合正在修订小说、发展诗歌的年轻创作者。",
+    "requirements": "提交约1000字的Word文档写作样本（对应所选类型）。",
+    "language": "英语流利",
+    "fees": "$2,385-$2,770, $80申请费"
+  },
+  {
+    "school": "Yale University 耶鲁大学",
+    "name": "Yale Summer Session - Conservatory for Actors",
+    "category": "综合性大学, 艺术",
+    "tags": [
+      "戏剧表演",
+      "5周强化"
+    ],
+    "grades": "高中生 (Rising Seniors)",
+    "applyDate": "Now Open",
+    "deadline": "TBD (详见官网)",
+    "programDate": "Session B: July 5 – August 6, 2027 (5周)",
+    "website": "https://summer.yale.edu/yss-acting-program",
+    "shortIntro": "5周强化表演进修班，以斯坦尼斯拉夫斯基原则为基础，小班工作坊与大师班教学。",
+    "details": "Conservatory-style Training / Multi-disciplinary Approach / Small Cohort and Mentorship。融合场景创作、文本分析、声音运用大师班教学的现场工作坊，为舞台与银幕表演奠定坚实基础。",
+    "requirements": "简历（含戏剧/表演经历）、个人陈述、2封推荐信（至少1封来自戏剧专业人士或戏剧教师）、高中成绩单、有效身份证件（护照等）。标化Test-flexible（可交AP/IB/SAT/PSAT）。",
+    "language": "需提交国际生要求的语言成绩",
+    "fees": "详情见官网"
+  },
+  {
+    "school": "Stanford University 斯坦福大学",
+    "name": "Pre-Collegiate Summer Institutes",
+    "category": "综合性大学",
+    "tags": [
+      "线上",
+      "跨学科"
+    ],
+    "grades": "8-11年级",
+    "applyDate": "Early December",
+    "deadline": "March 4, 2027",
+    "programDate": "Session 1: Jun 14-25 / Session 2: Jul 12-23",
+    "website": "https://summerinstitutes.spcs.stanford.edu/",
+    "shortIntro": "85门进阶线上课程，涵盖AI、设计、商科、文学等大学级别内容。",
+    "details": "课程如AI未来、生物化学、离散数学、创意写作等，每班16人。每天包含直播课和Office Hours。",
+    "requirements": "按具体课程要求，成绩单，申请材料等。",
+    "language": "英语流利",
+    "fees": "详情见官网"
+  },
+  {
+    "school": "Stanford University 斯坦福大学",
+    "name": "Summer Humanities Institute (SSHI)",
+    "category": "综合性大学, 人文社科",
+    "tags": [
+      "人文",
+      "科研"
+    ],
+    "grades": "10-11年级",
+    "applyDate": "TBD",
+    "deadline": "Feb 1, 2027",
+    "programDate": "Session 1: Jun 20-Jul 9 / Session 2: Jul 11-30",
+    "website": "https://summerhumanities.spcs.stanford.edu/admissions-humanities",
+    "shortIntro": "在斯坦福教授主持下探讨人文学科核心重大课题。",
+    "details": "课程包含古罗马遗产、建国理论、革命、幸福与美好生活、科幻文学等。最多申请3门，录1门。",
+    "requirements": "学术记录、人文社科Work Sample(含老师评分与批注，限制5页内)、推荐信，可选视频文书。",
+    "language": "往届参考TOEFL 112+",
+    "fees": "$65申请费"
+  },
+  {
+    "school": "Stanford University 斯坦福大学",
+    "name": "Stanford University Mathematics Camp (SUMaC)",
+    "category": "综合性大学, 数学",
+    "tags": [
+      "顶尖数学",
+      "线上/线下"
+    ],
+    "grades": "10-11年级",
+    "applyDate": "Now Open",
+    "deadline": "Jan 7, 2027",
+    "programDate": "Online: Jun 14-Jul 2 / Jul 5-23 | Residential: Jun 20-Jul 16",
+    "website": "https://sumac.spcs.stanford.edu/",
+    "shortIntro": "全球三大数学夏令营之一，提供抽象代数、数论与拓扑代数学。",
+    "details": "全球“三大数学夏令营”之一。分为两个核心方向：Program 1 - Abstract Algebra & Number Theory（抽象代数与数论）；Program 2 - Algebraic Topology（拓扑代数学）。线下项目为期4周（录取40人），线上项目为期3周（录取64人，每班16人）。",
+    "requirements": "成绩单，推荐信，Preset测试题（极重要），可选视频文书。",
+    "language": "英语流利",
+    "fees": "$65申请费"
+  },
+  {
+    "school": "Stanford University 斯坦福大学",
+    "name": "Pre-Collegiate University-Level Online Math & Physics (ULO)",
+    "category": "综合性大学, 数学, 科学",
+    "tags": [
+      "大学水平",
+      "线上",
+      "学分"
+    ],
+    "grades": "9-12年级",
+    "applyDate": "Now Open",
+    "deadline": "Jan 4, 2027 (Spring Term)",
+    "programDate": "Spring Term: Jan 25 – May 14, 2027 (另有暑期学期)",
+    "website": "https://onlinehighschool.stanford.edu/university-level-online-math-and-physics",
+    "shortIntro": "提供高中期间无法修得的斯坦福本科水平进阶数学与物理在线课程。",
+    "details": "包含10门进阶数学课（数论、离散数学、实分析、复分析、偏微分方程、多变量微积分、线性代数、现代代数、常微分方程）及4门进阶物理课（光与热、现代物理、中级力学I & II，需AP Physics C先修）。",
+    "requirements": "成绩单(Transcript)、个人陈述(Personal Statement)及各课程特定先修要求。",
+    "language": "英语流利",
+    "fees": "学费 $1,700 + $35申请费"
+  },
+  {
+    "school": "California Institute of Technology (Caltech) 加州理工学院",
+    "name": "iD Tech Camps at Caltech",
+    "category": "综合性大学, 科学",
+    "tags": [
+      "编程",
+      "AI/机器人"
+    ],
+    "grades": "13-18岁",
+    "applyDate": "TBD",
+    "deadline": "Rolling",
+    "programDate": "Summer 2027 (两周住宿营及日间营)",
+    "website": "https://www.idtech.com/locations/california-summer-camps/caltech",
+    "shortIntro": "自2014年起与加州理工合作，在Caltech校园开展编程、AI与机器人夏令营。",
+    "details": "每名导师最多带12名学生的小组教学。课程涵盖Java、C++、Python、机器学习与AI、Unreal游戏设计、VEX机器人工程、3D打印等。",
+    "requirements": "按年龄与课程分组报名。",
+    "language": "英语流利",
+    "fees": "详情见官网"
+  },
+  {
+    "school": "California Institute of Technology (Caltech) 加州理工学院",
+    "name": "The DaVinci Camp Way",
+    "category": "综合性大学, 数学, 科学, 艺术",
+    "tags": [
+      "跨学科数学",
+      "3周"
+    ],
+    "grades": "高中生",
+    "applyDate": "Now Open",
+    "deadline": "Rolling",
+    "programDate": "Berkeley: Jun 5-27 / Caltech I: Jul 1-24 / Caltech II: Jul 18-Aug 9 / MODUS BESTIA: Jul 1-Aug 9",
+    "website": "https://www.davinci-camp.com/apply",
+    "shortIntro": "在Caltech和Berkeley校区举办，通过创新数学教学融合数学、工程、科学与艺术。",
+    "details": "为期3周（或MODUS BESTIA 6周），培养更快、更有信心的问题解决者。",
+    "requirements": "Part A: 选择1个题目撰写至少250词短文；Part B: 录制不超过1.5分钟的短视频回答问题或观看视频后录制反应。",
+    "language": "英语流利",
+    "fees": "国际生 $9,500 + $150申请费"
+  },
+  {
+    "school": "University of Pennsylvania 宾夕法尼亚大学",
+    "name": "Wharton LBW (Leadership in the Business World)",
+    "category": "综合性大学, 商科",
+    "tags": [
+      "顶级商科",
+      "沃顿商学院"
+    ],
+    "grades": "11年级",
+    "applyDate": "Now Open",
+    "deadline": "Jan 27, 2027 (Priority)",
+    "programDate": "Jun 6-26 / Jun 27-Jul 17 / Jul 18-Aug 7",
+    "website": "https://globalyouth.wharton.upenn.edu/programs-courses/leadership-in-the-business-world/",
+    "shortIntro": "由沃顿商学院主办的极具竞争力的商业领导力项目，每届录120人。",
+    "details": "涵盖组织战略、谈判、商业模式等。由沃顿教授与商业领袖授课，含企业实地考察。要求GPA 3.5+。",
+    "requirements": "深度文书、强力推荐信、展现领导力和好奇心的课外活动记录。",
+    "language": "TOEFL 100+ / IELTS 7+ / Duolingo 130+",
+    "fees": "$12,299 (2026参考)"
+  },
+  {
+    "school": "University of Pennsylvania 宾夕法尼亚大学",
+    "name": "Management & Technology Summer Institute (M&TSI)",
+    "category": "综合性大学, 商科, 科学",
+    "tags": [
+      "科技+管理",
+      "顶尖夏校",
+      "学分"
+    ],
+    "grades": "11年级",
+    "applyDate": "Now Open",
+    "deadline": "Jan 27, 2027 (早申/国际生建议)",
+    "programDate": "July 11-31, 2027",
+    "website": "https://fisher.wharton.upenn.edu/management-technology-summer-institute/",
+    "shortIntro": "沃顿商学院与工程学院合办的三周强化学分项目，将技术与商业深度结合。",
+    "details": "包含嘉宾讲座、高科技企业原型与市场计划构建，由资深创业者与投资人评估，安排企业考察。结业获1大学学分。",
+    "requirements": "严格背景要求：需AP微积分AB以上，及物理相关高级课程(AP/IB/AS)；标化成绩、领导力角色与推荐信。",
+    "language": "TOEFL 100+ / IELTS 7+ / Duolingo 130+",
+    "fees": "$11,999"
+  },
+  {
+    "school": "University of Pennsylvania 宾夕法尼亚大学",
+    "name": "Wharton Global Youth On-Campus Programs (WGYP)",
+    "category": "综合性大学, 商科",
+    "tags": [
+      "沃顿商学院",
+      "高含金量"
+    ],
+    "grades": "11年级",
+    "applyDate": "Now Open",
+    "deadline": "March 19, 2027 (EA: Jan 27)",
+    "programDate": "Summer 2027",
+    "website": "https://globalyouth.wharton.upenn.edu/on-campus-programs/",
+    "shortIntro": "宾大沃顿商学院主办的多个顶尖商科相关夏校集合。",
+    "details": "包含项目：AI领导力、创新与创业文化、LBW商业领导力、创业核心、金融核心、数据科学、体育商业、产品设计、M&TSI管理学与科技夏校等。",
+    "requirements": "成绩单，文书。部分项目（如LBW、M&TSI）需在1月27日前申请。",
+    "language": "TOEFL 100 / IELTS 7.0 / Duolingo 130",
+    "fees": "详情见官网"
+  },
+  {
+    "school": "University of Pennsylvania 宾夕法尼亚大学",
+    "name": "Penn Arts & Sciences High School Programs (Summer Academies / Pre-College / Online)",
+    "category": "综合性大学, 人文社科, 科学",
+    "tags": [
+      "常春藤",
+      "学分/非学分"
+    ],
+    "grades": "9-11年级 (Pre-College限10-11年级)",
+    "applyDate": "Now Open",
+    "deadline": "Pre-College Online: May 1 / Jun 1 (Residential及Academies见官网)",
+    "programDate": "2-Week: Jul 11-24 / Aug 1-14 | Pre-College Residential: Jul 7-Aug 14 | Online: Jun-Aug",
+    "website": "https://hs.sas.upenn.edu/summer-programs",
+    "shortIntro": "宾大文理学院官方夏校矩阵，含2/3周学科探索营、6周本科带学分Pre-College及线上研讨班。",
+    "details": "1) 2-Week/3-Week Summer Academies (无学分, B2签证): 涵盖经济、环境政策、法医科学、数学、社会正义、兽医、建筑、天文学、AI领导力、东亚历史、生物医学、化学、物理、神经科学、政治等；2) Pre-College Programs (带1-2.5个宾大c.u.学分, 住宿或线上): 与宾大本科生同堂修读通识与基础课；3) Online Seminars (2周Zoom无学分): 美国手语、基因组学与生物信息学、动物福利与公共卫生。",
+    "requirements": "高中成绩单、推荐信、申请文书。鼓励提交PSAT/SAT/ACT。",
+    "language": "TOEFL 100+ (新版5+) / IELTS 7.0+ / Duolingo 130+",
+    "fees": "详情见官网"
+  },
+  {
+    "school": "University of Pennsylvania 宾夕法尼亚大学",
+    "name": "Engineering Summer Academy at Penn (ESAP) 宾大工程暑期学院",
+    "category": "综合性大学, 科学",
+    "tags": [
+      "工程学分",
+      "高含金量",
+      "3周"
+    ],
+    "grades": "10-11年级",
+    "applyDate": "Dec 1, 2026",
+    "deadline": "Feb 17, 2027",
+    "programDate": "July 11 – July 30, 2027 (3周)",
+    "website": "https://esap.seas.upenn.edu/",
+    "shortIntro": "宾大工程学院三周强化学分项目，将精深工程理论与前沿技术实验深度结合。",
+    "details": "六个方向任选其一：人工智能(AI)、生物科技(Biotechnology)、计算机图形学(Computer Graphics)、计算机科学(Computer Science)、纳米技术(Nanotechnology)、机器人(Robotics)。完成可获宾大正式大学学分。",
+    "requirements": "校内成绩单、1-2封推荐信、2页以内文书（阐述工程兴趣、社会影响及软件/编程技能）、可选提交SAT/ACT/AP。",
+    "language": "TOEFL 100+ (新版5+) / IELTS 7.0+ / Duolingo 130+",
+    "fees": "$9,500 + $95申请费"
+  },
+  {
+    "school": "Duke University 杜克大学",
+    "name": "Duke Summer Session - Online Courses",
+    "category": "综合性大学",
+    "tags": [
+      "线上学分",
+      "通识课程"
+    ],
+    "grades": "16岁以上高中生 (截至2027年6月28日满16岁)",
+    "applyDate": "March 1, 2027",
+    "deadline": "Rolling",
+    "programDate": "Term 1: May 12 – June 24 / Term 2: June 28 – August 9",
+    "website": "https://summersession.duke.edu/online-courses",
+    "shortIntro": "基于杜克大学Trinity文理学院通识教育体系，为高中生提供带大学学分的夏季在线课程。",
+    "details": "涵盖艺术与科学领域的各类本科课程，帮助学生获取大学学分并深入探索学术兴趣。",
+    "requirements": "简历(Resume)、个人陈述(Personal Statement)、近期高中成绩单（可非正式）。",
+    "language": "非英语母语者需提交英语语言能力成绩",
+    "fees": "详情见官网"
+  },
+  {
+    "school": "University of Chicago 芝加哥大学",
+    "name": "Research in the Biological Sciences (RIBS)",
+    "category": "综合性大学, 科学",
+    "tags": [
+      "生物实验",
+      "科研"
+    ],
+    "grades": "10-11年级",
+    "applyDate": "TBD",
+    "deadline": "Jan 13 (Priority), Mar 3 (Regular)",
+    "programDate": "Session 1: Jun 14–Jul 9, 2027 (6.12入住) / Session 2: Jul 4–Jul 23, 2027",
+    "website": "https://summer.uchicago.edu/courses/research-in-the-biological-sciences/",
+    "shortIntro": "4周高强度分子、微生物与细胞生物学实验项目，体验真实科研生活。",
+    "details": "4周高强度分子、微生物与细胞生物学实验项目。前两周基础实验室技术训练，后两周开展独立科研课题，每周有写作作业、研究论文精读、详细实验笔记与科研教师午餐研讨会，结业在科研论坛汇报成果。",
+    "requirements": "参加前需至少完成一年高中生物课；9年级起成绩单、500词以内主文书、带老师评分与批注的英文Writing Sample、学科老师推荐信、家长确认信。可选提交PSAT/SAT/ACT/AP。",
+    "language": "TOEFL等语言成绩",
+    "fees": "$15,885"
+  },
+  {
+    "school": "University of Chicago 芝加哥大学",
+    "name": "UChicago Pre-College Programs (Immersion / Practicum / Experience / Online / Language)",
+    "category": "综合性大学, 人文社科, 科学",
+    "tags": [
+      "带学分/体验",
+      "顶尖学术"
+    ],
+    "grades": "9-11年级",
+    "applyDate": "Now Open / TBD",
+    "deadline": "Priority: Jan 13, 2027 / Regular: Mar 3, 2027",
+    "programDate": "Session 1: Jun 12–Jul 2 / Session 2: Jul 4–23 (各项目时长2-8周不等)",
+    "website": "https://summer.uchicago.edu/pre-college/",
+    "shortIntro": "芝加哥大学全方位预科体系，含2周职业探索、3周沉浸式学分课、4周古生物/生物科研实习及线上课程。",
+    "details": "1) 2-Week Experience (无学分住宿): Career Insight (商业创业、医疗生物、法律社会影响、科技创新) 及 UChicago LEAD 公民领导力；2) 3-Week Immersion (住宿学分课): 涵盖创意写作、STEM、经济政策、哲学等；3) 4-Week Practicum: 含 RIBS 生物科研与 Stones and Bones (联合菲尔德博物馆4周古生物学实地考察实习)；4) Summer Online (100学分/课) & Summer Language Institute (6-8周强化古希腊语/法/德/日/西语，300学分)。",
+    "requirements": "高中成绩单、文书、写作样本(Writing Sample)、推荐信、家长确认信。",
+    "language": "需提交TOEFL / IELTS / Duolingo语言成绩",
+    "fees": "详情见官网"
+  },
+  {
+    "school": "Johns Hopkins University 约翰霍普金斯大学",
+    "name": "Center for Talented Youth (CTY)",
+    "category": "综合性大学",
+    "tags": [
+      "天才营",
+      "多学科"
+    ],
+    "grades": "5-12年级",
+    "applyDate": "Now Open",
+    "deadline": "Dec 8, 2026 / Feb 16, 2027",
+    "programDate": "Summer A: Jun 27-Jul 16 / Summer B: Jul 18-Aug 6",
+    "website": "https://cty.jhu.edu/cty-experience/courses",
+    "shortIntro": "全球知名天才营，含生物、化学、编程、文学等极多学科可选。",
+    "details": "课程选择包括相对论、流行病学、诗歌创作、编程基础等，包含寄宿制和走读制。",
+    "requirements": "需通过CTY官方SCAT或相关考试测试及资格认定。",
+    "language": "英语流利",
+    "fees": "详情见官网"
+  },
+  {
+    "school": "Johns Hopkins University 约翰霍普金斯大学",
+    "name": "Explore Engineering Innovation (EEI)",
+    "category": "综合性大学, 科学",
+    "tags": [
+      "工程学分",
+      "线上/线下"
+    ],
+    "grades": "11-12年级",
+    "applyDate": "Now Open",
+    "deadline": "Rolling (详见官网)",
+    "programDate": "Summer 2027 (含In-Person Residential / Commuter / Hybrid / Online)",
+    "website": "https://ei.jhu.edu/programs/eei/",
+    "shortIntro": "约翰霍普金斯大学工程学院带学分夏校，体验像工程师一样解决实际问题。",
+    "details": "包含意大利面桥梁设计(Spaghetti Bridge Project)、电子工程项目(Electronics Project)、化学过程实验(Chemical Processes Lab)等实践项目，修满要求可获JHU大学学分。",
+    "requirements": "需完成代数II、三角函数，以及完整一年的高中化学和/或物理（含实验；AP化学或AP物理1获4-5分可替代）。",
+    "language": "需满足JHU语言要求",
+    "fees": "详情见官网"
+  },
+  {
+    "school": "Northwestern University 西北大学",
+    "name": "Medill Cherubs (Journalism)",
+    "category": "综合性大学, 传媒",
+    "tags": [
+      "顶尖新闻营"
+    ],
+    "grades": "11年级",
+    "applyDate": "Now Open",
+    "deadline": "March 1, 2027",
+    "programDate": "June 27 to July 23, 2027",
+    "website": "https://medill.northwestern.edu/journalism/high-school-programs/",
+    "shortIntro": "全美最顶尖的新闻学夏校，4周高强度训练。",
+    "details": "Medill新闻学院赞助。学习全方位多媒体技能，包括报道、编辑、新闻写作。",
+    "requirements": "200-250词文书，新闻/写作活动列表，3份作品样本（链接或PDF），成绩单与学校Profile。",
+    "language": "高水平英文读写",
+    "fees": "$5,000 + $55申请费"
+  },
+  {
+    "school": "Northwestern University 西北大学",
+    "name": "NHSI Cherubs 戏剧、电影与辩论夏校",
+    "category": "艺术, 传媒",
+    "tags": [
+      "戏剧",
+      "高含金量"
+    ],
+    "grades": "10-11年级",
+    "applyDate": "Now Open",
+    "deadline": "TBD",
+    "programDate": "June 27 - July 31, 2027",
+    "website": "https://nhsi.northwestern.edu/",
+    "shortIntro": "NHSI开设的顶尖夏校，戏剧录取率62%，电影录取率83%，均极具含金量。",
+    "details": "分为四个主要方向：Theatre Arts (5周), Film & Video (5周), Debate (4周或6周), Playwriting (3周)。",
+    "requirements": "两篇文书，1封推荐信，成绩单。编剧要求Play Draft，辩论要求Competitive debate record。",
+    "language": "英语流利",
+    "fees": "Theatre/Film: $8,500"
+  },
+  {
+    "school": "Northwestern University 西北大学",
+    "name": "College Preparation Program — IN FOCUS Seminars & Pre-College Online",
+    "category": "综合性大学, 人文社科, 科学, 商科",
+    "tags": [
+      "2周研讨班",
+      "学分/无学分"
+    ],
+    "grades": "IN FOCUS: 9-12年级 (11-12年级可选学分) / Online: 13岁+",
+    "applyDate": "Early December",
+    "deadline": "Rolling",
+    "programDate": "Session 1: Jun 20–Jul 1 / Session 2: Jul 5–16 / Session 3: Jul 18–29",
+    "website": "https://sps.northwestern.edu/college-preparation/in-focus-sessions.html",
+    "shortIntro": "接触西北大学现任教职人员的两周大学研讨课，以及面向13岁+的灵活在线预科课。",
+    "details": "1) IN FOCUS Seminars (2周校内): 涵盖商业与经济、工程、法律、心理学与神经科学、政治哲学与伦理、健康科学与医学、AI与数据科学、写作与传播，结业获官方成绩单与证书，含Wildcat Connect大学准备工作坊；2) Pre-College Online: 涵盖AI、商业、工程、金融、法律、医学研究、生理学、心理学等。",
+    "requirements": "个人陈述、课外活动列表、高中成绩单。",
+    "language": "可能需要提交 TOEFL / IELTS / DET",
+    "fees": "详情见官网"
+  },
+  {
+    "school": "Columbia University 哥伦比亚大学",
+    "name": "Pre-College Programs (NYC Residential & Online)",
+    "category": "综合性大学",
+    "tags": [
+      "常春藤",
+      "学分/非学分"
+    ],
+    "grades": "15岁以上 (需在底前满16岁)",
+    "applyDate": "Now Open",
+    "deadline": "March 1 (线下) / April 1 (线上)",
+    "programDate": "June 28-July 16 (A) / July 20-August 6 (B)",
+    "website": "https://precollege.sps.columbia.edu/",
+    "shortIntro": "提供纽约曼哈顿沉浸式在校夏校或线上项目。",
+    "details": "哥大预科项目。线下为期3周，线上分1周或2周不等。体验常春藤名校学术生活。",
+    "requirements": "需要满足年龄要求。",
+    "language": "TOEFL iBT 90+ / IELTS 6.5+",
+    "fees": "详情见官网"
+  },
+  {
+    "school": "Cornell University 康奈尔大学",
+    "name": "Pre-College Programs",
+    "category": "综合性大学",
+    "tags": [
+      "常春藤",
+      "带学分"
+    ],
+    "grades": "高中生",
+    "applyDate": "Jan 12, 2026(参考)",
+    "deadline": "May 14",
+    "programDate": "Session 2: Jun 22-Jul 10 / Session 3: Jul 13-Jul 31 / 6-Week: Jun 22-Jul 31",
+    "website": "https://sce.cornell.edu/pc-info-session/",
+    "shortIntro": "提供3周或6周的带学分常春藤级别课程。",
+    "details": "包含动物科学、商业、计算机、政治、微积分、工程、建筑设计等。成功完成可获得康奈尔大学学分（3-4学分/课）。",
+    "requirements": "成绩单、文书等。国际生需申请F-1签证。",
+    "language": "需满足康奈尔语言要求",
+    "fees": "按学分收费"
+  },
+  {
+    "school": "Carnegie Mellon University 卡内基梅隆大学",
+    "name": "National High School Game Academy (NHSGA)",
+    "category": "综合性大学, 科学, 艺术",
+    "tags": [
+      "游戏开发",
+      "顶尖夏校"
+    ],
+    "grades": "10-11年级 (16岁以上)",
+    "applyDate": "Now Open",
+    "deadline": "March 1, 2027",
+    "programDate": "June 26 to August 7, 2027 (6 Weeks)",
+    "website": "https://www.cmu.edu/pre-college/academic-programs/game-academy.html",
+    "shortIntro": "全美知名度最高的游戏夏校，录取率仅30%，6周完成两款游戏。",
+    "details": "前两周编程、音效、艺术教学；后四周6人小组制作原创游戏，产出可作为高质量作品集。",
+    "requirements": "展现对游戏/娱乐的强烈兴趣。成绩单，推荐信，两篇文书(谈谈最喜欢的游戏)。申请艺术/音频/编程方向需对应样本。",
+    "language": "英语流利",
+    "fees": "详情见官网"
+  },
+  {
+    "school": "Carnegie Mellon University 卡内基梅隆大学",
+    "name": "Pre-College Programs (Art, Design, Architecture, Drama, Music)",
+    "category": "艺术",
+    "tags": [
+      "硬核艺术",
+      "高含金量"
+    ],
+    "grades": "10-11年级",
+    "applyDate": "Dec 1, 2026",
+    "deadline": "March 1, 2027",
+    "programDate": "June - August 2027 (3周、5周或6周)",
+    "website": "https://www.cmu.edu/pre-college/academic-programs/",
+    "shortIntro": "CMU的艺术类夏校享誉全美，建筑、设计、戏剧、音乐方向极为强势。",
+    "details": "建筑(5周): 设计工作室、建筑史、数字建模；Art(3/6周): 绘画雕塑数字媒体；设计(6周): 产品与传达设计；戏剧(6周): 音乐剧/表演，需试镜；音乐(3/6周): 私人课与合奏，需试镜。",
+    "requirements": "在线申请，推荐信，文书。戏剧和音乐需试镜/录像。艺术和建筑可能需要作品集。",
+    "language": "TOEFL 5.0+ (应为新量表)",
+    "fees": "$8,000+ - $12,000+"
+  },
+  {
+    "school": "Carnegie Mellon University 卡内基梅隆大学",
+    "name": "Pre-College Summer Session (大学学分暑期课程)",
+    "category": "综合性大学, 科学, 人文社科",
+    "tags": [
+      "带学分",
+      "30+门课",
+      "6周"
+    ],
+    "grades": "10-11年级",
+    "applyDate": "Now Open",
+    "deadline": "March 1, 2027 (Rolling)",
+    "programDate": "June 26 – August 7, 2027 (6周)",
+    "website": "https://www.cmu.edu/pre-college/academic-programs/summer-session.html",
+    "shortIntro": "修读CMU正式本科夏季课程，涵盖计算机、工程、科学、人文与社科30+门课程，可转大学学分。",
+    "details": "与CMU高水平学术标准接轨，证明在顶尖研究型大学取得成功的能力，完成后获得可转换的CMU大学学分。",
+    "requirements": "成绩单、SAT(可选)、1封推荐信、2篇300-500词文书（希望从CMU夏校收获什么；是什么让你准备好迎接大学高难度课程）。",
+    "language": "TOEFL 新量表5.0+ 等",
+    "fees": "$8,000+ - $12,000+ (详见官网)"
+  },
+  {
+    "school": "Brown University 布朗大学",
+    "name": "Brown Leadership Institute",
+    "category": "综合性大学, 商科",
+    "tags": [
+      "领导力",
+      "社会议题"
+    ],
+    "grades": "9-12年级",
+    "applyDate": "Jan 27, 2027",
+    "deadline": "May 7, 2027",
+    "programDate": "Jun 27-Jul 9 / Jul 11-23",
+    "website": "https://precollege.brown.edu/programs/leadership-institute",
+    "shortIntro": "通过研讨探讨全球议题并制定社区行动计划。",
+    "details": "2周在校项目。以往主题包括女性与领导力、难民政策、社会企业家精神等。每天上课5小时+课外作业2-3小时。",
+    "requirements": "成绩单，推荐信，文书(250-500字)。",
+    "language": "TOEFL 105+ (或官方线上测试)",
+    "fees": "$6,334"
+  },
+  {
+    "school": "Brown University 布朗大学",
+    "name": "Summer@Brown 及布朗预科系列项目 (Online / BEE / BELL / Pre-Bac / CRE / Global Classroom)",
+    "category": "综合性大学, 人文社科, 科学",
+    "tags": [
+      "常春藤",
+      "230+门课",
+      "多元模式"
+    ],
+    "grades": "9-12年级 (14-18岁，Pre-Bac限17岁+准高三/毕业生)",
+    "applyDate": "Jan 27, 2027",
+    "deadline": "May 7, 2027 (Rolling from Feb 3)",
+    "programDate": "June 14 – August 6, 2027 (依具体子项目1-7周不等)",
+    "website": "https://precollege.brown.edu/programs/summerbrown",
+    "shortIntro": "布朗大学旗舰预科矩阵，提供超230门校内与线上课程、海外研学、环境领导力、学分课与科研体验。",
+    "details": "包含：1) Summer@Brown (6.20-7.23, 1-3周校内无学分, 230+门课涵盖生物、商科法律、工程、文学、数理、心理社科等)；2) Brown Pre-College Online (6.21-7.23)；3) BEE体验式海外学习 (7.5-7.16, 巴塞罗那或牛津12天)；4) BELL环境领导力实验室 (7.12-7.23, 阿拉斯加/佛罗里达礁岛/罗德岛)；5) Pre-Baccalaureate (6.14-7.30, 7周线上本科同步学分课)；6) CRE课程研究体验 (6.14-7.16, 线上+校内独立课题)；7) Global Classroom (7.26-8.6, 线上+线下创业主题)。",
+    "requirements": "成绩单、推荐信、250-500词文书（二选一：谈一次意料之外的学习经历，或谈一项热爱的学科/活动如何助力你在布朗学习）。",
+    "language": "TOEFL 105+（或注册布朗官方线上测试替代）",
+    "fees": "详情见官网"
+  },
+  {
+    "school": "Rice University 莱斯大学",
+    "name": "Precollege Program (Online)",
+    "category": "综合性大学",
+    "tags": [
+      "线上"
+    ],
+    "grades": "13岁+",
+    "applyDate": "Now Open",
+    "deadline": "Rolling",
+    "programDate": "Flexible (全年开放)",
+    "website": "https://precollege.rice.edu/",
+    "shortIntro": "针对13岁以上学生的线上灵活探索项目，包含航天、AI、基因工程等。",
+    "details": "11门课可选（航天、AI、经济、医学、心理学等）。著名Rice教师提供视频课程与导师指导。完成后获结业证书。",
+    "requirements": "无需成绩单或推荐信，只需基本信息和申请动机。",
+    "language": "无硬性限制",
+    "fees": "详情见官网"
+  },
+  {
+    "school": "Washington University in St. Louis (WashU) 圣路易斯华盛顿大学",
+    "name": "High School Summer Scholars Program (高中夏季学者学分计划)",
+    "category": "综合性大学, 人文社科, 科学",
+    "tags": [
+      "带学分",
+      "5周",
+      "ED看重夏校"
+    ],
+    "grades": "10-11年级",
+    "applyDate": "Now Open",
+    "deadline": "Spring 2027 (详见官网)",
+    "programDate": "June 13 – July 17, 2027 (5周)",
+    "website": "https://precollege.washu.edu/high-school-summer-scholars-program",
+    "shortIntro": "注册修读1-2门WashU正式本科学分课程，涵盖人文社科、自然科学与数学，支持住校、走读或线上。",
+    "details": "由WashU各学科教授授课，除正式学分课程外，还搭配大学准备、社区建设及学业成功提升等丰富非学分活动。手册特别指出WashU非常看重申请者是否参加过本校夏校。",
+    "requirements": "高中成绩单、教师推荐信、个人陈述。",
+    "language": "TOEFL iBT 新量表 5.0+ 或 旧量表 90+",
+    "fees": "详情见官网"
+  },
+  {
+    "school": "Washington University in St. Louis (WashU) 圣路易斯华盛顿大学",
+    "name": "Pre-College Summer Institutes & Summer Launch (五大专题学院与启航营)",
+    "category": "综合性大学, 人文社科, 科学, 艺术",
+    "tags": [
+      "1-2周住宿",
+      "专题研究",
+      "无学分"
+    ],
+    "grades": "9-11年级",
+    "applyDate": "Now Open",
+    "deadline": "Spring 2027 (详见官网)",
+    "programDate": "Jun 13–26 / Jun 27–Jul 3 / Jul 11–24, 2027",
+    "website": "https://precollege.washu.edu/",
+    "shortIntro": "WashU五大无学分住宿专题项目：创意写作、环境研究、科研方法、古希腊文学研究及1周大学启航营。",
+    "details": "包含5个子项目：1) Creative Immersion Institute (6.13-6.26, 2周创意写作：随笔/诗歌/回忆录/剧本)；2) Environmental Studies Institute (跨学科环境挑战与社区实践)；3) Research Development Institute (6.13-6.26, 2周自选主题研究方法与批判性思维训练)；4) Ancient Studies Institute (7.11-7.24, 2周，2027主题：古希腊文学中的女英雄与反派)；5) High School Summer Launch (6.27-7.3, 1周大学规划与成长型思维工作坊)。",
+    "requirements": "高中成绩单、推荐信、申请文书。",
+    "language": "TOEFL iBT 新量表 5.0+ 或 旧量表 90+",
+    "fees": "详情见官网"
+  },
+  {
+    "school": "Vanderbilt University 范德堡大学",
+    "name": "Programs for Talented Youth (PTY) — Vanderbilt Summer Academy (VSA)",
+    "category": "综合性大学, 科学, 人文社科, 艺术",
+    "tags": [
+      "天才营",
+      "加速学术",
+      "1周多期"
+    ],
+    "grades": "9-11年级 (资优生)",
+    "applyDate": "Dec 15, 2026 (2027年1月5日起每周放榜)",
+    "deadline": "Open throughout Spring 2027 (Rolling)",
+    "programDate": "S1: Jun 13-19 / S2: Jun 20-26 / S3: Jun 27-Jul 3 / S4: Jul 11-17 / S5: Jul 18-24",
+    "website": "https://pty.vanderbilt.edu/vsa-courses/#eleven-twelve",
+    "shortIntro": "范德堡大学资优少年项目(VSA)，5期跨学科高强度研讨课，涵盖神经科学、药理学、量子化学、法律与作曲等。",
+    "details": "上午专家授课，下午教师设计强化课堂体验。代表课程：认知神经科学、日常流行病学、疾病药理学、细胞生物化学、文化人类学、音乐商业、量子化学、Python探索物理、词曲创作、成瘾神经科学、法学速成、临床心理学、多组学(Multi-Omics)、癌症信号传导、粒子加速器物理、古典声乐、青年作曲家学院等。",
+    "requirements": "成绩单、教师推荐信、600词以内文书（阐述为何参加密集学术夏校及第一志愿选课动机）、标化能力证明(ACT/SAT/PreACT/PSAT或心理学家施测的能力评估)。",
+    "language": "需提交标化成绩(ACT/SAT/PreACT/PSAT等)",
+    "fees": "详情见官网"
+  },
+  {
+    "school": "University of California, Berkeley 伯克利大学",
+    "name": "Berkeley Business Academy for Youth (B-BAY)",
+    "category": "综合性大学, 商科",
+    "tags": [
+      "Haas商学院",
+      "创业"
+    ],
+    "grades": "9-12年级",
+    "applyDate": "April 2027",
+    "deadline": "Nov-Jan (Bootcamp), June-Sep (Launchpad)",
+    "programDate": "June - July (多期详见详情)",
+    "website": "https://haas.berkeley.edu/business-academy/",
+    "shortIntro": "Haas商学院官方商业与创业夏校，全球招生50人，录取率10%。",
+    "details": "包含4个路径：Residency(商业基础与团队协作, 6.13-7.10分两期); AI for Entrepreneurs(利用AI进行原型设计, 6.20-7.2); Startup Launchpad(长期线上); Founder Bootcamp(面向已有创业基础的学生, 7.18-7.31)。",
+    "requirements": "成绩单，文书，推荐信。",
+    "language": "英语流利",
+    "fees": "Residency: $8,250 / AI走读: $5,995"
+  },
+  {
+    "school": "University of California, Berkeley 伯克利大学",
+    "name": "Berkeley Pre-College Scholars: Summer Residential Track",
+    "category": "综合性大学",
+    "tags": [
+      "加州伯克利",
+      "带学分",
+      "6-8周住宿"
+    ],
+    "grades": "10-11年级 (年满16岁)",
+    "applyDate": "Feb 1, 2027",
+    "deadline": "March 8, 2027 (取消截止 Apr 8)",
+    "programDate": "Session C (8周): Jun 21–Aug 13 / Session D (6周): Jul 6–Aug 13, 2027",
+    "website": "https://precollege.berkeley.edu/residential",
+    "shortIntro": "修读两门UC Berkeley正式暑期学分课程，入住伯克利校园并参加招生官探索工作坊。",
+    "details": "与来自全球的优秀高中生同堂学习，获得UC Berkeley大学学分，由本科生驻校助理与导师(RAMS)带领开展社区活动与实地考察。",
+    "requirements": "高中成绩单、个人文书等。",
+    "language": "TOEFL 80+ / IELTS 6.5+",
+    "fees": "详情见官网"
+  },
+  {
+    "school": "University of California, Berkeley 伯克利大学",
+    "name": "embARC Summer Design Academy (Design + Architecture)",
+    "category": "综合性大学, 艺术",
+    "tags": [
+      "建筑与城规",
+      "作品集",
+      "1-5学分"
+    ],
+    "grades": "10-11年级 (Rising 11th & 12th)",
+    "applyDate": "Now Open",
+    "deadline": "Spring 2027 (Rolling)",
+    "programDate": "July 6 – July 30, 2027 (4周全日制)",
+    "website": "https://ced.berkeley.edu/academics/summer-programs/embarc-summer-design-academy",
+    "shortIntro": "伯克利环境设计学院(CED)主办的4周建筑、城市设计与可持续发展夏校，获官方学分与作品集。",
+    "details": "在Bauer Wurster Hall开展项目式学习，包含挑战性设计作业、导师1对1辅导、实地考察及社区非营利组织建造项目。结业收获可用于环境设计类大学申请的完整作品集及1-5个UCB学分。",
+    "requirements": "成绩单、申请短文等。",
+    "language": "TOEFL 80+ / IELTS 6.5+",
+    "fees": "详情见官网"
+  },
+  {
+    "school": "University of California, Los Angeles (UCLA)",
+    "name": "UCLA Emerging Filmmakers",
+    "category": "综合性大学, 艺术, 传媒",
+    "tags": [
+      "电影",
+      "影视制作"
+    ],
+    "grades": "9-12年级",
+    "applyDate": "Feb 17, 2027",
+    "deadline": "Rolling",
+    "programDate": "June 21 - August 20 (各Track不同)",
+    "website": "https://summer.ucla.edu/programs/summer-intensive-studies/",
+    "shortIntro": "与影视行业专业人士密切合作，提供数字电影制作、电视编剧、摄影、传统动画等方向。",
+    "details": "依托UCLA戏剧、电影与电视学院(TFT)顶级设备与制片空间，共设5大Track：Track 1 数字电影制作 Digital Filmmaking (S-B: 7.11-7.30 / S-C: 8.1-8.20)；Track 2 电视编剧 TV Writing (S-A: 6.27-7.10)；Track 3 电影摄影 Cinematography (S-B: 7.11-7.16 / S-C: 7.25-7.30)；Track 4 主题公园影视史 Media Parks (S-A: 7.25-8.6)；Track 5 传统动画 Traditional Animation (S-A: 6.21-7.30)。",
+    "requirements": "成绩单，相关文书。无须繁复作品集但看重兴趣。",
+    "language": "TOEFL: 编剧/传媒 100+; 电影制作/动画 80+",
+    "fees": "详情见官网"
+  },
+  {
+    "school": "University of California, Los Angeles (UCLA)",
+    "name": "UCLA Summer Courses, Summer Online, Intensives & Pre-College Focus Series",
+    "category": "综合性大学, 人文社科, 科学",
+    "tags": [
+      "加州大学",
+      "最多10学分",
+      "多学科"
+    ],
+    "grades": "9-12年级",
+    "applyDate": "Now Open",
+    "deadline": "April 1, 2027 (需签证国际生截止)",
+    "programDate": "Jun 21–Jul 9 / Jul 12–30 / Aug 2–20, 2027",
+    "website": "https://summer.ucla.edu/courses/summer-courses/",
+    "shortIntro": "UCLA官方学分暑期课程与预科聚焦系列，高中生可选修1-2门课（最多10学分）。",
+    "details": "涵盖天文学、大气与海洋科学、化学、传播学、计算机科学、地球与行星科学、经济学、工程、英语写作、影视、艺术史、人类学等数十个学科领域，含线下、线上及3周密集课(Summer Intensives)。",
+    "requirements": "高中成绩单及课程先修要求。",
+    "language": "需满足UCLA国际生语言要求",
+    "fees": "按学分计算"
+  },
+  {
+    "school": "University of Notre Dame 圣母大学",
+    "name": "Leadership Seminars",
+    "category": "综合性大学, 商科, 人文社科",
+    "tags": [
+      "全额资助",
+      "高选拔",
+      "学分"
+    ],
+    "grades": "11年级",
+    "applyDate": "Now Open",
+    "deadline": "Jan 20, 2027",
+    "programDate": "Session I: Jun 19-30 / Session II: Jul 10-21",
+    "website": "https://precollege.nd.edu/leadership-seminars/",
+    "shortIntro": "每年录取150名顶尖学霸。全免学费/食宿费。完成获学分。",
+    "details": "课程探讨AI与全球商业、现代暴力与和平、美国不平等、投资的力量等。极高的学术与领导力选拔标准。",
+    "requirements": "高中成绩单，推荐信，标化成绩(最晚Jan 31提交)。",
+    "language": "TOEFL / IELTS",
+    "fees": "录取后学校承担学费及食宿"
+  },
+  {
+    "school": "University of Notre Dame 圣母大学",
+    "name": "Notre Dame Summer Scholars",
+    "category": "综合性大学, 人文社科, 科学, 商科",
+    "tags": [
+      "2周住宿",
+      "1学分",
+      "30+方向"
+    ],
+    "grades": "10-11年级",
+    "applyDate": "Oct 19, 2026",
+    "deadline": "Spring 2027 (详见官网)",
+    "programDate": "Session I: June 19 – July 3 / Session II: July 10 – July 24, 2027",
+    "website": "https://precollege.nd.edu/summer-scholars/",
+    "shortIntro": "圣母大学两周校园住宿预科项目，提供人文社科、神经科学、工程与商科等30+门大学预备课程。",
+    "details": "小班研讨与实验结合，深度体验圣母大学学术氛围与校园社区生活，完成课程可获得1个圣母大学学分。",
+    "requirements": "高中成绩单、推荐信、申请文书。",
+    "language": "国际生需提供 TOEFL / IELTS 等语言成绩",
+    "fees": "详情见官网"
+  },
+  {
+    "school": "Emory University 埃默里大学",
+    "name": "Emory Pre-College Program",
+    "category": "综合性大学, 人文社科, 科学",
+    "tags": [
+      "2周体验",
+      "书面评估",
+      "无学分"
+    ],
+    "grades": "10-11年级 (开课前满15周岁)",
+    "applyDate": "Now Open",
+    "deadline": "May 3, 2027 (Rolling)",
+    "programDate": "Session A: Jun 13–26 / Session B: Jun 27–Jul 10 / Session C: Jul 11–24, 2027",
+    "website": "https://precollege.emory.edu/programs/index.html",
+    "shortIntro": "由埃默里大学教授授课的两周大学级非学分学术课，结业颁发书面评估与结业证书。",
+    "details": "涵盖生物医学、心理学、公共卫生、人文社科等埃默里优势学科，并结合亚特兰大与埃默里校园参访活动。",
+    "requirements": "高中成绩单、推荐信、文书。",
+    "language": "TOEFL 104+ (新版5+) / IELTS 7.5+ / Duolingo 130+ / SAT阅读文法700+ / ACT 30+",
+    "fees": "详情见官网"
+  },
+  {
+    "school": "Georgetown University 乔治城大学",
+    "name": "Business and Leadership Academy",
+    "category": "商科",
+    "tags": [
+      "政治商科强校"
+    ],
+    "grades": "高中生",
+    "applyDate": "Now Open",
+    "deadline": "May 1",
+    "programDate": "Business: Jul 18-Aug 6 / Entrepreneurship: Jun 13-25",
+    "website": "https://summer.georgetown.edu/programs/SHS34/business-leadership-academy/",
+    "shortIntro": "为高中生提供商科概览、管理领导力及创业构思项目。",
+    "details": "Business & Leadership侧重商科决策管理；Entrepreneurship Academy侧重创业构思、市场调研及商业计划展示。",
+    "requirements": "个人陈述，推荐信，成绩单。",
+    "language": "TOEFL 90+ / IELTS 7.0+",
+    "fees": "2月1日前免申请费"
+  },
+  {
+    "school": "Georgetown University 乔治城大学",
+    "name": "Hoya Summer High School Sessions — Summer College",
+    "category": "综合性大学, 人文社科, 商科",
+    "tags": [
+      "带学分",
+      "23门本科课"
+    ],
+    "grades": "10-11年级",
+    "applyDate": "Nov 16, 2026",
+    "deadline": "ED: March 1, 2027 / Final: May 1, 2027",
+    "programDate": "Summer 2027 (详见官网)",
+    "website": "https://summer.georgetown.edu/programs/SHS04/summer-college/how-to-apply/",
+    "shortIntro": "乔治城大学实践导向的本科学分夏校，开放23门大学正式课程供高中生选修。",
+    "details": "与乔治城本科生同堂上课，修读国际关系、政治、经济、人文及科学等正式大学学分课程。",
+    "requirements": "300-500词个人陈述(Personal Statement)、推荐信、高中成绩单。",
+    "language": "TOEFL 90+ (新版4.5+) / IELTS 7.0+ / Duolingo 115+（成绩须在2年有效期内）",
+    "fees": "$50申请费 (学费按学分计)"
+  },
+  {
+    "school": "University of Michigan 密歇根大学",
+    "name": "Michigan Ross Summer Business Academy",
+    "category": "商科",
+    "tags": [
+      "Ross商学院"
+    ],
+    "grades": "11-12年级",
+    "applyDate": "Now Open",
+    "deadline": "Jan 10, 2027",
+    "programDate": "Summer 2027",
+    "website": "https://michiganross.umich.edu/undergraduate/summer-business-academy",
+    "shortIntro": "Ross商学院商业探索、团队任务与实践。",
+    "details": "官网明确优先考虑美国公民及永久居民，国际学生应先确认适用性。",
+    "requirements": "详情见官网",
+    "language": "英语流利",
+    "fees": "详情见官网"
+  },
+  {
+    "school": "University of Michigan - Ann Arbor 密歇根大学安娜堡分校",
+    "name": "Michigan Math and Science Scholars (MMSS) 密歇根大学数学科学学者项目",
+    "category": "综合性大学, 数学, 科学",
+    "tags": [
+      "数理强校",
+      "小班科研",
+      "高性价比"
+    ],
+    "grades": "9-11年级 (Rising 10th-12th, 开课时满14岁)",
+    "applyDate": "Mid-January 2027",
+    "deadline": "Spring 2027 (TBD)",
+    "programDate": "Summer 2027 (2周/期，详见官网)",
+    "website": "https://sites.lsa.umich.edu/mmss/",
+    "shortIntro": "由美国数学学会与密歇根大学支持赞助，涵盖数学、物理、化学、天文、生物、心理等小班沉浸式夏校。",
+    "details": "由密歇根大学LSA文理学院教授执教，开设人类学、天文学、化学、生态与进化生物学、地球与环境科学、数学、古生物学、心理学、物理学等前沿课题与实验室体验。",
+    "requirements": "高中成绩单（可非正式）、教师推荐信、个人陈述（需包含已修课程、计算机经验及吸引你的研究兴趣）。",
+    "language": "英语流利",
+    "fees": "学费 $2,740 + $100申请费（不可退）"
+  },
+  {
+    "school": "University of Virginia (UVA) 弗吉尼亚大学",
+    "name": "UVA Summer Session",
+    "category": "综合性大学",
+    "tags": [
+      "带学分",
+      "公立常春藤"
+    ],
+    "grades": "高中生",
+    "applyDate": "Now Open",
+    "deadline": "开课前2个月",
+    "programDate": "Summer 2027",
+    "website": "https://summer.virginia.edu/",
+    "shortIntro": "作为非学位学生（Visiting Student）在UVA上学分课。",
+    "details": "国际生如需F-1签证，必须全职注册（至少6学分，最多包含3个线上学分）。最多选2门课。",
+    "requirements": "填写 Non-Degree Student form，有先修课要求的课程需经教授批准。",
+    "language": "TOEFL 90+ (写作22/口语22/阅读23/听力23) / IELTS 7.0",
+    "fees": "按学分计算"
+  },
+  {
+    "school": "University of North Carolina--Chapel Hill (UNC) 北卡罗来纳大学教堂山分校",
+    "name": "Summer School Visitor",
+    "category": "综合性大学",
+    "tags": [
+      "带学分",
+      "公立常春藤"
+    ],
+    "grades": "高中生",
+    "applyDate": "Early February 2027",
+    "deadline": "Session 1: March 1 (国际生) / Session 2: March 1 (国际生) 或 June 3",
+    "programDate": "Summer 2027 (Session 1 / Session 2)",
+    "website": "https://summer.unc.edu/visiting-students/",
+    "shortIntro": "与来自全球6000多名学生及UNC本校学生一起上学术课程。",
+    "details": "提供真实的公立大校大学课堂体验，需注册为 Visiting Student。",
+    "requirements": "在线创建账户，提交成绩单。",
+    "language": "英语流利",
+    "fees": "按学分计算"
+  },
+  {
+    "school": "University of Southern California (USC) 南加州大学",
+    "name": "USC Cinematic Arts Summer Program",
+    "category": "艺术, 传媒",
+    "tags": [
+      "全美最强电影学院",
+      "6学分"
+    ],
+    "grades": "16岁+",
+    "applyDate": "Now Open",
+    "deadline": "March 15, 2027",
+    "programDate": "June 25 - August 6, 2027 (6 weeks)",
+    "website": "https://cinema.usc.edu/summer/",
+    "shortIntro": "全美最强电影学院举办的6周沉浸式夏校，带大学学分。",
+    "details": "方向包括：导演、剧本写作、剪辑、动画、游戏设计及影视产业研究。由业内知名专业人士授课，使用顶级设施。",
+    "requirements": "视频回答，400词个人陈述，400词写作样本，1封推荐信。",
+    "language": "英语流利",
+    "fees": "$2,539 per unit (通常算多个学分)"
+  },
+  {
+    "school": "University of Southern California (USC) 南加州大学",
+    "name": "USC Summer Programs (Academic & Business 四周学分夏校)",
+    "category": "综合性大学, 商科, 科学, 人文社科",
+    "tags": [
+      "带学分",
+      "4周"
+    ],
+    "grades": "高中生",
+    "applyDate": "Now Open",
+    "deadline": "March 12, 2027 (国际生)",
+    "programDate": "June 21 – July 16, 2027 (4周)",
+    "website": "https://precollege.usc.edu/summer-programs/",
+    "shortIntro": "为期四周的带大学学分的严格学术夏校，由USC教授授课。",
+    "details": "为期四周的带大学学分严格学术夏校，由USC教授授课。包含商科热门方向（Introduction to Business、Exploring Entrepreneurship、Analytics: The Power of Data for Businesses）以及工程、科学、人文、社科等课程。不同课程不能同时修读。国际生必须住校（无走读选项）、办理F-1签证并自动投保Aetna医疗保险。",
+    "requirements": "成绩单。可选择3门课但只会被录取和安排1门。",
+    "language": "SAT, ACT, TOEFL, IELTS, PTE, 或 Duolingo",
+    "fees": "详情见官网"
+  },
+  {
+    "school": "Georgia Institute of Technology 佐治亚理工学院",
+    "name": "Pre-College Programs (Design, Music Tech, Architecture)",
+    "category": "综合性大学, 艺术",
+    "tags": [
+      "理工强校",
+      "设计/建筑"
+    ],
+    "grades": "11-12年级",
+    "applyDate": "Now Open",
+    "deadline": "TBD",
+    "programDate": "Summer 2027 (2 weeks)",
+    "website": "https://design.gatech.edu/precollege",
+    "shortIntro": "提供工业设计、音乐技术、建筑、城市规划等两周高强度工作坊。",
+    "details": "工业设计：从概念到3D实体制作；音乐科技：机器学习、沉浸音频与音乐制作；建筑：在设计学院工作室进行。可积累极佳的作品集素材。",
+    "requirements": "详见官网",
+    "language": "英语流利",
+    "fees": "详情见官网"
+  },
+  {
+    "school": "New York University (NYU) 纽约大学",
+    "name": "Tisch Summer High School Residential Program",
+    "category": "综合性大学, 艺术",
+    "tags": [
+      "Tisch学院",
+      "艺术学分"
+    ],
+    "grades": "10-11年级 (15岁以上)",
+    "applyDate": "Now Open",
+    "deadline": "Dec 1, 2026",
+    "programDate": "July 11 - August 7, 2027",
+    "website": "https://tisch.nyu.edu/special-programs/high-school-programs",
+    "shortIntro": "全球顶尖艺术夏校，涵盖电影制作、戏剧、游戏设计等，获4-6大学学分。",
+    "details": "方向包含：动画、舞蹈、戏剧、制片与设计、剧本写作、电影、游戏设计、摄影、Clive Davis录音艺术。强制住校。",
+    "requirements": "GPA 3.0+。创意简历，文书，2封推荐信，成绩单，作品集(具体视专业)。",
+    "language": "TOEFL 100 / IELTS 7.5 / Duolingo 135",
+    "fees": "Tuition-based"
+  },
+  {
+    "school": "New York University (NYU) 纽约大学",
+    "name": "NYU Steinhardt High School Summer Art Intensive",
+    "category": "艺术",
+    "tags": [
+      "艺术",
+      "极高选拔"
+    ],
+    "grades": "10-11年级",
+    "applyDate": "Now Open",
+    "deadline": "Feb 15, 2026 (往届参考)",
+    "programDate": "Summer 2027",
+    "website": "https://steinhardt.nyu.edu/programs/art-education/high-school-programs",
+    "shortIntro": "为有抱负的年轻艺术家创建的紧密社区，竞争极其激烈，仅录取54人。",
+    "details": "学生将被分成三个核心小组共同上课，包括数字艺术、绘画和雕塑。极高的选拔性保证了强烈的学术氛围。",
+    "requirements": "需要10-20页高质量作品集。",
+    "language": "TOEFL 100",
+    "fees": "$7,273 (往届参考)"
+  },
+  {
+    "school": "New York University (NYU) 纽约大学",
+    "name": "NYU Stern 商学院线上夏校 (Future Business Leaders Webinar)",
+    "category": "综合性大学, 商科",
+    "tags": [
+      "Stern商学院",
+      "线上",
+      "高性价比"
+    ],
+    "grades": "9-11年级高中生",
+    "applyDate": "Now Open",
+    "deadline": "July 1, 2027",
+    "programDate": "August 3 – August 31, 2027",
+    "website": "https://www.nyu.edu/admissions/high-school-and-middle-school-programs/high-school-programs/future-business-leaders-webinar-series-for-high-school-students.html",
+    "shortIntro": "NYU Pre-College旗下由Stern商学院教授亲授的线上商业领袖系列研讨课。",
+    "details": "聚焦商业高管见解与职业发展价值，由Stern商学院教授授课，内容涵盖会计、金融、市场营销、行为经济学等核心商科领域。",
+    "requirements": "在线报名申请。",
+    "language": "英语流利",
+    "fees": "$350"
+  },
+  {
+    "school": "New York University (NYU) 纽约大学",
+    "name": "Summer Journalism @ NYU 纽约大学新闻学夏校",
+    "category": "综合性大学, 传媒, 新闻传媒",
+    "tags": [
+      "NYU新闻学院",
+      "带学分",
+      "6周"
+    ],
+    "grades": "10-11年级 (Rising 11th-12th)",
+    "applyDate": "Feb 1 (参考往届)",
+    "deadline": "March 13 (参考往届，2027待更新)",
+    "programDate": "July 1 – August 12 (6周，参考往届)",
+    "website": "https://journalism.nyu.edu/about-us/summer-journalism-at-nyu/",
+    "shortIntro": "纽约大学Arthur L. Carter新闻学院官方预科项目，在纽约媒体中心学习新闻调查、采访与多媒体报道。",
+    "details": "NYU预科分学院夏校之一，不仅为高中生提供大学预科等级的新闻写作与多媒体报道课程，还共享NYU新闻学院资源。联系方式：journalism.summer@nyu.edu。",
+    "requirements": "高中成绩单（包含9年级起）、个人陈述(Personal Statement)。",
+    "language": "需提交 TOEFL 等语言成绩",
+    "fees": "$7,664 (参考)"
+  },
+  {
+    "school": "Boston College 波士顿学院",
+    "name": "Boston College Experience (BCE)",
+    "category": "综合性大学",
+    "tags": [
+      "耶稣会",
+      "学分/无学分"
+    ],
+    "grades": "10-12年级 (15-18岁)",
+    "applyDate": "Dec 2026",
+    "deadline": "TBD",
+    "programDate": "Session 1: Jun 28–Jul 9 / Session 2: Jul 12–23 / Session 3: Jul 26–Aug 6",
+    "website": "https://www.bc.edu/bc-web/sites/bc-experience.html",
+    "shortIntro": "提供2周非学分项目或6周高强度荣誉带学分项目。",
+    "details": "2周项目涵盖商业、经济、历史、法证等。6周荣誉项目(仅限高二/高三)最高可获8个大学学分。注意：申请了6周项目的学生不能申请2周项目。",
+    "requirements": "高中成绩单，文书。",
+    "language": "英语流利",
+    "fees": "详情见官网"
+  },
+  {
+    "school": "Tufts University 塔夫茨大学",
+    "name": "Tufts Pre-College Programs",
+    "category": "综合性大学, 科学",
+    "tags": [
+      "医学预科",
+      "领导力"
+    ],
+    "grades": "10-12年级",
+    "applyDate": "Dec 14, 2026",
+    "deadline": "May 1, 2027 (Rolling)",
+    "programDate": "Summer 2027",
+    "website": "https://universitycollege.tufts.edu/pre-college",
+    "shortIntro": "包含6周大学体验课程及知名的 Mini Med School 和社会变革领导力项目。",
+    "details": "Mini Med School 极度热门。另外提供单独的双学分课程（Dual Enrollment），完成后留有作品集和大学水平文书。",
+    "requirements": "高中成绩单，推荐信，家长同意书，项目专属文书。",
+    "language": "Proof of English proficiency",
+    "fees": "需提交Deposit保留位置"
+  },
+  {
+    "school": "University of California, Davis (UC Davis)",
+    "name": "Pre-College on Campus",
+    "category": "综合性大学",
+    "tags": [
+      "加州大学"
+    ],
+    "grades": "9-12年级",
+    "applyDate": "Now Open",
+    "deadline": "April 30, 2027",
+    "programDate": "July 6 或 July 20 开始 (10天项目)",
+    "website": "无明确URL，需在UCD官网搜索",
+    "shortIntro": "提供商业、工程、环境科学、农业及动物科学(全美极强)的探索夏校。",
+    "details": "为期10天的校园沉浸式体验。对于国际生签证要求需提前与校方确认。",
+    "requirements": "成绩单",
+    "language": "英语流利",
+    "fees": "详情见官网"
+  },
+  {
+    "school": "Boston University 波士顿大学 (PROMYS)",
+    "name": "PROMYS 青年科学家数学计划",
+    "category": "数学",
+    "tags": [
+      "三大数学营"
+    ],
+    "grades": "高中生",
+    "applyDate": "Now Open",
+    "deadline": "End of February 2027 (TBD)",
+    "programDate": "June 27 – August 7, 2027",
+    "website": "https://promys.org/",
+    "shortIntro": "克雷数学中心资助，全球三大数学营之一，深度探索创造性数学世界。",
+    "details": "1989年创立，由克雷数学中心(Clay Mathematics Institute)资助、波士顿大学数学系举办的6周住校数学营，预计录取80人。专注数论深度探索，至少3名BU教授授课并有学术界与工业界著名数学家讲座。",
+    "requirements": "不强制托福，但极度看重入学测试题。需成绩单与推荐信。",
+    "language": "能支持全程参加即可",
+    "fees": "详情见官网"
+  },
+  {
+    "school": "Boston University 波士顿大学",
+    "name": "Tanglewood Institute (BUTI)",
+    "category": "艺术",
+    "tags": [
+      "顶尖音乐营",
+      "波士顿交响乐团"
+    ],
+    "grades": "高中生",
+    "applyDate": "Now Open",
+    "deadline": "Jan 15, 2027 (Rolling after)",
+    "programDate": "July 4 – August 14, 2027",
+    "website": "https://www.bu.edu/cfa/tanglewood/",
+    "shortIntro": "BU与波士顿交响乐团合办的52年历史顶尖音乐项目。",
+    "details": "包含创作、指挥、竖琴、钢琴、弦乐、管弦乐、声乐等10大类。",
+    "requirements": "Audition (试音), 个人陈述, 推荐信。",
+    "language": "英语流利",
+    "fees": "详情见官网"
+  },
+  {
+    "school": "Boston University 波士顿大学",
+    "name": "Visual Arts Summer Institute (VASI)",
+    "category": "艺术",
+    "tags": [
+      "视觉艺术",
+      "走读",
+      "3学分"
+    ],
+    "grades": "15-18岁",
+    "applyDate": "Now Open",
+    "deadline": "Rolling",
+    "programDate": "June 28 – July 23, 2027",
+    "website": "https://www.bu.edu/cfa/vasi/",
+    "shortIntro": "高强度视觉艺术项目，构建出色的艺术作品集，自带3个大学学分。",
+    "details": "介绍专业艺术实践材料和方法，体验大学艺术课堂。",
+    "requirements": "在线申请，简短文书，1封艺术老师推荐信。",
+    "language": "TOEFL 5.0+",
+    "fees": "$3,900"
+  },
+  {
+    "school": "Boston University 波士顿大学",
+    "name": "BU Summer Term Pre-College Programs",
+    "category": "综合性大学, 科学",
+    "tags": [
+      "科研",
+      "带学分"
+    ],
+    "grades": "高中生",
+    "applyDate": "Now Open",
+    "deadline": "TBD",
+    "programDate": "June - August 2027",
+    "website": "https://www.bu.edu/summer/high-school-programs/",
+    "shortIntro": "包括极难录取的科学研究项目 (RISE) 和其他带学分的荣誉课程。",
+    "details": "包含 High School Honors, RISE (科研), AIM (学术沉浸) 和 Summer Challenge (两周研讨课)。",
+    "requirements": "推荐信、成绩单。国际生申请High School Honors可获F-1签证支持，需交财产证明和护照拷贝。",
+    "language": "英语水平证明",
+    "fees": "详情见官网"
+  },
+  {
+    "school": "Boston University 波士顿大学",
+    "name": "BU Summer Theatre Institute — Prologue (戏剧学院夏校)",
+    "category": "综合性大学, 艺术",
+    "tags": [
+      "戏剧表演/舞台设计",
+      "3学分",
+      "4周走读"
+    ],
+    "grades": "9-12年级 (15-18岁)",
+    "applyDate": "Dec 18, 2026",
+    "deadline": "Rolling",
+    "programDate": "July 12 – August 6, 2027 (4周，无住宿选项)",
+    "website": "https://www.bu.edu/cfa/prologue/",
+    "shortIntro": "波士顿大学艺术学院4周专业交互式戏剧夏校，分表演与舞台制作两大方向，自带3个BU大学学分。",
+    "details": "1) Performance Track (表演方向): 涵盖大学水平的表演、形体、音乐剧歌曲叙事、文本分析、戏剧史与集体即兴创作；2) Design, Production & Management Track (设计、制作与舞台管理方向): 涵盖舞台设计、舞台管理、文本分析、戏剧史与协作创排。注：该项目不提供校内住宿(No residential options)。",
+    "requirements": "在线申请、大头照(Headshot)、个人简历(Resume)、个人文书及意向陈述(书面或视频)、1封推荐信及申请费。",
+    "language": "需满足BU国际生语言要求",
+    "fees": "$3,900 (获3个大学学分)"
+  },
+  {
+    "school": "Wake Forest University 维克森林大学",
+    "name": "Summer Immersion Program",
+    "category": "综合性大学",
+    "tags": [
+      "一周体验",
+      "职业探索"
+    ],
+    "grades": "9-12年级",
+    "applyDate": "Nov 1, 2026",
+    "deadline": "TBD",
+    "programDate": "Summer 2027",
+    "website": "https://immersion.summer.wfu.edu/",
+    "shortIntro": "一周高强度行业探索营，涵盖商业、法律、医学等。",
+    "details": "通过接触业内顶尖资源和师资，在一周内体验真实的职业路线，适合探索未来专业。",
+    "requirements": "两篇文书，1封老师或升学指导推荐信，Self-reported GPA (不需要正式成绩单)。必须完全流利使用英文。",
+    "language": "英语流利",
+    "fees": "$65申请费"
+  },
+  {
+    "school": "Villanova University 维拉诺瓦大学",
+    "name": "Pre-College Summer Academy (PCSA)",
+    "category": "综合性大学",
+    "tags": [
+      "3+1学分"
+    ],
+    "grades": "11-12年级 (Rising Juniors & Seniors)",
+    "applyDate": "Now Open",
+    "deadline": "April 5, 2027",
+    "programDate": "June 26 - July 17, 2027",
+    "website": "https://www.villanova.edu/university/summer-sessions/pre-college-summer-academy.html",
+    "shortIntro": "为期三周的沉浸式项目，最多可获得4个大学学分。",
+    "details": "学生选修一门3学分专业课（如以人为本工程设计、公共演讲、生物医学工程等）+ 1门1学分的大学过渡预备课。",
+    "requirements": "成绩单。接受后需交 $2000 押金。",
+    "language": "英语流利",
+    "fees": "详情见官网"
+  },
+  {
+    "school": "University of California, Santa Barbara (UCSB) 加州大学圣芭芭拉分校",
+    "name": "Summer Research Academies (SRA) 暑期科研学院",
+    "category": "综合性大学, 科学, 人文社科",
+    "tags": [
+      "项目制科研",
+      "4学分",
+      "4周"
+    ],
+    "grades": "9-11年级",
+    "applyDate": "Dec 15, 2026",
+    "deadline": "Priority: Feb 9 / Regular: Mar 2 / Late: Mar 29, 2027",
+    "programDate": "June 25 – July 23, 2027 (4周)",
+    "website": "https://www.summer.ucsb.edu/programs/summer-research-academies/overview",
+    "shortIntro": "UCSB著名的4周项目制导向科研夏校，涵盖STEM、人文与社科12大前沿方向，获4个大学学分。",
+    "details": "在活跃科研学者指导下选定课题开展研究并在结业研讨会汇报，含GRIT talks顶尖学者讲座。12大方向示例：概率计算与机器智能、技术哲学、城市数据偏见、单基因疾病CRISPR基因编辑、微芯片光子学、网络社会运动、近原子分子视觉、政策影响建模、医学伦理、重思AI历史、面部表情计算智能、机器人动力学与控制。",
+    "requirements": "加权GPA 3.60+、高中成绩单、500词以内主文书（为何对所选Track感兴趣及希望探索的问题）、4道150词以内简答题（启发你的学者、团队协作角色、个人独特经历、面对挫折与成长）。",
+    "language": "国际生无需提交TOEFL等语言考试成绩",
+    "fees": "$9,874 (参考)"
+  },
+  {
+    "school": "University of California, Santa Barbara (UCSB) 加州大学圣芭芭拉分校",
+    "name": "Research Mentorship Program (RMP) 科研导师计划",
+    "category": "综合性大学, 科学, 人文社科",
+    "tags": [
+      "顶级科研",
+      "8学分",
+      "录取率4-6%"
+    ],
+    "grades": "10-11年级 (极优生)",
+    "applyDate": "Dec 15, 2026",
+    "deadline": "Priority: Feb 15, 2027 / Final: Mar 9, 2027",
+    "programDate": "June 14 – July 30, 2027 (6.5周)",
+    "website": "https://www.summer.ucsb.edu/programs/research-mentorship-program/overview",
+    "shortIntro": "UCSB王牌高选拔科研夏校，录取率仅4-6%，与导师1对1匹配开展跨学科大学水平研究，获8个学分。",
+    "details": "每位学生与一名研究生、博士后或教授导师匹配，深入探索最新科研课题，撰写学术论文并在研讨会发表演讲，结业获8个UCSB大学学分。",
+    "requirements": "校内成绩单、AP成绩单、500词以内个人陈述（提出一个基于过程的研究问题并阐述研究思路）、4道150词以内简答题（激发学习热情的经历、何为有道德的研究者、希望培养的技能、如何应对科研中的失败与阻碍）。",
+    "language": "英语流利",
+    "fees": "$13,274 (参考)"
+  },
+  {
+    "school": "Rutgers University-New Brunswick 罗格斯大学",
+    "name": "Pre-College Summer Academies",
+    "category": "综合性大学",
+    "tags": [
+      "一周住宿"
+    ],
+    "grades": "10-11年级 (16-18岁)",
+    "applyDate": "Now Open",
+    "deadline": "TBD",
+    "programDate": "Summer 2027",
+    "website": "https://precollegesummer.rutgers.edu/academies",
+    "shortIntro": "一周的沉浸式住宿研讨班。",
+    "details": "参加讲座、实地考察、活动。结束后可获得数字徽章(Digital Badge)用于简历和申请。",
+    "requirements": "GPA 3.0+。必须在2026年夏季前满16岁(PDF原文如此，应为2027夏季)。",
+    "language": "English language proficiency",
+    "fees": "详情见官网"
+  },
+  {
+    "school": "Case Western Reserve University 凯斯西储大学",
+    "name": "Pre-College Online Courses",
+    "category": "综合性大学",
+    "tags": [
+      "全线上",
+      "导师指导"
+    ],
+    "grades": "13岁+",
+    "applyDate": "全年开放",
+    "deadline": "Rolling",
+    "programDate": "多期 2周 / 4周项目",
+    "website": "https://case.precollegeprograms.org/",
+    "shortIntro": "全线上学术探索课程，视频授课搭配导师指导。",
+    "details": "科目涵盖神经科学、工程3D建模、天体物理、生物医学工程、社会企业家精神等。完成后获结业证书。",
+    "requirements": "在线填写申请表即可。",
+    "language": "英语流利",
+    "fees": "$1,595/课"
+  },
+  {
+    "school": "University of Rochester 罗切斯特大学",
+    "name": "Pre-College Programs",
+    "category": "综合性大学",
+    "tags": [
+      "全天/半天"
+    ],
+    "grades": "高中生",
+    "applyDate": "Now Open",
+    "deadline": "April 1, 2027 (国际生全日制)",
+    "programDate": "Summer 2027",
+    "website": "https://admissions.rochester.edu/pre-college/programs/",
+    "shortIntro": "探索该校标志性的开放式课程 (Rochester Curriculum)。",
+    "details": "极具特色的“Meliora”理念夏校。包含全天、半天以及高中生大学学分课程。",
+    "requirements": "网申，官方成绩单，1封学校推荐信。需提交一篇500词文书（如何运用所学让世界变得“ever better”）。",
+    "language": "Duolingo, InitialView, TOEFL, or IELTS (满足条件可免面试)",
+    "fees": "$60申请费"
+  },
+  {
+    "school": "Harvey Mudd College 哈维穆德学院",
+    "name": "ASPIRE",
+    "category": "文理学院, 科学",
+    "tags": [
+      "STEAM",
+      "HMC",
+      "住宿制"
+    ],
+    "grades": "10-11年级",
+    "applyDate": "Dec 14, 2026",
+    "deadline": "March 15, 2027",
+    "programDate": "July 11–23, 2027",
+    "website": "https://www.hmc.edu/aspire/",
+    "shortIntro": "两周住宿制STEAM夏校，结合人文思考与工程实践。",
+    "details": "在教师指导下完成实验、设计挑战和团队项目。结业颁发证书。",
+    "requirements": "300-500词文书，高中成绩单。必须全程使用英语。",
+    "language": "接受国际生，需证明英语能力",
+    "fees": "$5,750"
+  },
+  {
+    "school": "Vassar College 瓦萨学院",
+    "name": "EngageU by NSLC",
+    "category": "文理学院",
+    "tags": [
+      "住宿制",
+      "跨学科"
+    ],
+    "grades": "9-12年级",
+    "applyDate": "TBD",
+    "deadline": "TBD",
+    "programDate": "July (多期)",
+    "website": "https://precollege.vassar.edu/",
+    "shortIntro": "小班研讨、实践及跨学科学习。",
+    "details": "包含AI与机器人、可持续发展、生态学、创业等主题。1周或2周选项。",
+    "requirements": "详见官网。",
+    "language": "英语流利",
+    "fees": "1周$3,850 / 2周$6,950 (2026参考)"
+  },
+  {
+    "school": "Wesleyan University (#14 文理学院) 卫斯理大学",
+    "name": "Summer Session Pre-College Courses",
+    "category": "文理学院, 人文社科, 科学",
+    "tags": [
+      "顶尖文理",
+      "网课/学分"
+    ],
+    "grades": "高中生",
+    "applyDate": "March 24, 2027",
+    "deadline": "Session I: May 17 / Session II: June 23, 2027",
+    "programDate": "Session I: May 26–Jun 22 (考试6.23-24) / Session II: Jun 28–Jul 23 (考试7.26-27)",
+    "website": "https://www.wesleyan.edu/summer/precollege.html",
+    "shortIntro": "卫斯理大学夏季学分课程，涵盖应用数据分析、个人散文写作、生态学、普通化学、生物学等。",
+    "details": "非本校学生需先获非学位录取。暑期官网接受国际生咨询，但不向国际生提供校内住宿，手册建议国际生优先了解网课；线下课程签证及高中生资格须提前联系校方。",
+    "requirements": "非学位学生申请及所选课程先修要求。",
+    "language": "英语流利",
+    "fees": "按获准注册的课程学分收费（详见官网）"
+  },
+  {
+    "school": "Carleton College 卡尔顿学院",
+    "name": "Summer Liberal Arts Institute (SLAI)",
+    "category": "文理学院, 人文社科, 科学",
+    "tags": [
+      "文理教育",
+      "带学分"
+    ],
+    "grades": "10-11年级 (无学分项目9-11)",
+    "applyDate": "Dec 15, 2026",
+    "deadline": "Round 1: Feb 8 / 3周最终截止: Mar 8 / 1周最终截止: Mar 22, 2027",
+    "programDate": "3周学分: Jul 11–30, 2027 | 1周无学分: Jul 11–16 (S1) / Jul 18–23 (S2)",
+    "website": "https://www.carleton.edu/summer/",
+    "shortIntro": "强调跨学科研究与讨论，3周带6学分项目。含历史文学、野外科学等。",
+    "details": "1) 3周带学分项目(面向10-11年级，获6个Carleton学分，需F-1签证): 涵盖自主系统与网络防御、人文(历史/艺术史/文学/戏剧)、野外科学、社会运动、情感研究、跨文化主题，结业做公共研讨会海报或戏剧展示；2) 1周无学分体验项目(面向9-11年级，可衔接为2周，B签): 第一期含AI计算机视觉、运动心理学、食物人类学；第二期含历史与纺织、体育数据分析、神经精神药理学。",
+    "requirements": "在线申请，短文(500词)，成绩单，推荐信。国际生需 InitialView 面试($265)。",
+    "language": "TOEFL 100 / IELTS 7.5 / Duolingo 135",
+    "fees": "3周 $5,900 / 1周 $1,950 / 连续2周 $3,900 + $75申请费"
+  },
+  {
+    "school": "Barnard College 巴纳德学院",
+    "name": "Pre-College Programs",
+    "category": "文理学院",
+    "tags": [
+      "女子学院主导",
+      "纽约"
+    ],
+    "grades": "10-12年级 (14岁+)",
+    "applyDate": "Dec 1, 2026",
+    "deadline": "April 15, 2027",
+    "programDate": "Session I: Jun 28-Jul 16 / Session II: Jul 19-Aug 6",
+    "website": "https://precollege.barnard.edu/summerprograms",
+    "shortIntro": "纽约校园三周专题学习，接受不同性别的国际学生。",
+    "details": "包含NextGen领导力、健康与社会、Athena创新与创业三大方向。",
+    "requirements": "高中成绩单、活动列表、500词个人陈述、1封推荐信。",
+    "language": "不强制提交托福，但需充分英语能力",
+    "fees": "走读$8,515 / 住宿$11,255"
+  },
+  {
+    "school": "Smith College 史密斯学院",
+    "name": "Precollege Programs (SSEP等)",
+    "category": "文理学院, 科学, 艺术",
+    "tags": [
+      "文理教育",
+      "女子学院"
+    ],
+    "grades": "9-12年级",
+    "applyDate": "Dec 10, 2026",
+    "deadline": "April 1 (国际生截止)",
+    "programDate": "July 3-16 / July 18-31",
+    "website": "https://www.smith.edu/academics/departments-programs-courses/precollege-programs",
+    "shortIntro": "著名文理学院住宿夏校，含生命科学/物理实验(SSEP)及创意写作。",
+    "details": "SSEP(基因分析等)、创意写作(小说/诗歌)、大学预备、可持续未来、女性与性别代表等。",
+    "requirements": "学术推荐信、两年成绩单、个人陈述与项目文书。",
+    "language": "英语流利",
+    "fees": "2周$5,185 / 4周$10,370"
+  },
+  {
+    "school": "Macalester College 麦卡莱斯特学院",
+    "name": "Pre-at-Mac (7-day)",
+    "category": "文理学院, 人文社科",
+    "tags": [
+      "人文",
+      "AI伦理"
+    ],
+    "grades": "11-12年级",
+    "applyDate": "Dec 1, 2026",
+    "deadline": "May 1, 2027 (Priority Feb 1)",
+    "programDate": "July 25–31, 2027",
+    "website": "https://www.macalester.edu/admissions/us-admissions/pre-at-mac-7-day/",
+    "shortIntro": "七天住宿项目，由大学教授授课，结合升学准备。",
+    "details": "课程包含：诗歌与散文、现代AI技术与伦理挑战、双城移民政治。",
+    "requirements": "简短反思文书、一年非正式成绩单。",
+    "language": "TOEFL 100 / IELTS 7.0 / DET 130 (或面试)",
+    "fees": "$1,995 (含食宿)"
+  },
+  {
+    "school": "Bucknell University (#29 文理学院) 巴克内尔大学",
+    "name": "BASE / Engineering Camp 工程营 / Chemistry Camp 化学营",
+    "category": "文理学院, 科学",
+    "tags": [
+      "文理+工程",
+      "高性价比"
+    ],
+    "grades": "BASE/化学营: 10-12年级 | 工程营: 完成7-11年级",
+    "applyDate": "Engineering Camp: Jan 2, 2027 / BASE: TBD",
+    "deadline": "Chemistry Camp: May 3 (Rolling) / 其他待公布",
+    "programDate": "BASE & Engineering Camp: June 27 – July 2, 2027 | Chemistry Camp: 两天实验课(待定)",
+    "website": "https://www.bucknell.edu/admissions-aid/plan-visit/camps-conferences-visit-programs/bucknell-academy-summer-experience-base",
+    "shortIntro": "巴克内尔大学三大夏校：BASE跨学科文理体验营、Engineering Camp工程实践营及Chemistry Camp化学实验营。",
+    "details": "1) BASE (6.27-7.2): 住宿制跨学科学习、团队活动与实际问题解决；2) Engineering Camp 工程营 (6.27-7.2): 工程学科探索与实践，按年龄分组，可住宿或走读；3) Chemistry Camp 化学营: 2027年恢复举办，两天实验课程，涵盖有机化学、生物化学、分析化学、无机化学与物理化学。",
+    "requirements": "在线申请、短文、高中成绩单。国际生资格须提前向校方确认。",
+    "language": "英语流利",
+    "fees": "BASE: $1,750 / 工程营: 住宿$1,500、走读$1,000 / 化学营: $250"
+  },
+  {
+    "school": "Lafayette College (#30 文理学院) 拉法叶特学院",
+    "name": "Sustainability Leadership Program 可持续发展领导力夏校",
+    "category": "文理学院, 科学, 人文社科",
+    "tags": [
+      "可持续发展",
+      "公民领导力",
+      "1周住宿"
+    ],
+    "grades": "9-12年级 (接受全球学生)",
+    "applyDate": "Now Open",
+    "deadline": "Feb 28, 2027 (Mar 12放榜, Mar 28订金)",
+    "programDate": "July 25 – August 1, 2027 (1周)",
+    "website": "https://sustainability.lafayette.edu/sustainability-summer-program/",
+    "shortIntro": "一周住宿制项目，结合联合国可持续发展目标(SDGs)、设计思维、再生农业、环境创新与公民领导力。",
+    "details": "在导师带领下围绕真实环境与可持续发展议题开展团队调研与设计思维训练，完成可持续发展问题解决方案。",
+    "requirements": "个人及家长信息、申请短文（阐述可持续发展兴趣及个人介绍等）。",
+    "language": "英语流利",
+    "fees": "$2,100（含住宿、餐食和活动；提供有限资助）"
+  },
+  {
+    "school": "Colorado College (#34 文理学院) 科罗拉多学院",
+    "name": "Summer Pre-College Program — Pre-College Block",
+    "category": "文理学院, 科学, 人文社科, 商科, 艺术",
+    "tags": [
+      "Block模块制",
+      "带学分",
+      "2.5周住宿"
+    ],
+    "grades": "10-11年级 (Rising 11th-12th)",
+    "applyDate": "Dec 1, 2026",
+    "deadline": "Priority: March 1, 2027 (之后视余位滚动审理)",
+    "programDate": "July 11 – July 28, 2027 (2.5周)",
+    "website": "https://www.coloradocollege.edu/admission/pre-college.html",
+    "shortIntro": "体验科罗拉多学院标志性的Block Plan模块制教学，2.5周住宿集中攻读一门大学学分课。",
+    "details": "课程选择：AI in Business: Ethics and Impact（商业AI与伦理）；Intro to Animal Behavior（动物行为学）；Critical Race Theory and the Law（法律研究）；Devising Theatre（戏剧创作）；Intro to Human Anatomy for Pre-Health Majors（医学预科人体解剖学）。主课0.75 CC units（相当于3学期学时），国际生另修0.25 units以满足F-1签证要求。",
+    "requirements": "成绩单、文书或兴趣陈述、升学指导老师评价。",
+    "language": "建议 TOEFL 新量表5.0 (旧量表100) / PTE 68+ / IELTS 7.0+（或学校英语能力证明）",
+    "fees": "美国本土 $7,250 / 国际生总预算 $11,050（含学费、食宿及个人/旅行/保险预算）"
+  },
+  {
+    "school": "Kenyon College 凯尼恩学院",
+    "name": "Young Writers Summer Residential Workshops",
+    "category": "文理学院, 人文社科",
+    "tags": [
+      "创意写作"
+    ],
+    "grades": "10-12年级",
+    "applyDate": "Jan 2027",
+    "deadline": "March 1, 2027",
+    "programDate": "线下: Jun 27–Jul 10 (S1) / Jul 18–31 (S2) | 线上: Jun 20–26, 2027",
+    "website": "https://kenyonreview.org/high-school-workshops/",
+    "shortIntro": "由顶尖文学杂志Kenyon Review承办的青年作家写作营。",
+    "details": "由全美顶尖文学杂志《Kenyon Review》承办。每天除自由写作练习外，还创作故事、诗歌、个人叙述、对话、反思文章和实验写作，帮助学生面对复杂文本迅速形成问题与观点。同时提供1周线上工作坊及冬季网课。注意：往届线下学员禁止再次申请线下，往届线上学员可申线下。",
+    "requirements": "300词文书，高中成绩单，1封推荐信。",
+    "language": "英语流利",
+    "fees": "线下: $3,095 / 线上: $995 per workshop"
+  },
+  {
+    "school": "University of Iowa 爱荷华大学",
+    "name": "Secondary Student Training Program (SSTP)",
+    "category": "科学",
+    "tags": [
+      "研究实习"
+    ],
+    "grades": "10-11年级",
+    "applyDate": "Dec 15, 2026",
+    "deadline": "Feb 16, 2027",
+    "programDate": "June 16 - July 23, 2027",
+    "website": "https://belinblank.education.uiowa.edu/students/sstp/",
+    "shortIntro": "5.5周沉浸式科研实习，与大学教师和研究人员开展密切合作。",
+    "details": "实验室全职工作，包含研讨会和小组项目，跨学科研究。工程、医学院等均有参与。",
+    "requirements": "成绩单、2封推荐信、SAT/ACT、申请文书、语言成绩。",
+    "language": "需提供语言成绩",
+    "fees": "详情见官网"
+  },
+  {
+    "school": "University of Iowa 爱荷华大学",
+    "name": "Iowa Young Writers' Studio (IYWS) 爱荷华青年作家工作室",
+    "category": "人文社科",
+    "tags": [
+      "全美顶尖写作营",
+      "线下2周/网课6周"
+    ],
+    "grades": "线下: 10-11年级为主 | 6周网课: 9-12年级",
+    "applyDate": "线下: Jan 25, 2027 | 冬季网课: Sep 15 | 夏季网课: 3-4月",
+    "deadline": "线下: Feb 7, 2027 | 冬季网课: Nov 4 | 夏季网课: 4月",
+    "programDate": "线下 S1: Jun 13–26 / S2: Jul 11–24, 2027 | 网课: 1.17–2.27(冬) / 6月底–8月初(夏)",
+    "website": "https://iyws.program.uiowa.edu/",
+    "shortIntro": "美国“文青”圣地、全美最负盛名的创意写作营之一，分为高选拔2周线下讨论班与6周线上课程。",
+    "details": "1) 2周线下讨论班: 录取率约17%（约850人申录144人），深度打磨诗歌、小说、创意非虚构、剧本创作；2) 6周网课: 冬季和夏季各开班一次，申请难度较线下更友好，无需提交Writing Sample，适合9-12年级对创意写作感兴趣的学生。",
+    "requirements": "2周线下: Writing Sample（创意写作作品样本）、Statement of Purpose、1封英语或写作老师推荐信、在校成绩单；6周网课: 家长同意表、Statement of Purpose、1封推荐信、在校成绩单（无需Writing Sample）。",
+    "language": "极高英文读写与创作能力",
+    "fees": "2周线下: $2,500 + $10申请费 | 6周网课: $475"
+  },
+  {
+    "school": "Sciences Po 巴黎政治大学",
+    "name": "Pre-College Programme",
+    "category": "人文社科",
+    "tags": [
+      "欧洲名校",
+      "国际关系"
+    ],
+    "grades": "15-18岁",
+    "applyDate": "Now Open",
+    "deadline": "March 15, 2027 (线下) / April 14, 2027 (线上)",
+    "programDate": "July 3-20, 2027",
+    "website": "https://www.sciencespo.fr/international-short-programmes/en/summer-school/pre-college-programmes/",
+    "shortIntro": "全球政治/国际关系殿堂级学府夏校，研究气候谈判与国际法。",
+    "details": "线下项目在兰斯校区，多与国际关系、国际法、欧盟相关。线上为气候谈判训练营。",
+    "requirements": "提供相关学术材料。适合对政治、国际关系有强烈兴趣的学生。",
+    "language": "TOEFL (阅/听5, 口/写4.5) / IELTS 6.5 (小分5.5) / 多邻国 130",
+    "fees": "线上: 2000欧 / 线下: 6000欧"
+  },
+  {
+    "school": "LaunchX",
+    "name": "LaunchX Entrepreneurship Program",
+    "category": "商科",
+    "tags": [
+      "实战创业",
+      "高含金量"
+    ],
+    "grades": "高中生",
+    "applyDate": "Now Open",
+    "deadline": "March 31, 2027 (EA: Jan 21)",
+    "programDate": "Online: Jul 5-Aug 6 / In-Person (Mich): Jun 27-Jul 24",
+    "website": "https://launchx.com/",
+    "shortIntro": "全美最顶级的实战创业夏校，目标是打造并路演真实的初创企业。",
+    "details": "从目标设定、市场调研到产品设计、客户定位，把真实的商业项目建出来。分为线上和线下。",
+    "requirements": "极高标准。展现出色的领导力、执行力和团队协作。",
+    "language": "英语流利",
+    "fees": "Online: $7,495 / In-Person: $13,495"
+  },
+  {
+    "school": "Babson College 巴布森学院",
+    "name": "Babson Summer Study",
+    "category": "商科",
+    "tags": [
+      "创业第一",
+      "4学分"
+    ],
+    "grades": "高中生",
+    "applyDate": "Now Open",
+    "deadline": "March 12 (EA: Feb 12)",
+    "programDate": "July 12 - July 30",
+    "website": "https://www.babson.edu/high-school-programs/",
+    "shortIntro": "全美连续数十年创业学第一的名校，围绕创业思维提供4学分夏校。",
+    "details": "由New England Innovation Academy承办。含设计思维、商业构思、商业与人权等，可结识波士顿商界巨头。",
+    "requirements": "成绩单，推荐信，文书。",
+    "language": "TOEFL 90+",
+    "fees": "线上: $6,480 / 线下: $13,375"
+  },
+  {
+    "school": "Ross Mathematics Program 罗斯数学营",
+    "name": "Ross Mathematics Program",
+    "category": "数学",
+    "tags": [
+      "三大数学营",
+      "极高含金量"
+    ],
+    "grades": "高中生",
+    "applyDate": "January 2026(往届参考)",
+    "deadline": "TBD",
+    "programDate": "June 14 - July 24 (2026参考, 6周)",
+    "website": "https://rossprogram.org/",
+    "shortIntro": "全球三大数学营之一，极高知名度，专注数论与猜想证明。",
+    "details": "1957年创立，与PROMYS、SUMaC并称三大美国数学营。专注数论(Number Theory)，培养抽象思维、逻辑推理、猜想与证明能力。设两个营地：Otterbein University (Ohio, 60人) 与 Rose-Hulman Institute of Technology (Indiana, 60人)，为期6周，无学分。",
+    "requirements": "成绩单、推荐信、文书、视频、难度极高的数学测试题。",
+    "language": "英语流利",
+    "fees": "详情见官网"
+  },
+  {
+    "school": "Hampshire College",
+    "name": "HCSSiM 新罕布什尔数学营",
+    "category": "数学",
+    "tags": [
+      "高含金量"
+    ],
+    "grades": "高中生",
+    "applyDate": "Now Open",
+    "deadline": "Rolling (通常4月中旬满员)",
+    "programDate": "June 28 - August 8 (2026参考, 6周)",
+    "website": "https://hcssim.org/",
+    "shortIntro": "近50年历史的硬核数学营，发现数学内在逻辑。",
+    "details": "6周高强度数学课程，申请先到先得。",
+    "requirements": "3月发送数学测试。成绩单、申请文书、数学老师推荐信。",
+    "language": "英语流利",
+    "fees": "详情见官网"
+  },
+  {
+    "school": "Awesome Math 神奇数学营",
+    "name": "AwesomeMath Summer Program",
+    "category": "数学",
+    "tags": [
+      "AMC导向",
+      "全线上"
+    ],
+    "grades": "4-12年级",
+    "applyDate": "Dec 15, 2026",
+    "deadline": "TBD",
+    "programDate": "Session 1/2/3 (Jun 7 - Aug 6期间)",
+    "website": "https://www.awesomemath.org/",
+    "shortIntro": "强烈竞赛导向的在线数学营，对接AMC/AIME/USAMO。",
+    "details": "科目：代数、排列组合、几何、数论。每个科目四个难度等级。",
+    "requirements": "完成入学测试题，2篇文书，数学老师推荐信。",
+    "language": "英语流利",
+    "fees": "详情见官网"
+  },
+  {
+    "school": "Rockefeller University 洛克菲勒大学",
+    "name": "SSRP 暑期生物医学研究项目",
+    "category": "科学",
+    "tags": [
+      "顶尖生物夏校",
+      "医学"
+    ],
+    "grades": "11-12年级 (16岁+)",
+    "applyDate": "Now Open",
+    "deadline": "Jan 4, 2027",
+    "programDate": "June 21 – August 5, 2027",
+    "website": "https://www.rockefeller.edu/outreach/ssrp/",
+    "shortIntro": "生物医学方向最权威的研究型大学主办，顶尖医学研究体验。",
+    "details": "全球招收32-40人。在纪念斯隆-凯特琳癌症中心等顶尖导师带领下做真实的医学实验。包含面试环节。",
+    "requirements": "成绩单、推荐信、文书。选拔极度严格。",
+    "language": "英语流利",
+    "fees": "详情见官网"
+  },
+  {
+    "school": "CEU University (Spain) 西班牙CEU大学",
+    "name": "牙医沉浸体验营 / 欧洲健康职业探索夏令营",
+    "category": "科学",
+    "tags": [
+      "海外",
+      "医学",
+      "101合作"
+    ],
+    "grades": "高中生",
+    "applyDate": "Now Open",
+    "deadline": "Jan 30, 2027 (早鸟优惠)",
+    "programDate": "Summer 2027",
+    "website": "",
+    "shortIntro": "101合作院校内部推荐项目，提供真实的牙医及生命科学欧洲体验。",
+    "details": "牙医学院课程及实操、西班牙语课程、文化参访。包食宿及当地交通。",
+    "requirements": "申请表、校内成绩单、文书。语言成绩Optional。",
+    "language": "Optional",
+    "fees": "标准: 39,800RMB / 早鸟: 37,810RMB"
+  },
+  {
+    "school": "Rose-Hulman Institute of Technology 罗斯霍曼理工学院",
+    "name": "STEM Summer Programs",
+    "category": "科学",
+    "tags": [
+      "本科理工第一",
+      "硬核工程"
+    ],
+    "grades": "9-12年级",
+    "applyDate": "Dec 1, 2026",
+    "deadline": "April 19, 2027",
+    "programDate": "June - July (多期)",
+    "website": "https://www.rose-hulman.edu/admissions-and-aid/early-planning/operation-catapult/index.html",
+    "shortIntro": "全美本科工程连续多年第一的私立理工校主办，提供高强度创客与工程实践。",
+    "details": "本科工程全美排名第一的理工强校，开设3个线下项目与2个线上项目：1) Rose POWER (线下1周, 完成9-10年级, 6.6-6.11或6.13-6.18, $1,700): 工程与创客空间入门；2) Project SELECT (线下1周, 完成9-10年级, 7.11-7.17或7.18-7.24, $1,700): 进阶工程与科学实验；3) Operation Catapult (线下11天旗舰项目, 完成10-11年级, S1: 6.7-6.17 / S2: 6.21-7.1 / S3: 7.12-7.22, $2,750): 专家教授带领完成高阶工程实验项目；4) Rose Accelerate (线上学分课, 完成11-12年级, 6.3-8.20, $2,600-$3,100): 修读化学、软件开发、乐理、电影、写作等3-4学分大学课；5) Creation Crates (线上1周居家工程设计, 完成10-11年级, 7.26-7.30, $600)。",
+    "requirements": "按项目要求，需具备对STEM极强热情。",
+    "language": "英语流利",
+    "fees": "线下$1,700 - $2,750"
+  },
+  {
+    "school": "Worcester Polytechnic Institute (WPI) 伍斯特理工学院",
+    "name": "Frontiers & Summit STEM夏校",
+    "category": "科学",
+    "tags": [
+      "小MIT",
+      "项目式学习"
+    ],
+    "grades": "10-12年级",
+    "applyDate": "Now Open",
+    "deadline": "Frontiers: Apr 30 / Summit: Mar 15",
+    "programDate": "Frontiers: Jul 5-30(两期) / Summit: Jun 28-Jul 30",
+    "website": "https://www.wpi.edu/academics/pre-collegiate/summer-programs",
+    "shortIntro": "被誉为“小MIT”，强项为机器人、数据科学。提供非学分探索及5周带学分夏校。",
+    "details": "Frontiers(2周无学分, 结合STEM与人文/商科); Summit(5周带学分, 选修工程或生命科学，最多可获两门学分)。",
+    "requirements": "申请表、简答题、活动列表、成绩单。Summit需推荐信。",
+    "language": "TOEFL, IELTS, 或 Duolingo",
+    "fees": "Frontiers: $4,995 / Summit: $12,995"
+  },
+  {
+    "school": "Stevens Institute of Technology 史蒂文斯理工学院",
+    "name": "Summer Residential Programs",
+    "category": "科学, 商科",
+    "tags": [
+      "临近曼哈顿",
+      "STEM"
+    ],
+    "grades": "高中生",
+    "applyDate": "Now Open",
+    "deadline": "Early: March 16 / Final: June 15 (参考)",
+    "programDate": "July (1周及2周项目)",
+    "website": "https://www.stevens.edu/admission-aid/pre-college-programs",
+    "shortIntro": "规模小而精的研究型理工强校，提供网络安全、AI、生物医学、量化金融等。",
+    "details": "1周与2周项目，包含机器人、网络安全、商科探索、虚拟现实脑科学等。",
+    "requirements": "申请表、成绩单、两篇短问答。",
+    "language": "英语流利",
+    "fees": "1周$3,350 / 2周$4,950"
+  },
+  {
+    "school": "The New York Times 纽约时报",
+    "name": "NYT Summer Academy",
+    "category": "新闻传媒, 人文社科",
+    "tags": [
+      "行业顶尖",
+      "传媒素养"
+    ],
+    "grades": "高中生",
+    "applyDate": "Now Open",
+    "deadline": "March 31, 2027 (EA: Jan 31)",
+    "programDate": "Term 3: Jul 4–16 / Term 4: Jul 18–30",
+    "website": "https://www.nytedu.com/",
+    "shortIntro": "纽时资深记者亲自指导，深入了解新闻写作、媒体素养与全球事务。",
+    "details": "学生将学习撰写报道、分析数据并进行调查采访。探讨社会议题与媒体塑造公共舆论的作用。",
+    "requirements": "简答题，非正式成绩单。非母语需英语水平证明。",
+    "language": "提供测试分数或与招生官线上面试",
+    "fees": "$7,865"
+  },
+  {
+    "school": "Rhode Island School of Design (RISD) 罗德岛设计学院",
+    "name": "Pre-College Program",
+    "category": "艺术",
+    "tags": [
+      "世界顶尖艺术",
+      "作品集"
+    ],
+    "grades": "16-18岁",
+    "applyDate": "Now Open",
+    "deadline": "Jan 29, 2027",
+    "programDate": "June 26–July 31, 2027",
+    "website": "https://precollege.risd.edu/",
+    "shortIntro": "世界顶尖设计名校，5周全程大学级别课程，18个专业可选。",
+    "details": "极具含金量，大幅提升艺术作品集水平。全日制高强度学习。",
+    "requirements": "申请表，文书，语言成绩。",
+    "language": "TOEFL 93 (新版5.0) / IELTS 6.5 / Duolingo 115",
+    "fees": "$12,865"
+  },
+  {
+    "school": "Pratt Institute 普瑞特艺术学院",
+    "name": "Summer PreCollege",
+    "category": "艺术",
+    "tags": [
+      "顶尖艺术",
+      "4学分"
+    ],
+    "grades": "15.5-18岁",
+    "applyDate": "Now Open",
+    "deadline": "April 1, 2027 (国际生)",
+    "programDate": "July 6 – July 31",
+    "website": "https://www.pratt.edu/continuing-and-professional-studies/precollege/",
+    "shortIntro": "纽约顶尖艺术名校，自带4学分，涵盖建筑、动画、时尚设计等。",
+    "details": "选修两门密集工作室课程，如漫画、建筑、创意写作、2D动画、油画等。",
+    "requirements": "个人陈述，护照照片，托福/雅思成绩。",
+    "language": "TOEFL 76 / IELTS 6.0",
+    "fees": "$8,391 (含住宿)"
+  },
+  {
+    "school": "School of the Art Institute of Chicago (SAIC) 芝加哥艺术学院",
+    "name": "Early College Program Summer Institute",
+    "category": "艺术",
+    "tags": [
+      "顶尖艺术",
+      "30+课程"
+    ],
+    "grades": "15-18岁",
+    "applyDate": "Now Open",
+    "deadline": "TBD",
+    "programDate": "June 14 - July 30 (5个Session可选)",
+    "website": "https://www.saic.edu/continuing-studies/high-school/early-college-program-summer-institute",
+    "shortIntro": "全美最具影响力艺术学院之一，带大学学分，可住宿或线上。",
+    "details": "30多个选项，囊括动画、设计、时尚、油画、雕塑、写作等。",
+    "requirements": "完成高二学习，详见各单独项目申请要求。",
+    "language": "英语流利",
+    "fees": "详情见官网"
+  }
+];
+
+</script>
+<script>
+    const grid = document.getElementById('programGrid');
+    const searchInput = document.getElementById('searchInput');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const resultCount = document.getElementById('resultCount');
+
+    let currentCategory = 'all';
+    let currentSearch = '';
+
+    function toggleGuide() {
+        const body = document.getElementById('guideBody');
+        const txt = document.getElementById('guideToggleText');
+        const isOpen = body.classList.toggle('open');
+        txt.textContent = isOpen ? '收起内容 ▴' : '展开查看 ▾';
+    }
+
+    function toggleDetails(btn) {
+        const drawer = btn.parentElement.nextElementSibling;
+        const isOpen = drawer.classList.contains('open');
+
+        document.querySelectorAll('.details-drawer.open').forEach(el => {
+            el.classList.remove('open');
+            el.previousElementSibling.querySelector('.btn-primary').textContent = '展开详情';
+        });
+
+        if (!isOpen) {
+            drawer.classList.add('open');
+            btn.textContent = '收起详情';
+        } else {
+            btn.textContent = '展开详情';
+        }
+    }
+
+    function renderCards() {
+        grid.innerHTML = '';
+        const total = (window.summerProgramsData || []).length;
+
+        const filtered = (window.summerProgramsData || []).filter(prog => {
+            const searchStr = `${prog.school} ${prog.name} ${prog.shortIntro} ${prog.details} ${prog.requirements || ''} ${prog.category} ${(prog.tags || []).join(' ')}`.toLowerCase();
+            const matchSearch = searchStr.includes(currentSearch.toLowerCase());
+            const matchCategory = currentCategory === 'all' || prog.category.includes(currentCategory) || (prog.tags || []).includes(currentCategory);
+            return matchSearch && matchCategory;
+        });
+
+        resultCount.textContent = `显示 ${filtered.length} / ${total} 个项目`;
+
+        if (filtered.length === 0) {
+            grid.innerHTML = `<div class="no-results">没有找到符合条件的项目 🔍</div>`;
+            return;
+        }
+
+        filtered.forEach(prog => {
+            const card = document.createElement('div');
+            card.className = 'card';
+
+            let tagsHtml = '';
+            (prog.tags || []).forEach(tag => {
+                tagsHtml += `<span class="tag">${tag}</span>`;
+            });
+            if (prog.grades) {
+                tagsHtml += `<span class="tag grade">适用: ${prog.grades}</span>`;
+            }
+            if (prog.category) {
+                prog.category.split(',').forEach(cat => {
+                    tagsHtml += `<span class="tag category">${cat.trim()}</span>`;
+                });
+            }
+
+            const hasValidUrl = prog.website && prog.website.startsWith('http');
+
+            card.innerHTML = `
+                <div class="school-name">${prog.school}</div>
+                <h3 class="program-name">${prog.name}</h3>
+                <div class="tags">${tagsHtml}</div>
+                
+                <ul class="info-list">
+                    <li><strong>申请开放:</strong> <span>${prog.applyDate || 'TBD'}</span></li>
+                    <li><strong>截止时间:</strong> <span class="deadline">${prog.deadline || 'TBD'}</span></li>
+                    <li><strong>项目时间:</strong> <span>${prog.programDate || 'TBD'}</span></li>
+                </ul>
+
+                <div class="short-intro">${prog.shortIntro}</div>
+
+                <div class="card-actions">
+                    <button class="btn btn-primary" onclick="toggleDetails(this)">展开详情</button>
+                    ${hasValidUrl ? `<a href="${prog.website}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">访问官网</a>` : ''}
+                </div>
+
+                <div class="details-drawer">
+                    <h4>📝 详细介绍与课程内容</h4>
+                    <p>${(prog.details || '').replace(/\n/g, '<br>')}</p>
+                    
+                    ${prog.requirements ? `<h4>✅ 申请材料及要求</h4><p>${prog.requirements.replace(/\n/g, '<br>')}</p>` : ''}
+                    
+                    ${prog.language ? `<h4>🌐 语言与标化要求</h4><p>${prog.language.replace(/\n/g, '<br>')}</p>` : ''}
+                    
+                    ${prog.fees ? `<h4>💰 费用与学分</h4><p>${prog.fees.replace(/\n/g, '<br>')}</p>` : ''}
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+    }
+
+    searchInput.addEventListener('input', (e) => {
+        currentSearch = e.target.value;
+        renderCards();
+    });
+
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            filterBtns.forEach(b => b.classList.remove('active'));
+            e.target.classList.add('active');
+            currentCategory = e.target.getAttribute('data-cat');
+            renderCards();
+        });
+    });
+
+    window.onload = () => {
+        if (window.summerProgramsData) {
+            renderCards();
+        } else {
+            grid.innerHTML = `<div class="no-results">数据加载中...</div>`;
+        }
+    };
+</script>
+
+</body>
+</html>

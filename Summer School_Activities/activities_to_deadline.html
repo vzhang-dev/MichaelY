@@ -452,11 +452,50 @@
                 font-size: 18px;
             }
         }
+    
+        /* Top-left Breadcrumb Navigation */
+        .breadcrumb-nav {
+            margin: 0 auto 16px auto;
+            padding: 0 4px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            text-align: left;
+        }
+        .breadcrumb-nav a {
+            color: #0071e3;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: opacity 0.2s ease;
+        }
+        .breadcrumb-nav a:hover {
+            text-decoration: underline;
+            opacity: 0.85;
+        }
+        .breadcrumb-sep {
+            color: #86868b;
+            font-size: 13px;
+            user-select: none;
+        }
+        .breadcrumb-current {
+            color: #86868b;
+            font-weight: 500;
+        }
+
     </style>
 </head>
 <body>
 
 <div class="container">
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <a href="../index.html">Homepage</a>
+        <span class="breadcrumb-sep">&gt;</span>
+        <span class="breadcrumb-current">即将报名截止的竞赛提醒</span>
+    </nav>
     <header>
         <div class="eyebrow">⏰ 竞赛报名提醒 · 备赛群二维码已发学生群</div>
         <h1>即将报名截止的竞赛汇总</h1>

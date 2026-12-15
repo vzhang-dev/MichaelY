@@ -94,8 +94,8 @@
 
         /* Academic Groups (iOS Settings Style) */
         .academic-groups {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            display: flex;
+            flex-direction: column;
             gap: 24px;
         }
 
@@ -365,24 +365,26 @@
 
     <!-- Section 1: Classes -->
     <section>
-        <h2>学业</h2>
+        <h2>Academic</h2>
         <div class="academic-groups">
             <div class="academic-group">
-                <h3>成绩</h3>
+                <h3>Grades</h3>
                 <div class="list-card">
                     <a href="homework_status.html" class="list-item">GPA</a>
                 </div>
             </div>
             <div class="academic-group">
-                <h3>考试</h3>
+                <h3>Exams</h3>
                 <div class="list-card">
                     <a href="Mid-term Scheduels.html" class="list-item">Mid-Term Schedules</a>
                 </div>
             </div>
             <div class="academic-group">
-                <h3>学习</h3>
+                <h3>AP</h3>
                 <div class="list-card">
                     <a href="https://duola007.github.io/ap-physics1/" target="_blank" class="list-item">AP Physics练习</a>
+                    <a href="https://static.gximg.cn/alevel/test_paper/10435/qp-2026-precalculus-frq.pdf" target="_blank" class="list-item">Pre-Calculus 2026 FRQ</a>
+                    <a href="https://static.gximg.cn/alevel/test_paper/10435/qp-2025-precalculus-frq.pdf" target="_blank" class="list-item">Pre-Calculus 2025 FRQ</a>
                 </div>
             </div>
         </div>
@@ -390,17 +392,17 @@
 
     <!-- Section 2: Extracurricular Activities -->
     <section>
-        <h2>课外活动</h2>
+        <h2>Extracurricular Activities</h2>
 
         <div class="academic-group" style="margin-bottom: 24px;">
-            <h3>个人项目</h3>
+            <h3>Personal Projects</h3>
             <div class="list-card">
                 <a href="project_portfolio.html" class="list-item">Project Portfolio 个人项目作品集 (AI &amp; Web Apps)</a>
             </div>
         </div>
 
         <div class="academic-group" style="margin-bottom: 24px;">
-            <h3>夏校/项目汇总</h3>
+            <h3>Summer Programs &amp; Competitions</h3>
             <div class="list-card">
                 <a href="Summer School_Activities/all_activities_summary.html" class="list-item">2026 Summer School List (海狸）</a>
                 <a href="Summer School_Activities/Summer_Programs_2027_Apple_Guide.html" class="list-item">2027 Summer School List (Ivy Compass)</a>
@@ -413,7 +415,7 @@
         </div>
 
         <div class="academic-group">
-            <h3>个人参加的活动</h3>
+            <h3>My Activities</h3>
             <div class="card table-container">
                 <table>
                 <thead>
@@ -463,7 +465,7 @@
 
     <!-- Section 3: University Exploration -->
     <section>
-        <h2>院校探索</h2>
+        <h2>Universities and Majors</h2>
         <div class="academic-group">
             <div class="list-card">
                 <a href="university_list.html" class="list-item">Top 30大学信息</a>
@@ -473,7 +475,7 @@
 
     <!-- Section 4: Real Calendar -->
     <section>
-        <h2>日历</h2>
+        <h2>Calendar</h2>
         <details class="calendar-card">
             <summary class="cal-header">11月 (November) <span class="cal-toggle-badge"></span></summary>
             <div class="cal-grid">

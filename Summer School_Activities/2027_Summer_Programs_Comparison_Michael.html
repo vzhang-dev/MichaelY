@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Michael 2027 夏校项目对比与申请决策指南</title>
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --surface: #ffffff;
+      --surface-subtle: #fbfbfd;
+      --text-primary: #1d1d1f;
+      --text-secondary: #515154;
+      --text-muted: #86868b;
+      --border: #d2d2d7;
+      --border-light: #e8e8ed;
+      --accent: #0071e3;
+      --accent-soft: rgba(0, 113, 227, 0.08);
+      --stanford: #8c1515;
+      --stanford-bg: #fdf3f3;
+      --wharton: #011f5b;
+      --wharton-bg: #f1f5fb;
+      --uchicago: #800000;
+      --uchicago-bg: #faf2f2;
+      --ucla: #2774ae;
+      --ucla-bg: #f0f7fc;
+      --green: #1d8348;
+      --green-bg: #eafaf1;
+      --amber: #b9770e;
+      --amber-bg: #fef9e7;
+      --red: #c0392b;
+      --red-bg: #fdedec;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 8px 28px rgba(0, 0, 0, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background-color: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 36px 24px 64px;
+    }
+
+
+    /* Breadcrumb Navigation */
+    .breadcrumb-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 20px;
+      text-align: left;
+    }
+    .breadcrumb-nav a {
+      color: var(--accent);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: opacity 0.2s ease;
+    }
+    .breadcrumb-nav a:hover {
+      text-decoration: underline;
+      opacity: 0.85;
+    }
+    .breadcrumb-sep {
+      color: var(--text-muted);
+      font-size: 13px;
+      user-select: none;
+    }
+    .breadcrumb-current {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Hero Header */
+    .hero {
+      background: linear-gradient(135deg, #1d1d1f 0%, #2c2c2e 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 36px 40px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #f5f5f7;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      letter-spacing: 0.02em;
+    }
+
+    .hero h1 {
+      font-size: 32px;
+      font-weight: 700;
+      margin: 0 0 10px;
+      letter-spacing: -0.015em;
+    }
+
+    .hero p {
+      margin: 0;
+      color: #d2d2d7;
+      font-size: 15px;
+      max-width: 920px;
+    }
+
+    .hero-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-top: 24px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .hero-meta-item {
+      background: rgba(255, 255, 255, 0.07);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+    }
+
+    .hero-meta-label {
+      font-size: 12px;
+      color: #a1a1a6;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+
+    .hero-meta-value {
+      font-size: 14px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    /* Section Headings */
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 36px 0 16px;
+    }
+
+    .section-title {
+      font-size: 22px;
+      font-weight: 700;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    /* Strategy Banner Cards */
+    .strategy-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .strategy-card {
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .strategy-card h3 {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0 0 8px;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .strategy-card p {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+      align-items: center;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    /* Master Comparison Table */
+    .table-wrapper {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-light);
+      overflow-x: auto;
+      margin-bottom: 32px;
+    }
+
+    table.comp-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 980px;
+      font-size: 13.5px;
+    }
+
+    .comp-table th,
+    .comp-table td {
+      padding: 15px 18px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .comp-table thead th {
+      background: var(--surface-subtle);
+      font-weight: 700;
+      font-size: 14px;
+      border-bottom: 2px solid var(--border);
+      width: 21.5%;
+    }
+
+    .comp-table thead th:first-child {
+      width: 14%;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .comp-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .comp-table tbody tr:hover td {
+      background-color: rgba(0, 0, 0, 0.012);
+    }
+
+    .row-label {
+      font-weight: 600;
+      color: var(--text-primary);
+      background: var(--surface-subtle);
+      border-right: 1px solid var(--border-light);
+    }
+
+    .school-header {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .school-tag {
+      display: inline-block;
+      width: fit-content;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .tag-stanford { background: var(--stanford-bg); color: var(--stanford); }
+    .tag-wharton { background: var(--wharton-bg); color: var(--wharton); }
+    .tag-uchicago { background: var(--uchicago-bg); color: var(--uchicago); }
+    .tag-ucla { background: var(--ucla-bg); color: var(--ucla); }
+
+    .school-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.35;
+    }
+
+    .school-sub {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    /* Status Pills */
+    .pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .pill-green { background: var(--green-bg); color: var(--green); }
+    .pill-amber { background: var(--amber-bg); color: var(--amber); }
+    .pill-red { background: var(--red-bg); color: var(--red); }
+    .pill-blue { background: var(--accent-soft); color: var(--accent); }
+
+    .stars {
+      color: #f59e0b;
+      font-size: 14px;
+      letter-spacing: 1px;
+    }
+
+    /* Timeline Bar */
+    .timeline-box {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 24px 28px;
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 32px;
+    }
+
+    .timeline-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .t-step {
+      border-left: 3px solid var(--accent);
+      padding: 6px 0 6px 14px;
+      background: var(--surface-subtle);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    }
+
+    .t-date {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .t-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin: 2px 0;
+    }
+
+    .t-desc {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    /* Detailed Program Cards */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+      margin-bottom: 36px;
+    }
+
+    @media (max-width: 960px) {
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .prog-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .prog-card-top {
+      padding: 22px 24px 18px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .prog-card-top.stanford { border-top: 5px solid var(--stanford); }
+    .prog-card-top.wharton { border-top: 5px solid var(--wharton); }
+    .prog-card-top.uchicago { border-top: 5px solid var(--uchicago); }
+    .prog-card-top.ucla { border-top: 5px solid var(--ucla); }
+
+    .prog-rank-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .prog-title {
+      font-size: 19px;
+      font-weight: 700;
+      margin: 0 0 4px;
+    }
+
+    .prog-tagline {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .prog-body {
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+
+    .info-block {
+      background: var(--surface-subtle);
+      border-radius: var(--radius-md);
+      padding: 13px 16px;
+      border: 1px solid var(--border-light);
+    }
+
+    .info-block h4 {
+      margin: 0 0 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .info-block p,
+    .info-block ul {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .info-block ul {
+      padding-left: 18px;
+    }
+
+    .info-block li {
+      margin-bottom: 4px;
+    }
+
+    .prog-footer {
+      padding: 14px 24px;
+      background: var(--surface-subtle);
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+    }
+
+    .prog-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .prog-links a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .prog-links a:hover {
+      text-decoration: underline;
+    }
+
+    /* Pitfalls & Action Matrix */
+    .pitfall-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+
+    .pitfall-card {
+      background: #fffdf9;
+      border: 1px solid #f5cba7;
+      border-left: 4px solid var(--amber);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+    }
+
+    .pitfall-card h4 {
+      margin: 0 0 6px;
+      font-size: 14px;
+      color: #7e5109;
+    }
+
+    .pitfall-card p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media print {
+      body { background: #fff; }
+      .container { padding: 0; max-width: 100%; }
+      .filter-bar { display: none; }
+      .prog-card, .table-wrapper, .timeline-box { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+    <a href="../index.html">Homepage</a>
+    <span class="breadcrumb-sep">&gt;</span>
+    <span class="breadcrumb-current">2027 夏校项目对比与申请决策指南</span>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-badge">2027 夏校项目申请清单与决策策略 · 10升11（Rising Junior）</div>
+    <h1>Michael (杨明皓) 2027 四大夏校横向对比与申请方案</h1>
+    <p>
+      基于已有 4 个技术与产品项目（音乐视觉化 App、StudentOS、Formula Factory、思考工具 AI Agent）及 Vibe Coding 社团联合社长经历，2027 夏校核心目标从“补活动数量”转向<strong>“经济学与可持续交叉学术验证 + 创业方法实战训练 + 大学课程正式学分背书”</strong>。
+    </p>
+    <div class="hero-meta-grid">
+      <div class="hero-meta-item">
+        <div class="hero-meta-label">学生背景与年级</div>
+        <div class="hero-meta-value">北京101中学英才班 G10（美本 2029 Fall）</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="hero-meta-label">自认最强交叉学科结构</div>
+        <div class="hero-meta-value">经济学 + 生物 + CS（关注因果分析）</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="hero-meta-label">当前标化与AP选课</div>
+        <div class="hero-meta-value">托福 5.5 / PSAT 1270｜AP 生物/物理1/英语语言/微观经济</div>
+      </div>
+      <div class="hero-meta-item">
+        <div class="hero-meta-label">目标院校与组合策略</div>
+        <div class="hero-meta-value">Stanford / Yale｜4 选 2–3 个最稳项目分梯队推进</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Strategy Cards -->
+  <div class="strategy-grid">
+    <div class="strategy-card">
+      <h3>🎯 为什么选这 4 个项目？</h3>
+      <p>Michael 不缺编程与应用产出，目前缺的是：<strong>经济学/商科兴趣的学术验证</strong>、将个人产品转化为<strong>可验证商业路演的创业框架</strong>，以及<strong>大学正式课程学分</strong>。</p>
+    </div>
+    <div class="strategy-card">
+      <h3>⏳ 年级与语言窗口判断（Rising Junior）</h3>
+      <p>2027 年夏天为 <strong>10升11</strong>：Stanford G-SIL（9–12）与 Wharton 创业（9–11）年级完全匹配；UChicago 香港满 15 岁即可申（偏好 Rising Seniors 非硬门槛）；UCLA 年级符合且<strong>托福已达到要求</strong>。</p>
+    </div>
+    <div class="strategy-card">
+      <h3>🧭 最终组合建议（不必全申，取 2–3 项最稳项目）</h3>
+      <p>按推荐顺序推进：<strong>1. Stanford G-SIL</strong>（2027申请）+ <strong>2. Wharton 创业基础</strong>（2027申请）+ <strong>3. UChicago 香港</strong>（1/13前提交更划算，核实身份、陪住与数学先修）+ <strong>4. UCLA 学分课</strong>（2027申请）。</p>
+    </div>
+  </div>
+
+  <!-- Key Deadlines Timeline -->
+  <div class="section-header">
+    <h2 class="section-title">📅 2027 关键申请时间轴（按紧急程度排序）</h2>
+    <p class="section-subtitle">注意优先截止日期带来的费用差与名额优势</p>
+  </div>
+  <div class="timeline-box">
+    <div class="timeline-steps">
+      <div class="t-step">
+        <div class="t-date">即日起 · Rolling 滚动录取</div>
+        <div class="t-title">Stanford G-SIL 尽早递交</div>
+        <div class="t-desc">2027 申请已开放，分轮放榜，全球仅 60 人；国际生宜尽早提交留出美签时间。</div>
+      </div>
+      <div class="t-step">
+        <div class="t-date">2027 / 01 / 13（美中时间）</div>
+        <div class="t-title">UChicago 香港 优先截止</div>
+        <div class="t-desc">1/13 前提交学费 HK$58,500；拖到常规轮（3/3截止）需多付 HK$6,500（HK$65,000）。</div>
+      </div>
+      <div class="t-step">
+        <div class="t-date">2027 / 01 / 27</div>
+        <div class="t-title">Wharton 创业 优先截止</div>
+        <div class="t-desc">9–11年级均收，择优录取看学业记录和创业兴趣，强烈建议赶 1/27 优先截止（最终截止 3/19）。</div>
+      </div>
+      <div class="t-step">
+        <div class="t-date">2027 / 02 / 17</div>
+        <div class="t-title">UCLA 开放选课注册</div>
+        <div class="t-desc">年级符合且托福已达到要求；按先报名先注册顺序选课，热门课程先到先得，尽早锁定 CS+经济学+生物课程。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Master Comparison Table -->
+  <div class="section-header">
+    <h2 class="section-title">📊 四大夏校核心维度横向对比表</h2>
+    <div class="filter-bar" id="filterBar">
+      <button class="filter-btn active" data-filter="all">显示全部维度</button>
+      <button class="filter-btn" data-filter="basic">基本信息与时间费用</button>
+      <button class="filter-btn" data-filter="eligibility">申请门槛与可行性</button>
+      <button class="filter-btn" data-filter="strategy">Michael 匹配度与申请策略</button>
+    </div>
+  </div>
+
+  <div class="table-wrapper">
+    <table class="comp-table" id="compTable">
+      <thead>
+        <tr>
+          <th>对比维度</th>
+          <th>
+            <div class="school-header">
+              <span class="school-tag tag-stanford">推荐排序 #1 · 交叉创新</span>
+              <span class="school-name">Stanford G-SIL</span>
+              <span class="school-sub">Global Sustainability Innovation Leadership</span>
+            </div>
+          </th>
+          <th>
+            <div class="school-header">
+              <span class="school-tag tag-wharton">推荐排序 #2 · 创业实战</span>
+              <span class="school-name">Wharton Essentials of Entrepreneurship</span>
+              <span class="school-sub">宾大沃顿商学院 Global Youth</span>
+            </div>
+          </th>
+          <th>
+            <div class="school-header">
+              <span class="school-tag tag-uchicago">推荐排序 #3 · 经济学术</span>
+              <span class="school-name">UChicago 香港经济学</span>
+              <span class="school-sub">Intro to Chicago Economics – Macroeconomic Analysis</span>
+            </div>
+          </th>
+          <th>
+            <div class="school-header">
+              <span class="school-tag tag-ucla">推荐排序 #4 · 官方学分</span>
+              <span class="school-name">UCLA Summer Sessions</span>
+              <span class="school-sub">加州大学洛杉矶分校官方夏季学期</span>
+            </div>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Strategy Rows -->
+        <tr data-cat="strategy">
+          <td class="row-label">推荐等级与定位</td>
+          <td>
+            <div class="stars">★★★★☆</div>
+            <span class="pill pill-green">2027 可申 · 宜尽早</span><br>
+            年级全覆盖、有斯坦福背书，选研究或创业方向要明确；非本科学分
+          </td>
+          <td>
+            <div class="stars">★★★★☆</div>
+            <span class="pill pill-green">2027 年主申 · 年级较稳</span><br>
+            入门级但能带真实项目进去，开展客户发现、MVP 验证与路演实战
+          </td>
+          <td>
+            <div class="stars">★★★★☆</div>
+            <span class="pill pill-amber">2027 可申 · 赶 1/13 优先截止</span><br>
+            兴趣最贴，但身份、陪住与数学先修三项要先核实；官网偏好 rising seniors；SSEN 只对芝大有效
+          </td>
+          <td>
+            <div class="stars">★★★★☆</div>
+            <span class="pill pill-green">2027 年可以申请 · 语言已达标</span><br>
+            课程可精准匹配方向；真学分与正式成绩单，是最硬的学术证据
+          </td>
+        </tr>
+        <tr data-cat="strategy">
+          <td class="row-label">对 Michael 画像的补充价值</td>
+          <td><strong>高（跨学科框架整合）</strong><br>四个项目里唯一把“经济学+生物+CS”交叉线完整装进一个框架，提供 Research 与 Entrepreneurship 双轨可选。</td>
+          <td><strong>中高（客户发现、MVP验证与路演）</strong><br>9–11年级都收（10升11落在范围内），重点通过路演环节与队友协作，拿出真实项目与数据答辩。</td>
+          <td><strong>高（经济学学术方法论）</strong><br>四个项目里直接接上已表达兴趣（芝大因果分析、经济学+生物+CS），训练“建理论解释真实世界 + 用数据检验理论”。</td>
+          <td><strong>高（可核验大学学术记录）</strong><br>四个项目里唯一给大学官方学分和成绩单；在 800+ 门课中按 CS、经济学、生物方向挑课，6周8学分检验本科课节奏。</td>
+        </tr>
+
+        <!-- Basic Info Rows -->
+        <tr data-cat="basic">
+          <td class="row-label">主办机构与师资背书</td>
+          <td>Stanford Doerr 可持续发展学院赞助，Stanford eSET Lab 主办，SustainBridge Lab 承办。<br>师资含 Shanjun Li、Jen Burney、William Chueh 等正教授。</td>
+          <td>宾大沃顿商学院 Wharton Global Youth Program。<br>学术主任 David Hsu（Wharton 管理学教授），配宾大本硕助教及名师讲座（Ethan Mollick 等）。</td>
+          <td>芝加哥大学香港校园 × Kenneth C. Griffin 经济系。<br>由芝大经济系教授 Kotaro Yoshida（杜克经济学博士、本科教育联合主任）领衔授课。</td>
+          <td>UCLA 官方夏季学期（Summer Sessions）。<br>与 UCLA 本科生及全球访问生同堂修读正式本科课程。</td>
+        </tr>
+        <tr data-cat="basic">
+          <td class="row-label">授课地点与住宿形式</td>
+          <td>🇺🇸 美国加州 Stanford 校园<br>提供<strong>住校与走读</strong>两种选择（全球限招 60 人）</td>
+          <td>🇺🇸 美国费城 宾夕法尼亚大学校园<br><strong>全程住校</strong>（Residential）</td>
+          <td>🇭🇰 香港坚尼地城 赛马会芝大教学综合大楼<br><strong>走读（不提供住宿）</strong>，未满18岁非本地生需家长在港陪住</td>
+          <td>🇺🇸 美国加州洛杉矶 UCLA 校园（含部分线上课）<br>访问学生身份选课</td>
+        </tr>
+        <tr data-cat="basic">
+          <td class="row-label">2027 营期时间与时长</td>
+          <td><strong>2027/7/5 – 7/24（3周）</strong><br>分基础学习、实地参访、分组 Capstone 深度项目三阶段</td>
+          <td><strong>共四期，每期 2 周：</strong><br>• 6/6–6/19 &nbsp;• 6/20–7/3<br>• 7/11–7/24 • 7/25–8/7</td>
+          <td><strong>2027/7/12 – 7/30（3周）</strong><br>周一至周五 9:00–14:00 授课，14:30–16:00 可选小组讨论与答疑</td>
+          <td><strong>2027/6/21 起多个 Session（3–10周）：</strong><br>A3(6/21-7/9)、A6(6/21-7/30)、B3(7/12-7/30)、C3/C6(8/2起) 等</td>
+        </tr>
+        <tr data-cat="basic">
+          <td class="row-label">参考费用</td>
+          <td>住校 <strong>$13,800</strong> / 走读 <strong>$10,500</strong>（2026参考，含食宿保险参访）；申请费 $60</td>
+          <td>以官网公布为准（按沃顿 2 周住宿项目标准计费）</td>
+          <td>1/13前：<strong>HK$58,500</strong><br>1/14–3/3：<strong>HK$65,000</strong><br>（含课程、校园日午餐与茶点、接驳车；缴费不退）</td>
+          <td>按所选课程的<strong>学分数量计费</strong>，以官网为准</td>
+        </tr>
+        <tr data-cat="basic">
+          <td class="row-label">项目产出与升学背书</td>
+          <td><span class="pill pill-amber">非大学学分</span><br>获 Stanford eSET G-SIL 结业证书 + Research 提案或 Entrepreneurship 路演成果</td>
+          <td><span class="pill pill-amber">非大学学分</span><br>获 Wharton Global Youth 结业证书 + 团队 MVP 原型与最终路演答辩</td>
+          <td><span class="pill pill-blue">结业证明 + 芝大 SSEN 资格</span><br>无大学学分；完成后在 12 年级可走芝大 SSEN（ED0，9/1–10/15提交，11/1前放榜）</td>
+          <td><span class="pill pill-green">UCLA 官方学分 + 正式成绩单</span><br>常见 6 周修约 8 学分，可直接填入 Common App</td>
+        </tr>
+
+        <!-- Eligibility Rows -->
+        <tr data-cat="eligibility">
+          <td class="row-label">申请截止日期</td>
+          <td><strong>2027 申请已开放（Rolling 滚动录取）</strong><br>分轮放榜，无美签国际生宜尽早申请</td>
+          <td>优先截止：<strong>2027/1/27</strong><br>最终截止：<strong>2027/3/19</strong></td>
+          <td>优先截止：<strong>2027/1/13</strong><br>常规截止：<strong>2027/3/3</strong>（美中时间）</td>
+          <td>2027年1月公布详情<br><strong>2027/2/17 开放选课注册</strong>（先到先得）</td>
+        </tr>
+        <tr data-cat="eligibility">
+          <td class="row-label">年级、先修与语言门槛</td>
+          <td>• <strong>年级：</strong>9–12年级（含升9），完全覆盖<br>• <strong>材料：</strong>成绩单、350词内个人陈述、非美高需英语能力证明（学校英语成绩单或标化）</td>
+          <td>• <strong>年级：</strong>现读 9–11 年级（10升11完全符合）<br>• <strong>背景：</strong>无需正式商科先修，看重学业记录与创业兴趣</td>
+          <td>• <strong>年级：</strong>当前高中生、满15岁（官网写明偏好 rising seniors，非硬门槛）<br>• <strong>先修：</strong>要求较强数学基础（方程与图表），最好修过微积分</td>
+          <td>• <strong>年级：</strong>9年级以上、满15岁，GPA 3.0+<br>• <strong>语言：</strong>托福 80 / 雅思 6.5 / 多邻国 105（<strong>年级符合，托福已经达到要求</strong>）</td>
+        </tr>
+        <tr data-cat="eligibility">
+          <td class="row-label">现实边界与风险点</td>
+          <td>1. 主打可持续与能源，与“经济学+CS”是相邻而非完全重合，文书要把“用科技解决宏大问题”落到可持续具体问题上；<br>2. 发的是 eSET 结业证书，不是 Stanford 本科学分；费用与 UChicago 香港差不多，需一起算预算。</td>
+          <td>1. 属入门项目，两周、非学分，拿的是结业证书；<br>2. 学生已能独立做出产品，部分内容可能是复盘而非新知；真正值钱的是路演环节和队友协作，能否拿出真实项目、在答辩里讲出数据决定收获大小。</td>
+          <td>1. <strong>数学先修：</strong>10年级刚读完、微积分BC排在11年级，需用成绩单和选课记录判断；<br>2. <strong>身份与陪住：</strong>非本地生在港资格和家长陪住是硬条件；<br>3. 官网偏好 rising seniors（非门槛）；产出仅结业证明，SSEN 只对芝大有效。</td>
+          <td>1. 本质是自主选课拿学分，没有人带着做项目；<br>2. 价值全在选对课和拿到成绩单，选课随意就只剩“上过 UCLA 夏校”的空壳。</td>
+        </tr>
+
+        <!-- Action Strategy Row -->
+        <tr data-cat="strategy">
+          <td class="row-label">2027 申请安排与行动要点</td>
+          <td><strong>2027年申请（第 1 顺位）：</strong><br>可持续+经济学+创业的交叉框架，斯坦福校园；明确选定 Research 或 Entrepreneurship 方向尽早递交。</td>
+          <td><strong>2027年申请（第 2 顺位）：</strong><br>客户发现、MVP验证与路演，年级较稳；赶 1/27 优先截止，带着真实项目与数据参加路演协作。</td>
+          <td><strong>2027年可申（第 3 顺位）：</strong><br>先向项目确认数学先修认定、非本地生在港学习资格、家长陪住可行安排；三件都成立则赶 1/13 前提交更划算。</td>
+          <td><strong>2027年申请（第 4 顺位）：</strong><br>大学学分与正式成绩单，学术背书；按“经济学+生物+CS”方向精选课程，2/17 开放选课后尽早注册。</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Detailed 4 Program Cards -->
+  <div class="section-header">
+    <h2 class="section-title">🔍 四大夏校深度拆解与官方核查来源</h2>
+    <p class="section-subtitle">涵盖课程模块、师资亮点、Michael 专属取舍与官网直达链接</p>
+  </div>
+
+  <div class="cards-grid">
+    <!-- Card 1: Stanford G-SIL -->
+    <article class="prog-card">
+      <div class="prog-card-top stanford">
+        <div class="prog-rank-row">
+          <span class="school-tag tag-stanford">01 · 第一顺位推荐</span>
+          <span class="pill pill-green">2027 滚动录取 · 9–12年级全覆盖</span>
+        </div>
+        <h3 class="prog-title">Stanford G-SIL (Global Sustainability Innovation Leadership)</h3>
+        <p class="prog-tagline">可持续创新 × 经济与创业 · 斯坦福校园 · 学术研究与企业创新双轨 · 全球 60 人</p>
+      </div>
+      <div class="prog-body">
+        <div class="info-block">
+          <h4>📚 课程模块与 Capstone 双轨机制</h4>
+          <ul>
+            <li><strong>四大跨学科基础课：</strong>地球与环境科学（气候、行星边界）、可再生能源技术（太阳能、储能、电池材料）、<strong>可持续经济学（市场失灵、外部性、碳定价、排放交易、绿色金融）</strong>、商业与社会创新（设计思维、社会企业）。</li>
+            <li><strong>双轨 Capstone（6–8人跨专业组队）：</strong>任选 <em>Research Track</em>（可持续主题学术研究提案）或 <em>Entrepreneurship Track</em>（影响力驱动商业计划与路演）。</li>
+            <li><strong>硅谷生态体验：</strong>含企业参访、实地考察、结构化导师交流，以及大学招生官与斯坦福本科生主讲的升学指导讲座。</li>
+          </ul>
+        </div>
+        <div class="info-block">
+          <h4>💡 针对 Michael 的匹配度与取舍</h4>
+          <p><strong>主要价值：</strong>四个项目里唯一把“经济学+生物+CS”交叉线完整装进一个框架里的——可持续经济学、地球系统科学、AI 与研究方法和商业创新恰好横跨这几块，Research 和 Entrepreneurship 两个方向可在“做研究”和“做产品”之间二选一；年级 9–12 全覆盖，2027 年申请无资格障碍。<br><strong>现实边界：</strong>主打可持续与能源，文书需把“用科技解决宏大问题”落到可持续具体问题上；颁发 eSET 结业证书而非 Stanford 本科学分。</p>
+        </div>
+      </div>
+      <div class="prog-footer">
+        <span>💰 参考费用：$13,800（住校）/ $10,500（走读）</span>
+        <div class="prog-links">
+          <a href="https://eset.stanford.edu/gsil" target="_blank" rel="noopener">项目主页 ↗</a>
+          <a href="https://eset.stanford.edu/gsil/program_structure" target="_blank" rel="noopener">课程结构 ↗</a>
+          <a href="https://eset.stanford.edu/gsil/program_fee_material" target="_blank" rel="noopener">费用与材料 ↗</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Card 2: Wharton Essentials of Entrepreneurship -->
+    <article class="prog-card">
+      <div class="prog-card-top wharton">
+        <div class="prog-rank-row">
+          <span class="school-tag tag-wharton">02 · 第二顺位推荐</span>
+          <span class="pill pill-green">2027 主申 · 优先截止 1/27</span>
+        </div>
+        <h3 class="prog-title">Wharton Essentials of Entrepreneurship</h3>
+        <p class="prog-tagline">创业基础 × 团队实战 · 费城宾大校园住宿 · 2周高密度训练 · 9–11年级</p>
+      </div>
+      <div class="prog-body">
+        <div class="info-block">
+          <h4>📚 课程模块与教学节奏</h4>
+          <ul>
+            <li><strong>从 0 到 1 创业实操：</strong>运用 Ikigai 框架发掘商业点子；按“严重性、频率、紧迫性、市场规模”四维标准筛选真问题；利用 Google Scholar、Pew Research 与联合国 SDG 做独立调研。</li>
+            <li><strong>MVP 验证与路演：</strong>设计低保真原型与最小可行产品（MVP），开展 A/B 测试、访谈真实客户并拿数据迭代，最终完成电梯演讲（Elevator Pitch）与评委路演。</li>
+            <li><strong>节奏安排：</strong>上午教授讲座/嘉宾分享（曾邀院长 Erika James、AI 学者 Ethan Mollick），下午小组作业或商业模拟，晚间助教打磨项目。</li>
+          </ul>
+        </div>
+        <div class="info-block">
+          <h4>💡 针对 Michael 的匹配度与取舍</h4>
+          <p><strong>主要价值：</strong>9–11 年级都收，2027 年夏天是 10 升 11，完全落在范围内。<br><strong>现实边界：</strong>它是入门项目，两周，非学分，拿的是结业证书。学生已经能独立做出产品，课程里的一部分内容对他可能是复盘而不是新知。真正值钱的是路演环节和队友协作，能不能拿出真实项目、在答辩里讲出数据决定收获大小。</p>
+        </div>
+      </div>
+      <div class="prog-footer">
+        <span>🗓 四期可选：6/6–6/19、6/20–7/3、7/11–7/24、7/25–8/7</span>
+        <div class="prog-links">
+          <a href="https://globalyouth.wharton.upenn.edu/programs-courses/essentials-of-entrepreneurship/" target="_blank" rel="noopener">项目主页 ↗</a>
+          <a href="https://globalyouth.wharton.upenn.edu/on-campus-programs/the-residential-experience/" target="_blank" rel="noopener">住宿体验说明 ↗</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Card 3: UChicago HK Economics -->
+    <article class="prog-card">
+      <div class="prog-card-top uchicago">
+        <div class="prog-rank-row">
+          <span class="school-tag tag-uchicago">03 · 第三顺位推荐</span>
+          <span class="pill pill-amber">优先截止 1/13 · 附带芝大 SSEN (ED0)</span>
+        </div>
+        <h3 class="prog-title">UChicago 香港 Introduction to Chicago Economics</h3>
+        <p class="prog-tagline">经济学方法 × 宏观经济分析 · 香港校园线下 3 周 · 完成可获芝大 SSEN 提前批资格</p>
+      </div>
+      <div class="prog-body">
+        <div class="info-block">
+          <h4>📚 课程核心与 SSEN (ED0) 升学通道</h4>
+          <ul>
+            <li><strong>芝大经济学看家方法：</strong>围绕 GDP、工业生产、通胀、股价等宏观数据，训练“把经济学当作社会科学——先建理论解释真实事件，再用数据检验理论”。由芝大经济系 Kotaro Yoshida 教授领衔。</li>
+            <li><strong>SSEN 绑定式提前批（ED0）：</strong>完成后在 12 年级可于 9/1–10/15 提交芝大绑定申请，3周内（11/1前）出结果。香港 Summer Academy 共 5 个方向（含数据科学与机器学习、经济学、游戏研究、法律、公共政策）均可获 SSEN。</li>
+          </ul>
+        </div>
+        <div class="info-block">
+          <h4>💡 针对 Michael 的匹配度与取舍</h4>
+          <p><strong>主要价值：</strong>四个项目里直接接上学生已表达兴趣的一个（点名“芝加哥大学的因果分析”与“经济学+生物+CS”结构），建理论、用数据检验正好是这条线索的学术版本。<br><strong>下一步：</strong>先向项目确认三件事——<strong>① 数学先修如何认定；② 非本地学生的在港学习资格；③ 家长陪住的可行安排</strong>。三件都成立就可以申，年级偏好不构成障碍，早动手赶 1月13日 优先截止。</p>
+        </div>
+      </div>
+      <div class="prog-footer">
+        <span>💰 HK$58,500（1/13前）/ HK$65,000（常规 3/3 截止）</span>
+        <div class="prog-links">
+          <a href="https://uchicago.hk/programs/econ2027" target="_blank" rel="noopener">项目主页 ↗</a>
+          <a href="https://uchicago.hk/SummerAcademy2027" target="_blank" rel="noopener">香港夏校5大项目总览 ↗</a>
+          <a href="https://summer.uchicago.edu/pre-college/admitted-students/ssen/" target="_blank" rel="noopener">SSEN 通道说明 ↗</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Card 4: UCLA Summer Sessions -->
+    <article class="prog-card">
+      <div class="prog-card-top ucla">
+        <div class="prog-rank-row">
+          <span class="school-tag tag-ucla">04 · 第四顺位推荐</span>
+          <span class="pill pill-green">2027/2/17 开放选课 · 年级与托福已达标</span>
+        </div>
+        <h3 class="prog-title">UCLA Summer Sessions (官方学分课程)</h3>
+        <p class="prog-tagline">大学正式本科课程 · 800+ 门课自选 · 官方学分与成绩单直填 Common App</p>
+      </div>
+      <div class="prog-body">
+        <div class="info-block">
+          <h4>📚 选课机制与硬核学术证据</h4>
+          <ul>
+            <li><strong>真实大学课堂：</strong>非打包夏令营，以访问学生身份与 UCLA 本科生同堂上课，涵盖 CS、工程、经济学、生物、商科、人文等 800+ 门课。</li>
+            <li><strong>学分与成绩单：</strong>按 A3–C6 六个不同长度 Session 自由组合（常见 6 周修满约 8 学分），结业获 UCLA 官方学分与正式成绩单，可直接填入 Common App。</li>
+          </ul>
+        </div>
+        <div class="info-block">
+          <h4>💡 针对 Michael 的匹配度与取舍</h4>
+          <p><strong>主要价值：</strong>四个项目里<strong>唯一给大学官方学分和成绩单</strong>的选项，对想在申请里拿出可核验学术记录的学生，这是最硬的一种证据。课程完全可以按他的方向挑——CS、经济学、生物都覆盖，正好对应“经济学+生物+CS”的交叉结构；六周八学分的投入，也能实打实检验能不能扛住大学本科课的节奏，比结业证书更能说明问题。</p>
+        </div>
+      </div>
+      <div class="prog-footer">
+        <span>🗓 6/21 起多个 Session（2/17 开放抢课，先到先得）</span>
+        <div class="prog-links">
+          <a href="https://summer.ucla.edu/" target="_blank" rel="noopener">UCLA Summer 主页 ↗</a>
+          <a href="https://summer.ucla.edu/courses/summer-courses/" target="_blank" rel="noopener">800+ 课程列表 ↗</a>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- Pitfalls Warning Section -->
+  <div class="section-header">
+    <h2 class="section-title">⚠️ 顾问特别提醒：几个容易产生误判的地方</h2>
+    <p class="section-subtitle">避免只看名校光环，看清每个项目的实质产出与边界</p>
+  </div>
+
+  <div class="pitfall-grid">
+    <div class="pitfall-card">
+      <h4>1. UChicago 香港项目：别只看“芝大”和 SSEN</h4>
+      <p>真正要紧的是三件小事——<strong>学生能拿到在港学习资格吗、家长能陪住吗、数学先修够不够</strong>。这三件不解决，项目再好也落不了地。2027年官网写的是“偏好 rising seniors”，不是硬门槛，别把它当成不能申；但 1月13日 的优先截止很早，拖到常规轮费用要多付 6,500 港币。</p>
+    </div>
+    <div class="pitfall-card">
+      <h4>2. Stanford G-SIL：区分学院背书与本科学分</h4>
+      <p>容易因为有“Stanford”和学院背书就当成能影响录取。它发的是 <strong>eSET 的结业证书，不是 Stanford 本科学分</strong>；而且方向偏可持续与能源，和学生已表达的经济学+CS 兴趣是相邻不是重合，文书里不把这条线接上就会显得凑数。</p>
+    </div>
+    <div class="pitfall-card">
+      <h4>3. UCLA Summer Sessions：选课拿学分而非导师带项目</h4>
+      <p>它和其他项目不是一类——这是<strong>选课拿学分，没有人带着做项目</strong>。它的价值全在选对课和拿到成绩单，选课随意就只剩“上过 UCLA 夏校”的空壳。</p>
+    </div>
+  </div>
+
+  <footer>
+    整理自《2027夏校项目申请清单与决策策略 - Michael（已修改）》 · 更新日期：2026年12月15日
+  </footer>
+</div>
+
+<script>
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const rows = document.querySelectorAll('#compTable tbody tr');
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.getAttribute('data-filter');
+      rows.forEach(row => {
+        if (filter === 'all' || row.getAttribute('data-cat') === filter) {
+          row.style.display = '';
+        } else {
+          row.style.display = 'none';
+        }
+      });
+    });
+  });
+</script>
+
+</body>
+</html>

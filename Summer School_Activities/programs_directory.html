@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Application Programs Directory</title>
+  <style>
+    :root {
+      --apple-font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --text-primary: #1d1d1f;
+      --text-secondary: #86868b;
+      --bg-color: #f5f5f7;
+      --card-bg: #ffffff;
+      --accent: #0066cc;
+      --border-radius: 18px;
+      --spacing-md: 20px;
+      --spacing-lg: 32px;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--apple-font);
+      background-color: var(--bg-color);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.47059;
+      font-weight: 400;
+      letter-spacing: -0.022em;
+    }
+
+    .app-header {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(0,0,0,0.1);
+      padding: 16px 40px;
+    }
+
+    .app-header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .app-header h1 {
+      font-size: 21px;
+      font-weight: 600;
+      margin: 0;
+      letter-spacing: 0.011em;
+    }
+
+    /* Program Selector / Tabs */
+    .program-selector {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .program-selector::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-button {
+      background: rgba(0,0,0,0.05);
+      border: none;
+      color: var(--text-primary);
+      padding: 8px 16px;
+      border-radius: 980px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+      font-family: var(--apple-font);
+    }
+
+    .tab-button:hover {
+      background: rgba(0,0,0,0.08);
+    }
+
+    .tab-button.active {
+      background: var(--text-primary);
+      color: white;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .program-container {
+      background: var(--card-bg);
+      border-radius: var(--border-radius);
+      box-shadow: 0 4px 24px rgba(0,0,0,0.04);
+      overflow: hidden;
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .program-container.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .program-header {
+      padding: var(--spacing-lg);
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .program-title h2 {
+      font-size: 32px;
+      line-height: 1.1;
+      font-weight: 600;
+      margin: 0 0 8px 0;
+    }
+
+    .program-title p {
+      font-size: 19px;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    .program-body {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .section {
+      background: var(--card-bg);
+      padding: var(--spacing-lg);
+    }
+
+    .section + .section {
+      border-top: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: 600;
+      margin: 0 0 16px 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title svg {
+      color: var(--text-secondary);
+    }
+
+    .section-content {
+      font-size: 16px;
+      color: var(--text-primary);
+    }
+
+    .section-content p { margin: 0 0 16px 0; }
+    .section-content p:last-child { margin-bottom: 0; }
+    
+    ul { padding-left: 20px; margin: 0; }
+    li { margin-bottom: 8px; }
+
+    /* Accordion / Details */
+    details {
+      background: var(--bg-color);
+      border-radius: 12px;
+      margin-bottom: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(0,0,0,0.05);
+    }
+
+    summary {
+      font-weight: 600;
+      padding: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      list-style: none;
+      outline: none;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::before {
+      content: '';
+      display: inline-block;
+      width: 0;
+      height: 0;
+      border-top: 5px solid transparent;
+      border-bottom: 5px solid transparent;
+      border-left: 5px solid var(--text-secondary);
+      margin-right: 12px;
+      transition: transform 0.2s ease;
+    }
+
+    details[open] summary::before {
+      transform: rotate(90deg);
+    }
+
+    details > .details-content {
+      padding: 0 16px 16px 32px;
+      color: var(--text-primary);
+      font-size: 15px;
+    }
+    
+    .details-content p {
+      margin-bottom: 12px;
+    }
+    .details-content ul {
+      margin-bottom: 12px;
+    }
+
+    .eligibility-section {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .eligibility-section h4 {
+      font-size: 16px;
+      font-weight: 500;
+      margin: 0 0 16px 0;
+      color: var(--text-primary);
+    }
+
+    .dash-list {
+      list-style-type: none;
+      padding-left: 0;
+      margin: 0;
+    }
+
+    .dash-list li {
+      position: relative;
+      padding-left: 24px;
+      margin-bottom: 16px;
+      line-height: 1.4;
+    }
+
+    .dash-list li::before {
+      content: "—";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .essay-card {
+      background: var(--bg-color);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+      border: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .essay-card:last-child { margin-bottom: 0; }
+
+    .essay-card h4 {
+      margin: 0 0 8px 0;
+      font-size: 13px;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      letter-spacing: 0.1em;
+    }
+
+    .essay-card p {
+      margin: 0 0 12px 0;
+      font-weight: 500;
+      font-size: 15px;
+    }
+
+    .word-limit {
+      font-size: 13px;
+      color: var(--text-secondary);
+      display: inline-flex;
+      background: rgba(134, 134, 139, 0.1);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .deadline-tag {
+      display: inline-block;
+      background: rgba(235, 87, 87, 0.1);
+      color: #eb5757;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .deadline-tag.blue {
+      background: rgba(0, 102, 204, 0.1);
+      color: var(--accent);
+    }
+
+    .action-links {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--accent);
+      color: white;
+      text-decoration: none;
+      padding: 12px 24px;
+      border-radius: 980px;
+      font-size: 15px;
+      font-weight: 500;
+      transition: background 0.2s ease;
+    }
+
+    .btn:hover { background: #0077ED; }
+    
+    .btn.secondary {
+      background: rgba(0, 102, 204, 0.1);
+      color: var(--accent);
+    }
+    .btn.secondary:hover { background: rgba(0, 102, 204, 0.15); }
+
+
+    .breadcrumb-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+    .breadcrumb-nav a {
+      color: #0071e3;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: opacity 0.2s ease;
+    }
+    .breadcrumb-nav a:hover {
+      text-decoration: underline;
+      opacity: 0.85;
+    }
+    .breadcrumb-sep {
+      color: #86868b;
+      font-size: 13px;
+      user-select: none;
+    }
+    .breadcrumb-current {
+      color: #86868b;
+      font-weight: 500;
+    }
+  </style>
+  <script>
+    function showProgram(id) {
+      document.querySelectorAll('.program-container').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.tab-button').forEach(el => el.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      document.querySelector(`[onclick="showProgram('${id}')"]`).classList.add('active');
+    }
+  </script>
+</head>
+<body>
+
+  <header class="app-header">
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+      <a href="../index.html">← Back to Home</a>
+      <span class="breadcrumb-sep">&gt;</span>
+      <span class="breadcrumb-current">Selected Programs</span>
+    </nav>
+    <div class="app-header-top">
+      <h1>Selected Programs</h1>
+    </div>
+    <div class="program-selector">
+      <button class="tab-button active" onclick="showProgram('summary')">Summary</button>
+      <button class="tab-button" onclick="showProgram('uchicago')">UChicago Summer Academy</button>
+      <button class="tab-button" onclick="showProgram('ffc')">Fellowship For Change</button>
+      <button class="tab-button" onclick="showProgram('wharton')">Wharton Global Youth</button>
+      <button class="tab-button" onclick="showProgram('stanford')">Stanford G-SIL</button>
+      <button class="tab-button" onclick="showProgram('ucla')">UCLA SCIP</button>
+      <button class="tab-button" onclick="showProgram('pioneer')">Pioneer Research</button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- PROGRAM CARD 0: Summary -->
+    <article id="summary" class="program-container active">
+      <div class="program-header">
+        <div class="program-title">
+          <h2>Programs Summary</h2>
+          <p>Overview & Key Deadlines</p>
+        </div>
+      </div>
+
+      <div class="program-body">
+        <div class="section" style="padding: 32px;">
+          <div class="summary-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 24px;">
+            
+            <!-- Item 1: FFC -->
+            <div style="background: rgba(0,0,0,0.02); border: 1px solid rgba(0,0,0,0.05); border-radius: 16px; padding: 24px; display: flex; flex-direction: column;">
+              <h3 style="font-size: 20px; font-weight: 600; margin: 0 0 12px 0;">Fellowship For Change 2027</h3>
+              <div style="margin-bottom: 16px;">
+                <span class="deadline-tag" style="margin-bottom: 0; padding: 4px 10px; font-size: 13px;">Jan 10, 2027</span>
+              </div>
+              <p style="font-size: 15px; color: var(--text-secondary); flex-grow: 1; margin-top: 0;">
+                A one-year full scholarship program for Grades 9–11 focusing on social and environmental issues. Features 1:1 mentorship and Learning Summits.
+              </p>
+              <button class="btn secondary" onclick="showProgram('ffc')" style="width: 100%; padding: 10px 0; font-size: 14px; margin-top: 16px;">View Details</button>
+            </div>
+
+            <!-- Item 2: UChicago -->
+            <div style="background: rgba(0,0,0,0.02); border: 1px solid rgba(0,0,0,0.05); border-radius: 16px; padding: 24px; display: flex; flex-direction: column;">
+              <h3 style="font-size: 20px; font-weight: 600; margin: 0 0 12px 0;">UChicago Summer Academy</h3>
+              <div style="margin-bottom: 16px; display: flex; gap: 8px; flex-wrap: wrap;">
+                <span class="deadline-tag blue" style="margin-bottom: 0; padding: 4px 10px; font-size: 13px;">Priority: Jan 13</span>
+                <span class="deadline-tag" style="margin-bottom: 0; padding: 4px 10px; font-size: 13px;">Reg: Mar 3</span>
+              </div>
+              <p style="font-size: 15px; color: var(--text-secondary); flex-grow: 1; margin-top: 0;">
+                Spend your summer in Hong Kong engaging with university-level knowledge in Data Science, Economics, Game Design, Law, and Public Policy.
+              </p>
+              <button class="btn secondary" onclick="showProgram('uchicago')" style="width: 100%; padding: 10px 0; font-size: 14px; margin-top: 16px;">View Details</button>
+            </div>
+
+            <!-- Item 3: Wharton -->
+            <div style="background: rgba(0,0,0,0.02); border: 1px solid rgba(0,0,0,0.05); border-radius: 16px; padding: 24px; display: flex; flex-direction: column;">
+              <h3 style="font-size: 20px; font-weight: 600; margin: 0 0 12px 0;">Wharton Global Youth</h3>
+              <div style="margin-bottom: 16px; display: flex; gap: 8px; flex-wrap: wrap;">
+                <span class="deadline-tag blue" style="margin-bottom: 0; padding: 4px 10px; font-size: 13px;">Priority: Jan 27</span>
+                <span class="deadline-tag" style="margin-bottom: 0; padding: 4px 10px; font-size: 13px;">Final: Mar 19</span>
+              </div>
+              <p style="font-size: 15px; color: var(--text-secondary); flex-grow: 1; margin-top: 0;">
+                Learn business, finance, leadership, and entrepreneurship directly from Wharton faculty across 17 specific summer programs.
+              </p>
+              <button class="btn secondary" onclick="showProgram('wharton')" style="width: 100%; padding: 10px 0; font-size: 14px; margin-top: 16px;">View Details</button>
+            </div>
+
+            <!-- Item 4: Stanford -->
+            <div style="background: rgba(0,0,0,0.02); border: 1px solid rgba(0,0,0,0.05); border-radius: 16px; padding: 24px; display: flex; flex-direction: column;">
+              <h3 style="font-size: 20px; font-weight: 600; margin: 0 0 12px 0;">Stanford G-SIL Youth</h3>
+              <div style="margin-bottom: 16px; display: flex; gap: 8px; flex-wrap: wrap;">
+                <span class="deadline-tag blue" style="margin-bottom: 0; padding: 4px 10px; font-size: 13px;">Rolling Basis</span>
+              </div>
+              <p style="font-size: 15px; color: var(--text-secondary); flex-grow: 1; margin-top: 0;">
+                A three-week interdisciplinary learning experience for high school students interested in sustainability, research, and innovation at Stanford.
+              </p>
+              <button class="btn secondary" onclick="showProgram('stanford')" style="width: 100%; padding: 10px 0; font-size: 14px; margin-top: 16px;">View Details</button>
+            </div>
+
+
+            <!-- Item 5: UCLA -->
+            <div style="background: rgba(0,0,0,0.02); border: 1px solid rgba(0,0,0,0.05); border-radius: 16px; padding: 24px; display: flex; flex-direction: column;">
+              <h3 style="font-size: 20px; font-weight: 600; margin: 0 0 12px 0;">UCLA SCIP</h3>
+              <div style="margin-bottom: 16px; display: flex; gap: 8px; flex-wrap: wrap;">
+                <span class="deadline-tag blue" style="margin-bottom: 0; padding: 4px 10px; font-size: 13px;">Int'l: Apr 1</span>
+                <span class="deadline-tag" style="margin-bottom: 0; padding: 4px 10px; font-size: 13px;">Dom: Apr 30</span>
+              </div>
+              <p style="font-size: 15px; color: var(--text-secondary); flex-grow: 1; margin-top: 0;">
+                The Summer College Immersion Program (SCIP) offers high school students college credit while experiencing academic life alongside UCLA undergraduates.
+              </p>
+              <button class="btn secondary" onclick="showProgram('ucla')" style="width: 100%; padding: 10px 0; font-size: 14px; margin-top: 16px;">View Details</button>
+            </div>
+
+            <!-- Item 6: Pioneer -->
+            <div style="background: rgba(0,0,0,0.02); border: 1px solid rgba(0,0,0,0.05); border-radius: 16px; padding: 24px; display: flex; flex-direction: column;">
+              <h3 style="font-size: 20px; font-weight: 600; margin: 0 0 12px 0;">Pioneer Research Institute</h3>
+              <div style="margin-bottom: 16px; display: flex; gap: 8px; flex-wrap: wrap;">
+                <span class="deadline-tag blue" style="margin-bottom: 0; padding: 4px 10px; font-size: 13px;">Mid-Jan 2027</span>
+              </div>
+              <p style="font-size: 15px; color: var(--text-secondary); flex-grow: 1; margin-top: 0;">
+                Fully accredited online research program where high school students conduct independent research and earn college credits.
+              </p>
+              <button class="btn secondary" onclick="showProgram('pioneer')" style="width: 100%; padding: 10px 0; font-size: 14px; margin-top: 16px;">View Details</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    
+    <!-- PROGRAM CARD 1: UChicago -->
+    <article id="uchicago" class="program-container">
+      <div class="program-header">
+        <div class="program-title">
+          <h2>UChicago Summer Academy 2027</h2>
+          <p>The University of Chicago (Hong Kong)</p>
+        </div>
+      </div>
+
+      <div class="program-body">
+        
+        <!-- Introduction & Course Content -->
+        <div class="section">
+          <h3 class="section-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+            Program Info & Courses
+          </h3>
+          <div class="section-content">
+            <p>Spend your summer (July 12 to July 30, 2027) in Hong Kong while being intellectually challenged by faculty from the University of Chicago! Programs are designed for high school participants to move beyond familiar boundaries and engage deeply with university-level knowledge.</p>
+            <p><strong>Available 2027 Programs (Click to expand):</strong></p>
+            
+            <details>
+              <summary>Data Science and Machine Learning</summary>
+              <div class="details-content">
+                <p>Introduces participants to the full data science pipeline—question formulation, data collection, storage, computation, visualization, inference, prediction, and communication.</p>
+                <ul>
+                  <li><strong>Content:</strong> Learn Python and Jupyter Notebooks, complete a capstone project applying machine learning and AI models on real-world data.</li>
+                  <li><strong>Faculty:</strong> Led by UChicago's Data Science Institute faculty members.</li>
+                </ul>
+                <div class="eligibility-section">
+                  <h4>Eligibility</h4>
+                  <ul class="dash-list">
+                    <li>Available for current high school students who are at least 15 years old</li>
+                    <li>Applicants with a strong background in math (minimum knowledge – Algebra I), statistics, coding, and interest in data analytics</li>
+                    <li>The program's medium of instruction will be in English, so applicants should be comfortable in an English-speaking learning environment</li>
+                    <li>Applicants must be Hong Kong residents or be eligible to study in Hong Kong during the program period</li>
+                  </ul>
+                </div>
+              </div>
+            </details>
+
+            <details>
+              <summary>Chicago Economics - Macroeconomic Analysis</summary>
+              <div class="details-content">
+                <p>An introduction to the economic methodology applied to macroeconomic analysis (GDP, industrial production, inflation, stock prices).</p>
+                <ul>
+                  <li><strong>Content:</strong> Treats economics as a social science. Build an analytical framework for macroeconomic studies, apply this framework to fiscal, monetary, and international trade policies.</li>
+                  <li><strong>Activities:</strong> Participants develop theories to interpret real-world events and confront these theories with data to assess validity.</li>
+                </ul>
+                <div class="eligibility-section">
+                  <h4>Eligibility</h4>
+                  <ul class="dash-list">
+                    <li>Current high school students 15 years old or older, with a preference for rising seniors</li>
+                    <li>Strong coursework in mathematics is required, as the program relies on equations and diagrams. A course in calculus is preferred</li>
+                    <li>A prior exposure to economics and statistics is preferred but not required</li>
+                    <li>The program's medium of instruction will be English, so participants should be comfortable in an English-speaking learning environment</li>
+                    <li>Applicants must be Hong Kong residents or be eligible to study in Hong Kong during the program period</li>
+                  </ul>
+                </div>
+              </div>
+            </details>
+
+            <details>
+              <summary>Game Studies and Game Design</summary>
+              <div class="details-content">
+                <p>Introduces fundamental techniques and concepts in game studies and game design.</p>
+                <ul>
+                  <li><strong>Content:</strong> Analyzes games as culture and media using theories from critical game studies. Explores narrative, social impact, and experience design.</li>
+                  <li><strong>Activities:</strong> Practice formats encountered at university: lectures, seminar discussions, and hands-on workshops to make their own games.</li>
+                </ul>
+                <div class="eligibility-section">
+                  <h4>Eligibility</h4>
+                  <ul class="dash-list">
+                    <li>Available for current high school students who are at least 15 years old</li>
+                    <li>No prior programming or design experience is required</li>
+                    <li>The program's medium of instruction will be in English, so applicants should be comfortable in an English-speaking learning environment</li>
+                    <li>Applicants must be Hong Kong residents or be eligible to study in Hong Kong during the program period</li>
+                  </ul>
+                </div>
+              </div>
+            </details>
+
+            <details>
+              <summary>Legal Analysis and Reasoning</summary>
+              <div class="details-content">
+                <p>Introduces participants to the principles and methods of legal reasoning and analysis.</p>
+                <ul>
+                  <li><strong>Content:</strong> Examines analytical problems recurring across law areas, and the relationship between legal problems and moral/political philosophy or economics.</li>
+                  <li><strong>Topics:</strong> Reasoning from precedent, differences between common and civil law systems, and comparative approaches to legal institutions.</li>
+                </ul>
+                <div class="eligibility-section">
+                  <h4>Eligibility</h4>
+                  <ul class="dash-list">
+                    <li>Available for current high school students who are at least 15 years old</li>
+                    <li>The program's medium of instruction will be in English, so applicants should be comfortable in an English-speaking learning environment</li>
+                    <li>Applicants must be Hong Kong residents or be eligible to study in Hong Kong during the program period</li>
+                  </ul>
+                </div>
+              </div>
+            </details>
+
+            <details>
+              <summary>Public Policy</summary>
+              <div class="details-content">
+                <p><strong>"Making the Rules that Rule Us":</strong> A transformative program designed to empower curious minds to understand and influence critical decisions.</p>
+                <ul>
+                  <li><strong>Content:</strong> Gain an introduction to the policymaking process and the role of the policymaker in designing and implementing policy.</li>
+                  <li><strong>Activities:</strong> Develop analytical tools and tackle real policy challenges through a research project-based learning experience ("Action Lab"). Produce a tangible deliverable.</li>
+                </ul>
+                <div class="eligibility-section">
+                  <h4>Eligibility</h4>
+                  <ul class="dash-list">
+                    <li>Available for current high school students who are at least 15 years old</li>
+                    <li>This program is for high school students passionate about societal change, public policy, data analysis, and making a difference. No prior experience in policy studies or economics is required</li>
+                    <li>The program's medium of instruction will be in English, so participants should be comfortable in an English-speaking learning environment</li>
+                    <li>Applicants must be Hong Kong residents or be eligible to study in Hong Kong during the program period</li>
+                  </ul>
+                </div>
+              </div>
+            </details>
+
+          </div>
+        </div>
+
+        <!-- Application Requirements & Checklist -->
+        <div class="section">
+          <h3 class="section-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+            Application requirements and checklist
+          </h3>
+          <div class="section-content">
+            
+            <div class="deadline-tag blue" style="margin-right: 8px;">
+              Priority Deadline: Jan 13, 2027
+            </div>
+            <div class="deadline-tag">
+              Regular Deadline: Mar 3, 2027
+            </div>
+
+            <p><strong>Application Checklist:</strong></p>
+            <ul style="margin-bottom: 24px;">
+              <li><strong>Education History & Transcript:</strong> Unofficial transcript for all years in high school (Grades 9, 10, and 11). A 2026–2027 grade report for current courses is required if not included.</li>
+              <li><strong>Letter of Recommendation:</strong> 1 required (up to 3 allowed) from a teacher in a subject related to the applied course(s). Recommenders receive a secure link directly.</li>
+              <li><strong>Application Fee:</strong> $75 (waived automatically if applying for financial aid).</li>
+              <li><strong>Parent/Guardian Confirmation:</strong> Required to complete application processing.</li>
+            </ul>
+
+            <div class="action-links">
+              <a href="https://applypcs.uchicago.edu/apply/" target="_blank" class="btn">Apply Now</a>
+              <a href="https://summer.uchicago.edu/pre-college/application-instructions/" target="_blank" class="btn secondary">Instructions</a>
+              <a href="https://uchicago.hk/SummerAcademy2027" target="_blank" class="btn secondary">Program Info</a>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Essays -->
+        <div class="section">
+          <h3 class="section-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+            Essay Questions
+          </h3>
+          <div class="section-content">
+            <p style="color: var(--text-secondary); margin-bottom: 16px;">Required for all programs. (Some specific 4-week practicums may require an additional essay found on their course page).</p>
+            
+            <div class="essay-card">
+              <h4>General Essay</h4>
+              <p>Why do you want to spend time at the University of Chicago this summer? Why did you choose the particular program(s)/course(s) for which you have applied? Please be as specific as possible, and make sure your response covers each of the courses you chose on the Course Selection page.</p>
+              <div class="word-limit">Limit: 500 words</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </article>
+
+    <!-- PROGRAM CARD 2: FFC -->
+    <article id="ffc" class="program-container">
+      <div class="program-header">
+        <div class="program-title">
+          <h2>Fellowship For Change 2027</h2>
+          <p>启创 · 英才计划</p>
+        </div>
+      </div>
+
+      <div class="program-body">
+        
+        <!-- Introduction -->
+        <div class="section">
+          <h3 class="section-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+            Program Info
+          </h3>
+          <div class="section-content">
+            <p>A one-year full scholarship program designed for high school students in Grades 9–11 who care deeply about social and environmental issues. Initiated by the Qi Center and Columbia Global Center Beijing.</p>
+            <p><strong>Timeline & Summits:</strong></p>
+            <ul>
+              <li>Aug 7–14, 2027: Columbia Global Center, Beijing</li>
+              <li>Winter 2028: Yunnan</li>
+              <li>Aug 2028: Columbia Global Center, Beijing</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Application Requirements & Checklist -->
+        <div class="section">
+          <h3 class="section-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+            Application requirements and checklist
+          </h3>
+          <div class="section-content">
+            
+            <div class="deadline-tag">
+              Deadline: Jan 10, 2027 @ 23:59 (BJT)
+            </div>
+
+            <ul style="margin-bottom: 16px;">
+              <li><strong>Eligibility:</strong> Currently in Grades 9–11.</li>
+              <li><strong>Activity List:</strong> Share up to 5 activities you organized or played an important role in within the past 3 years.
+                <ul>
+                  <li>Format: Year(s) participated & total hours</li>
+                  <li>Scope: Inside/outside of school</li>
+                  <li>Description: Max 30 words (EN) or 60 words (CN)</li>
+                </ul>
+              </li>
+            </ul>
+            <p><strong>Required Attachments:</strong></p>
+            <ul style="margin-bottom: 16px;">
+              <li><strong>Identity Proof:</strong> Copy of Chinese ID or passport front page.</li>
+              <li><strong>School Report Card:</strong> Including latest Fall 2026 grades and full 2025–2026 academic year grades (Upload or email to <em>ffc@qi-center.org</em>).</li>
+              <li><strong>Video:</strong> Max 2-minute video in English introducing yourself and sharing something not covered in the application.</li>
+            </ul>
+            <p><strong>Optional Attachments:</strong></p>
+            <ul style="margin-bottom: 24px;">
+              <li><strong>Reference Letters:</strong> 1 or 2 reference letters. Must include the reference's contact phone or email (Upload or email to <em>ffc@qi-center.org</em>).</li>
+            </ul>
+
+            <div class="action-links">
+              <a href="https://qicenter.jinshuju.com/f/OXGOTk" target="_blank" class="btn">Apply Form</a>
+              <a href="https://mp.weixin.qq.com/s/BcgJob9WO7m87tAPnQ_K3g" target="_blank" class="btn secondary">WeChat Announcement</a>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Essays -->
+        <div class="section">
+          <h3 class="section-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+            Essay Questions
+          </h3>
+          <div class="section-content">
+            <p style="color: var(--text-secondary); margin-bottom: 16px;">Answers can be in English or Chinese.</p>
+            
+            <div class="essay-card">
+              <h4>Question 1</h4>
+              <p>What is something you can spend a significant amount of time learning about, working on, or thinking about simply because you find it meaningful or fascinating? Tell us why.</p>
+              <div class="word-limit">Max 200 words (EN) / 400 words (CN)</div>
+            </div>
+
+            <div class="essay-card">
+              <h4>Question 2</h4>
+              <p>Tell us about a time when you noticed that someone or a community was struggling and chose to support them. What did you do, and what motivated you?</p>
+              <div class="word-limit">Max 200 words (EN) / 400 words (CN)</div>
+            </div>
+
+            <div class="essay-card">
+              <h4>Question 3</h4>
+              <p>What makes you unique as a Fellowship For Change applicant?</p>
+              <div class="word-limit">Max 200 words (EN) / 400 words (CN)</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </article>
+
+
+    
+    <!-- PROGRAM CARD 3: Wharton -->
+    <article id="wharton" class="program-container">
+      <div class="program-header">
+        <div class="program-title">
+          <h2>Wharton Global Youth Summer Programs 2027</h2>
+          <p>University of Pennsylvania</p>
+        </div>
+      </div>
+
+      <div class="program-body">
+        
+        <!-- Introduction -->
+        <div class="section">
+          <h3 class="section-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+            Program Info & Courses
+          </h3>
+          <div class="section-content">
+            <p>Wharton Global Youth Summer Programs offer high school students the opportunity to learn business, finance, leadership, and entrepreneurship directly from Wharton faculty and industry experts.</p>
+            <p><strong>Available 2027 Programs:</strong></p>
+
+            <details>
+              <summary>Essentials of Entrepreneurship </summary>
+              <div class="details-content">
+                <div class="eligibility-section" style="margin-top: 0; padding-top: 0; border-top: none; margin-bottom: 16px;">
+                  <h4>Eligibility (Grad Year)</h4>
+                  <p>2028; 2029; 2030</p>
+                </div>
+                <p>With a two-week schedule filled with lectures, recitations, and activities, students will walk away from the Essentials of Entrepreneurship program with a better understanding of how to design a creative and useful product from scratch and what it takes to truly be an entrepreneur.</p>
+                <div class="action-links" style="margin-top: 12px; margin-bottom: 24px;">
+                  <a href="https://globalyouth.wharton.upenn.edu/programs-courses/essentials-of-entrepreneurship/" target="_blank" class="btn secondary" style="padding: 8px 16px; font-size: 13px;">Official Course Page</a>
+                </div>
+                
+                <h4 style="font-size: 15px; margin-bottom: 12px; color: var(--text-primary);">Essay Prompts:</h4>
+                <div class="essay-card">
+                  <p>Tell us what we should know about you beyond your application. What has shaped your interests and goals, and why are you a strong fit for this program? (Written: 150-300 words OR Video: up to 60 seconds)</p>
+                </div>
+                <div class="essay-card">
+                  <p>What cause are you passionate about, and how would you address it through entrepreneurship? (150-200 words)</p>
+                </div>
+              </div>
+            </details>
+
+            <details>
+              <summary>Essentials of Finance </summary>
+              <div class="details-content">
+                <div class="eligibility-section" style="margin-top: 0; padding-top: 0; border-top: none; margin-bottom: 16px;">
+                  <h4>Eligibility (Grad Year)</h4>
+                  <p>2028; 2029; 2030</p>
+                </div>
+                <p>Essentials of Finance provides an introduction to the theory, the methods and the concerns of the world of finance. Learn about the fundamentals of both personal and corporate finance. Delve into the topics such as the time value of money, the trade-off between risk and return, equities and corporate accounting.</p>
+                <div class="action-links" style="margin-top: 12px; margin-bottom: 24px;">
+                  <a href="https://globalyouth.wharton.upenn.edu/programs-courses/essentials-of-finance/" target="_blank" class="btn secondary" style="padding: 8px 16px; font-size: 13px;">Official Course Page</a>
+                </div>
+                
+                <h4 style="font-size: 15px; margin-bottom: 12px; color: var(--text-primary);">Essay Prompts:</h4>
+                <div class="essay-card">
+                  <p>Tell us what we should know about you beyond your application. What has shaped your interests and goals, and why are you a strong fit for this program? (Written: 150-300 words OR Video: up to 60 seconds)</p>
+                </div>
+                <div class="essay-card">
+                  <p>Imagine you have received $1,000 that you can either spend, save, or invest. How would you decide what to do with the money, and what factors would influence your decision? (150-200 words)</p>
+                </div>
+              </div>
+            </details>
+
+            <details>
+              <summary>Data Science Academy </summary>
+              <div class="details-content">
+                <div class="eligibility-section" style="margin-top: 0; padding-top: 0; border-top: none; margin-bottom: 16px;">
+                  <h4>Eligibility (Grad Year)</h4>
+                  <p>2028; 2029</p>
+                </div>
+                <p>The Data Science Academy develops essential data science techniques like data visualization and data wrangling, while teaching modern machine learning methodologies — the building blocks for today's AI field.</p>
+                <div class="action-links" style="margin-top: 12px; margin-bottom: 24px;">
+                  <a href="https://globalyouth.wharton.upenn.edu/programs-courses/data-science-academy/" target="_blank" class="btn secondary" style="padding: 8px 16px; font-size: 13px;">Official Course Page</a>
+                </div>
+                
+                <h4 style="font-size: 15px; margin-bottom: 12px; color: var(--text-primary);">Essay Prompts:</h4>
+                <div class="essay-card">
+                  <p>In 100-250 words, please describe a global issue you are most passionate about and why.</p>
+                </div>
+                <div class="essay-card">
+                  <p>Please list and briefly explain up to three of your hobbies.</p>
+                </div>
+              </div>
+            </details>
+
+            <details>
+              <summary>Moneyball Academy </summary>
+              <div class="details-content">
+                <div class="eligibility-section" style="margin-top: 0; padding-top: 0; border-top: none; margin-bottom: 16px;">
+                  <h4>Eligibility (Grad Year)</h4>
+                  <p>2028; 2029</p>
+                </div>
+                <p>Explore sports analytics in the Moneyball Academy and learn how real-life professionals use computer programming, statistical thinking, and data to make deep discoveries in sports. A strong background in math and a love of sports is welcomed.</p>
+                <div class="action-links" style="margin-top: 12px; margin-bottom: 24px;">
+                  <a href="https://globalyouth.wharton.upenn.edu/programs-courses/moneyball-academy/" target="_blank" class="btn secondary" style="padding: 8px 16px; font-size: 13px;">Official Course Page</a>
+                </div>
+                
+                <h4 style="font-size: 15px; margin-bottom: 12px; color: var(--text-primary);">Essay Prompts:</h4>
+                <div class="essay-card">
+                  <p>In 300-400 words, explain what inspires your interest in Sports Analytics and Statistics. How will you use that inspiration to make the most of your experience at Wharton Moneyball Academy?</p>
+                </div>
+                <div class="essay-card">
+                  <p>What do you think is/where have you seen the best use of sports statistics in the past year?</p>
+                </div>
+                <div class="essay-card">
+                  <p>Think back to a time you were watching or playing a sport or a game and had a question you couldn’t let go of. What is the question? (100-150 words)</p>
+                </div>
+                <div class="essay-card">
+                  <p>List your top 3 favorite sports to either consume or play.</p>
+                </div>
+                <div class="essay-card">
+                  <p>What major USA sports league do you follow most closely?</p>
+                </div>
+              </div>
+            </details>
+
+            <details>
+              <summary>Product Design Academy </summary>
+              <div class="details-content">
+                <div class="eligibility-section" style="margin-top: 0; padding-top: 0; border-top: none; margin-bottom: 16px;">
+                  <h4>Eligibility (Grad Year)</h4>
+                  <p>2028; 2029</p>
+                </div>
+                <p>Wharton's Product Design Academy is a three-week deep dive into design thinking and product development. Through this studio-based program, students will identify customer needs, generate product concepts, prototype, and design a physical product for showcase.</p>
+                <div class="action-links" style="margin-top: 12px; margin-bottom: 24px;">
+                  <a href="https://globalyouth.wharton.upenn.edu/programs-courses/product-design-academy/" target="_blank" class="btn secondary" style="padding: 8px 16px; font-size: 13px;">Official Course Page</a>
+                </div>
+                
+                <h4 style="font-size: 15px; margin-bottom: 12px; color: var(--text-primary);">Essay Prompts:</h4>
+                <div class="essay-card">
+                  <p>Tell us what we should know about you beyond your application. What has shaped your interests and goals, and why are you a strong fit for this program? (Written: 150-300 words OR Video: up to 60 seconds)</p>
+                </div>
+                <div class="essay-card">
+                  <p>Choose a product that most people might overlook, but you think deserves more attention, whether for its oddness, brilliance, or both. What makes its design interesting? (150-200 words)</p>
+                </div>
+              </div>
+            </details>
+
+            <details>
+              <summary>AI Leadership </summary>
+              <div class="details-content">
+                <div class="eligibility-section" style="margin-top: 0; padding-top: 0; border-top: none; margin-bottom: 16px;">
+                  <h4>Eligibility (Grad Year)</h4>
+                  <p>2028; 2029; 2030</p>
+                </div>
+                <p>The AI Leadership program puts students at the frontier of the transformational technology of artificial intelligence, focused on its impacts on business and society. During the nine-day program, students will engage directly with AI and GenAI tools.</p>
+                <div class="action-links" style="margin-top: 12px; margin-bottom: 24px;">
+                  <a href="https://globalyouth.wharton.upenn.edu/programs-courses/ai-leadership/" target="_blank" class="btn secondary" style="padding: 8px 16px; font-size: 13px;">Official Course Page</a>
+                </div>
+                
+                <h4 style="font-size: 15px; margin-bottom: 12px; color: var(--text-primary);">Essay Prompts:</h4>
+                <div class="essay-card">
+                  <p>Tell us what we should know about you beyond your application. What has shaped your interests and goals, and why are you a strong fit for this program? (Written: 150-300 words OR Video: up to 60 seconds)</p>
+                </div>
+                <div class="essay-card">
+                  <p>What is a real challenge or risk you see in the use of generative AI? Why is it important to address, and how would you approach it? (150-200 words)</p>
+                </div>
+              </div>
+            </details>
+
+            <details>
+              <summary>Innovation and Startup Culture </summary>
+              <div class="details-content">
+                <div class="eligibility-section" style="margin-top: 0; padding-top: 0; border-top: none; margin-bottom: 16px;">
+                  <h4>Eligibility (Grad Year)</h4>
+                  <p>2028; 2029; 2030</p>
+                </div>
+                <p>For students who love asking “why?” and "how might we?", Wharton’s Innovation and Startup Culture program is a two-week deep dive into the world of ideas, exploration, and commercial and social innovation.</p>
+                <div class="action-links" style="margin-top: 12px; margin-bottom: 24px;">
+                  <a href="https://globalyouth.wharton.upenn.edu/programs-courses/innovation-and-startup-culture/" target="_blank" class="btn secondary" style="padding: 8px 16px; font-size: 13px;">Official Course Page</a>
+                </div>
+                
+                <h4 style="font-size: 15px; margin-bottom: 12px; color: var(--text-primary);">Essay Prompts:</h4>
+                <div class="essay-card">
+                  <p>Tell us what we should know about you beyond your application. What has shaped your interests and goals, and why are you a strong fit for this program? (Written: 150-300 words OR Video: up to 60 seconds)</p>
+                </div>
+                <div class="essay-card">
+                  <p>Identify a product, business model, or system that feels inefficient or outdated. What would you change, and why? (150-200 words)</p>
+                </div>
+              </div>
+            </details>
+
+            <details>
+              <summary>Future of the Business World </summary>
+              <div class="details-content">
+                <div class="eligibility-section" style="margin-top: 0; padding-top: 0; border-top: none; margin-bottom: 16px;">
+                  <h4>Eligibility (Grad Year)</h4>
+                  <p>2027; 2028; 2029; 2030</p>
+                </div>
+                <p>Led by Wharton faculty, Future of the Business World introduces the foundations of a Wharton education. Explore real-time business themes and engage with big questions through group work, project-based learning, business simulations, and more.</p>
+                <div class="action-links" style="margin-top: 12px; margin-bottom: 24px;">
+                  <a href="https://globalyouth.wharton.upenn.edu/programs-courses/future-of-the-business-world/" target="_blank" class="btn secondary" style="padding: 8px 16px; font-size: 13px;">Official Course Page</a>
+                </div>
+                
+                <h4 style="font-size: 15px; margin-bottom: 12px; color: var(--text-primary);">Essay Prompts:</h4>
+                <div class="essay-card">
+                  <p>Some of today’s most successful businesses prioritize people over profits. Share an example of a real company or service that you believe truly meets human needs. What makes its approach meaningful to you? (150-200 words)</p>
+                </div>
+              </div>
+            </details>
+
+            <details>
+              <summary>Leadership in Action </summary>
+              <div class="details-content">
+                <div class="eligibility-section" style="margin-top: 0; padding-top: 0; border-top: none; margin-bottom: 16px;">
+                  <h4>Eligibility (Grad Year)</h4>
+                  <p>2027; 2028; 2029; 2030</p>
+                </div>
+                <p>Get an introduction to undergraduate business education in Essentials of Leadership (Now Leadership in Action). Develop outstanding leadership, teamwork, and communication skills with Wharton faculty, guest speakers, and peers around the world.</p>
+                <div class="action-links" style="margin-top: 12px; margin-bottom: 24px;">
+                  <a href="https://globalyouth.wharton.upenn.edu/programs-courses/leadership-in-action/" target="_blank" class="btn secondary" style="padding: 8px 16px; font-size: 13px;">Official Course Page</a>
+                </div>
+                
+                <h4 style="font-size: 15px; margin-bottom: 12px; color: var(--text-primary);">Essay Prompts:</h4>
+                <div class="essay-card">
+                  <p>Leadership means different things to different people. How do you personally define leadership, and what values or qualities do you believe matter most? Use a real or personal example to illustrate how you strive to lead this way. (150-200 words)</p>
+                </div>
+              </div>
+            </details>
+
+            <details>
+              <summary>Financial Decision Making </summary>
+              <div class="details-content">
+                <div class="eligibility-section" style="margin-top: 0; padding-top: 0; border-top: none; margin-bottom: 16px;">
+                  <h4>Eligibility (Grad Year)</h4>
+                  <p>2027; 2028; 2029; 2030</p>
+                </div>
+                <p>Financial Decision Making explores the basics of economics and fundamental financial principles. Students will develop a robust understanding of financial concepts and navigate the complexities of the financial world confidently.</p>
+                <div class="action-links" style="margin-top: 12px; margin-bottom: 24px;">
+                  <a href="https://globalyouth.wharton.upenn.edu/programs-courses/financial-decision-making/" target="_blank" class="btn secondary" style="padding: 8px 16px; font-size: 13px;">Official Course Page</a>
+                </div>
+                
+                <h4 style="font-size: 15px; margin-bottom: 12px; color: var(--text-primary);">Essay Prompts:</h4>
+                <div class="essay-card">
+                  <p>Describe a time you had to make a financial decision. What factors influenced your approach, and what did you learn from the outcome? (150-200 words)</p>
+                </div>
+              </div>
+            </details>
+
+            <details>
+              <summary>Sports Business Academy </summary>
+              <div class="details-content">
+                <div class="eligibility-section" style="margin-top: 0; padding-top: 0; border-top: none; margin-bottom: 16px;">
+                  <h4>Eligibility (Grad Year)</h4>
+                  <p>2028; 2029</p>
+                </div>
+                <p>In the Sports Business Academy, examine various academic disciplines as they apply to the sports industry with an overview of the business and legal aspects of various intercollegiate, Olympic, and professional sports enterprises.</p>
+                <div class="action-links" style="margin-top: 12px; margin-bottom: 24px;">
+                  <a href="https://globalyouth.wharton.upenn.edu/programs-courses/sports-business-academy/" target="_blank" class="btn secondary" style="padding: 8px 16px; font-size: 13px;">Official Course Page</a>
+                </div>
+                
+                <h4 style="font-size: 15px; margin-bottom: 12px; color: var(--text-primary);">Essay Prompts:</h4>
+                <div class="essay-card">
+                  <p>In 300-450 words, tell us why you are interested in learning about the business of sports as a possible area for study and professional career path.</p>
+                </div>
+                <div class="essay-card">
+                  <p>Because this is a leadership-based program, please provide an example(s) of where you have exhibited leadership outside of the classroom. Do not exceed 450 words</p>
+                </div>
+                <div class="essay-card">
+                  <p>List your top 3 favorite sports to either consume or play.</p>
+                </div>
+              </div>
+            </details>
+
+            <details>
+              <summary>Moneyball: Training Camp </summary>
+              <div class="details-content">
+                <div class="eligibility-section" style="margin-top: 0; padding-top: 0; border-top: none; margin-bottom: 16px;">
+                  <h4>Eligibility (Grad Year)</h4>
+                  <p>2027; 2028; 2029; 2030</p>
+                </div>
+                <p>At the Wharton Moneyball Training Camp, learn the fundamental principles of sports statistics from Wharton Prof. Adi Wyner, guest faculty, and PhD students. Strong math skills and an interest in sports are welcomed.</p>
+                <div class="action-links" style="margin-top: 12px; margin-bottom: 24px;">
+                  <a href="https://globalyouth.wharton.upenn.edu/programs-courses/moneyball-training-camp/" target="_blank" class="btn secondary" style="padding: 8px 16px; font-size: 13px;">Official Course Page</a>
+                </div>
+                
+                <h4 style="font-size: 15px; margin-bottom: 12px; color: var(--text-primary);">Essay Prompts:</h4>
+                <div class="essay-card">
+                  <p>In 300-400 words, explain what inspires your interest in Sports Analytics and Statistics. How will you use that inspiration to make the most of your experience in the Wharton Moneyball program?</p>
+                </div>
+                <div class="essay-card">
+                  <p>What do you think is/where have you seen the best use of sports statistics in the past year?</p>
+                </div>
+                <div class="essay-card">
+                  <p>List your top 3 favorite sports to either consume or play.</p>
+                </div>
+                <div class="essay-card">
+                  <p>What major USA sports league do you follow most closely?</p>
+                </div>
+              </div>
+            </details>
+
+            <details>
+              <summary>Moneyball FLEX </summary>
+              <div class="details-content">
+                <div class="eligibility-section" style="margin-top: 0; padding-top: 0; border-top: none; margin-bottom: 16px;">
+                  <h4>Eligibility (Grad Year)</h4>
+                  <p>2027; 2028; 2029; 2030</p>
+                </div>
+                <p>Moneyball Academy FLEX is a flexible, online program that introduces statistics and coding through a sports lens. Learn how to use data to make deep discoveries in sports.</p>
+                <div class="action-links" style="margin-top: 12px; margin-bottom: 24px;">
+                  <a href="https://globalyouth.wharton.upenn.edu/programs-courses/moneyball-flex/" target="_blank" class="btn secondary" style="padding: 8px 16px; font-size: 13px;">Official Course Page</a>
+                </div>
+                
+                <h4 style="font-size: 15px; margin-bottom: 12px; color: var(--text-primary);">Essay Prompts:</h4>
+                <div class="essay-card">
+                  <p>What do you think is/where have you seen the best use of sports statistics in the past year?</p>
+                </div>
+                <div class="essay-card">
+                  <p>List your top 3 favorite sports to either consume or play.</p>
+                </div>
+                <div class="essay-card">
+                  <p>What major USA sports league do you follow most closely?</p>
+                </div>
+              </div>
+            </details>
+
+            <details>
+              <summary>Understanding Investing & Portfolio Management </summary>
+              <div class="details-content">
+                <div class="eligibility-section" style="margin-top: 0; padding-top: 0; border-top: none; margin-bottom: 16px;">
+                  <h4>Eligibility (Grad Year)</h4>
+                  <p>2027; 2028; 2029; 2030</p>
+                </div>
+                <p>This self-paced, asynchronous course introduces high school students to the principles of investing and portfolio management. Learn core concepts like asset classes, risk/reward trade-offs, and diversification.</p>
+                <div class="action-links" style="margin-top: 12px; margin-bottom: 24px;">
+                  <a href="https://globalyouth.wharton.upenn.edu/programs-courses/understanding-investing-and-portfolio-management/" target="_blank" class="btn secondary" style="padding: 8px 16px; font-size: 13px;">Official Course Page</a>
+                </div>
+                
+                <h4 style="font-size: 15px; margin-bottom: 12px; color: var(--text-primary);">Essay Prompts:</h4>
+                <div class="essay-card">
+                  <p>No specific short essay prompt provided in the 2027 Application Essays Prompts PDF for this self-paced course.</p>
+                </div>
+              </div>
+            </details>
+
+            <details>
+              <summary>Pre-Baccalaureate Program </summary>
+              <div class="details-content">
+                <div class="eligibility-section" style="margin-top: 0; padding-top: 0; border-top: none; margin-bottom: 16px;">
+                  <h4>Eligibility (Grad Year)</h4>
+                  <p>2028; 2029</p>
+                </div>
+                <p>The Pre-Baccalaureate Program is an academically intensive opportunity for exceptional high school juniors and seniors to enroll in Wharton online courses alongside undergraduate students.</p>
+                <div class="action-links" style="margin-top: 12px; margin-bottom: 24px;">
+                  <a href="https://globalyouth.wharton.upenn.edu/programs-courses/pre-baccalaureate-program/" target="_blank" class="btn secondary" style="padding: 8px 16px; font-size: 13px;">Official Course Page</a>
+                </div>
+                
+                <h4 style="font-size: 15px; margin-bottom: 12px; color: var(--text-primary);">Essay Prompts:</h4>
+                <div class="essay-card">
+                  <p>How do you see the Wharton Pre-Baccalaureate program supporting your academic or personal goals? What do you hope to learn from it? (150-200 words)</p>
+                </div>
+                <div class="essay-card">
+                  <p>Share a personal story that reveals who you are and how you’ve grown. How has this experience shaped your values or direction? (150-200 words)</p>
+                </div>
+              </div>
+            </details>
+
+            <details>
+              <summary>Leadership in the Business World <span style="float: right; color: #eb5757; font-size: 13px; background: rgba(235, 87, 87, 0.1); padding: 2px 8px; border-radius: 6px; font-weight: 600;">Not Eligible (Grade 10)</span></summary>
+              <div class="details-content">
+                <div class="eligibility-section" style="margin-top: 0; padding-top: 0; border-top: none; margin-bottom: 16px;">
+                  <h4>Eligibility (Grad Year)</h4>
+                  <p>2028</p>
+                </div>
+                <p>Designed to provide students with a glimpse of Wharton's undergraduate curriculum, LBW offers opportunities to learn about leadership in 21st century organizations through a dynamic and rigorous mix of classes with Wharton professors and business leaders, real-time business simulations, and team-building activities.</p>
+                <div class="action-links" style="margin-top: 12px; margin-bottom: 24px;">
+                  <a href="https://globalyouth.wharton.upenn.edu/programs-courses/leadership-in-the-business-world/" target="_blank" class="btn secondary" style="padding: 8px 16px; font-size: 13px;">Official Course Page</a>
+                </div>
+                
+                <h4 style="font-size: 15px; margin-bottom: 12px; color: var(--text-primary);">Essay Prompts:</h4>
+                <div class="essay-card">
+                  <p>Tell us what we should know about you beyond your application. What has shaped your interests and goals, and why are you a strong fit for this program? (Written: 150-300 words OR Video: up to 60 seconds)</p>
+                </div>
+                <div class="essay-card">
+                  <p>VIDEO SUBMISSION OR WRITTEN SUPPLEMENT: In a 90-second video or a written statement of 300 words or less, tell us about a leadership experience that has had a meaningful impact on you. What challenges did you face, what did you learn about yourself as a leader, and how has that experience shaped the way you lead today?</p>
+                </div>
+              </div>
+            </details>
+
+            <details>
+              <summary>Management & Technology Summer Institute <span style="float: right; color: #eb5757; font-size: 13px; background: rgba(235, 87, 87, 0.1); padding: 2px 8px; border-radius: 6px; font-weight: 600;">Not Eligible (Grade 10)</span></summary>
+              <div class="details-content">
+                <div class="eligibility-section" style="margin-top: 0; padding-top: 0; border-top: none; margin-bottom: 16px;">
+                  <h4>Eligibility (Grad Year)</h4>
+                  <p>2028</p>
+                </div>
+                <p>The Jerome Fisher Program in Management & Technology Summer Institute (M&TSI) is a rigorous and rewarding for-credit summer program for rising high school seniors and a select number of rising high school juniors interested in exploring the integration of technological concepts and management principles.</p>
+                <div class="action-links" style="margin-top: 12px; margin-bottom: 24px;">
+                  <a href="https://fisher.wharton.upenn.edu/management-technology-summer-institute/" target="_blank" class="btn secondary" style="padding: 8px 16px; font-size: 13px;">Official Course Page</a>
+                </div>
+                
+                <h4 style="font-size: 15px; margin-bottom: 12px; color: var(--text-primary);">Essay Prompts:</h4>
+                <div class="essay-card">
+                  <p>In 500 words or less, describe a problem you solved using your technical and/or business creativity and skills.</p>
+                </div>
+                <div class="essay-card">
+                  <p>VIDEO SUBMISSION OR WRITTEN SUPPLEMENT: Please record a 90-second video of yourself sharing any additional comments you might have. Feel free to speak about yourself, your application, your interest in M&TSI, or anything you feel will help us get to know you better. Provide the URL of your video within your application. If submitting a video supplement is not possible, you may submit a 500-word written statement as a substitute.</p>
+                </div>
+              </div>
+            </details>
+
+          </div>
+        </div>
+
+        <!-- Application Requirements & Checklist -->
+        <div class="section">
+          <h3 class="section-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+            Application requirements and checklist
+          </h3>
+          <div class="section-content">
+            
+            <div class="deadline-tag blue" style="margin-right: 8px;">
+              Priority Deadline: Jan 27, 2027
+            </div>
+            <div class="deadline-tag">
+              Final Deadline: Mar 19, 2027
+            </div>
+            
+            <p style="color: #eb5757; font-size: 14px; margin-bottom: 20px;"><strong>Important:</strong> Leadership in the Business World (LBW) and Management & Technology Summer Institute (M&TSI) applications close entirely on Jan 27.</p>
+
+            <p><strong>Application Checklist:</strong></p>
+            <ul style="margin-bottom: 24px;">
+              <li><strong>Application Form & Fee:</strong> Separate application required for each program. $100 non-refundable fee.</li>
+              <li><strong>Academic Records:</strong> High school transcripts/grade reports (equivalent to grades 9-11). Must be in English.</li>
+              <li><strong>Teacher Recommendation:</strong> 1 required for most programs; 2 required for M&TSI, Moneyball Academy, Moneyball Training Camp, and Sports Business Academy. Recommenders get 7 days after the deadline.</li>
+              <li><strong>Standardized Test Scores:</strong> Required ONLY for the M&TSI program (PSAT, SAT, ACT, or Pre-ACT).</li>
+              <li><strong>English Language Proficiency:</strong> Int'l applicants must submit scores (TOEFL iBT 100, IELTS 7, Duolingo 130) unless primary instruction is in English.</li>
+            </ul>
+
+            <div class="action-links">
+              <a href="https://globalyouth.wharton.upenn.edu/summer-high-school-programs/" target="_blank" class="btn">Apply Now</a>
+              <a href="https://vzhang-dev.github.io/MichaelY/Summer%20School_Activities/Wharton_Programs.html" target="_blank" class="btn secondary">Overview Page</a>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </article>
+
+
+
+    <!-- PROGRAM CARD 4: Stanford -->
+    <article id="stanford" class="program-container">
+      <div class="program-header">
+        <div class="program-title">
+          <h2>Global Sustainability Innovation Leadership (G-SIL)</h2>
+          <p>Stanford University</p>
+        </div>
+      </div>
+
+      <div class="program-body">
+        
+        <!-- Introduction -->
+        <div class="section">
+          <h3 class="section-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+            Program Info & Courses
+          </h3>
+          <div class="section-content">
+            <p>The G-SIL Youth Program offers a three-week interdisciplinary learning experience for high school students interested in sustainability, research, and innovation. Sponsored by the Stanford Doerr School of Sustainability, hosted by the Stanford eSET Lab.</p>
+            <ul>
+              <li><strong>Dates:</strong> July 5–24, 2027</li>
+              <li><strong>Location:</strong> Stanford University, Stanford, CA</li>
+              <li><strong>Options:</strong> Residential ($13,800) or Commuter ($10,500)</li>
+              <li><strong>Curriculum:</strong> Three progressive phases: foundational learning, field-based learning, and a track-specific deep dive culminating in a capstone presentation. Coursework spans Earth and environmental science, renewable energy technologies, economics for sustainability, and business and social innovation.</li>
+            </ul>
+            <div class="eligibility-section" style="margin-top: 16px; padding-top: 16px; border-top: 1px solid rgba(0,0,0,0.05);">
+              <h4>Eligibility</h4>
+              <ul class="dash-list">
+                <li>Available for students in Grades 9–12, including rising 9th graders</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Application Requirements & Checklist -->
+        <div class="section">
+          <h3 class="section-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+            Application requirements and checklist
+          </h3>
+          <div class="section-content">
+            
+            <div class="deadline-tag blue" style="margin-right: 8px;">
+              Rolling Basis
+            </div>
+            <div class="deadline-tag">
+              Financial Support Deadline: Apr 15, 2027
+            </div>
+
+            <p><strong>Application Checklist:</strong></p>
+            <ul style="margin-bottom: 24px;">
+              <li><strong>Application Fee:</strong> $60 (non-refundable).</li>
+              <li><strong>Application Form:</strong> Completed online application form.</li>
+              <li><strong>Transcript:</strong> Most recent official transcript (digital or scanned copy; screenshots not accepted).</li>
+              <li><strong>English Proficiency:</strong> Required for applicants whose current school does not use English as the primary language of instruction (e.g. SAT, TOEFL, IELTS, Duolingo, or school English transcripts).</li>
+            </ul>
+
+            <div class="action-links">
+              <a href="https://tally.so/r/ZjpXRe" target="_blank" class="btn">Apply Now</a>
+              <a href="https://eset.stanford.edu/gsil" target="_blank" class="btn secondary">Official Website</a>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Essays -->
+        <div class="section">
+          <h3 class="section-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+            Essay Questions
+          </h3>
+          <div class="section-content">
+            <div class="essay-card">
+              <h4>Personal Statement</h4>
+              <p>Describe why you are interested in the program, as well as your interests and goals.</p>
+              <div class="word-limit">Maximum 350 words</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </article>
+
+
+    <!-- PROGRAM CARD 5: UCLA -->
+    <article id="ucla" class="program-container">
+      <div class="program-header">
+        <div class="program-title">
+          <h2>Summer College Immersion Program (SCIP)</h2>
+          <p>University of California, Los Angeles (UCLA)</p>
+        </div>
+      </div>
+
+      <div class="program-body">
+        
+        <!-- Introduction -->
+        <div class="section">
+          <h3 class="section-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+            Program Info & Courses
+          </h3>
+          <div class="section-content">
+            <p>The UCLA Summer College Immersion Program (SCIP) offers exceptional high school students the opportunity to experience a comprehensive introduction to college life while studying alongside UCLA undergraduates. Successful participants earn college credit and gain university readiness skills.</p>
+            <ul>
+              <li><strong>Dates:</strong> June 21 – July 30, 2027 (6 weeks)</li>
+              <li><strong>Location:</strong> UCLA Campus, Los Angeles, CA (or virtual for eSCIP)</li>
+              <li><strong>Format:</strong> SCIP (In-person academic life), SCIP+ (In-person research focus), eSCIP (Virtual).</li>
+            </ul>
+            <div class="eligibility-section" style="margin-top: 16px; padding-top: 16px; border-top: 1px solid rgba(0,0,0,0.05);">
+              <h4>Eligibility</h4>
+              <ul class="dash-list">
+                <li>Currently in 10th or 11th grade in Spring 2027</li>
+                <li>Minimum 3.8 GPA (unweighted, cumulative) at the time of application</li>
+                <li>Admission is highly competitive; meeting the minimum requirements does not guarantee admission</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Application Requirements & Checklist -->
+        <div class="section">
+          <h3 class="section-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+            Application requirements and checklist
+          </h3>
+          <div class="section-content">
+            
+            <div class="deadline-tag blue" style="margin-right: 8px;">
+              App Opens: Feb 17, 2027
+            </div>
+            <div class="deadline-tag" style="margin-right: 8px;">
+              Int'l Deadline: Apr 1, 2027
+            </div>
+            <div class="deadline-tag">
+              Domestic Deadline: Apr 30, 2027
+            </div>
+
+            <p><strong>Application Checklist:</strong></p>
+            <ul style="margin-bottom: 24px;">
+              <li><strong>Online Application:</strong> Includes a section to input extracurricular activities (clubs, work, leadership, awards).</li>
+              <li><strong>Unofficial Transcript:</strong> Full high school transcript (9th grade to present). Must be combined into one PDF. Requires English translation if applicable. Report cards are not accepted.</li>
+              <li><strong>Statement of Purpose:</strong> Choose one of the provided essay prompts. Submitted as a PDF file.</li>
+              <li><strong>Estimated Fees:</strong> $350 Registration Fee, $1,800 Program Fee, plus ~$420 per unit for the specific enrolled courses.</li>
+            </ul>
+
+            <div class="action-links">
+              <a href="https://summer.ucla.edu/program/summer-college-immersion-program/scip/" target="_blank" class="btn">Official Website</a>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Essays -->
+        <div class="section">
+          <h3 class="section-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+            Essay Questions
+          </h3>
+          <div class="section-content">
+            <p style="color: var(--text-secondary); margin-bottom: 16px;">The Statement of Purpose provides a snapshot of who you are and why you are applying. Select ONE of the following prompts (Save as PDF):</p>
+            <div class="essay-card">
+              <h4>Option 1</h4>
+              <p>Explain how SCIP will help you achieve your academic goals.</p>
+            </div>
+            <div class="essay-card">
+              <h4>Option 2</h4>
+              <p>Tell us how your community, family, and/or culture has shaped you into the person you are today.</p>
+            </div>
+            <p style="color: var(--text-secondary); font-size: 13px; margin-top: 12px;"><em>Note: AI/Chat GPT is not allowed and essays will be run through an AI detector.</em></p>
+          </div>
+        </div>
+
+      </div>
+    </article>
+
+
+    <!-- PROGRAM CARD 6: Pioneer -->
+    <article id="pioneer" class="program-container">
+      <div class="program-header">
+        <div class="program-title">
+          <h2>Pioneer Research Institute</h2>
+          <p>Pioneer Academics (Accredited by Oberlin College)</p>
+        </div>
+      </div>
+
+      <div class="program-body">
+        
+        <!-- Introduction -->
+        <div class="section">
+          <h3 class="section-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+            Program Info & Courses
+          </h3>
+          <div class="section-content">
+            <p>Pioneer Academics is recognized as the highest level of research for high school students. It is a fully accredited research institute where students with passing grades earn four college credits from Oberlin College.</p>
+            <ul>
+              <li><strong>Terms:</strong> Spring-through-Summer Term (September to December) & Summer Term (January to April).</li>
+              <li><strong>Format:</strong> Online Research Program with institutional resources (undergraduate digital libraries, IRB oversight).</li>
+              <li><strong>Professor-Blind Policy:</strong> No information about professors is released before admission to ensure authentic field interest.</li>
+              <li><strong>Tuition:</strong> $7,465 USD. Need-based scholarships are available.</li>
+            </ul>
+            <div class="eligibility-section" style="margin-top: 16px; padding-top: 16px; border-top: 1px solid rgba(0,0,0,0.05);">
+              <h4>Eligibility</h4>
+              <ul class="dash-list">
+                <li>High school students demonstrating curiosity, open-mindedness, and authentic field interest.</li>
+                <li>Pioneer evaluates applications based on academic interests, preparedness, and motivation for independent research.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Application Requirements & Checklist -->
+        <div class="section">
+          <h3 class="section-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+            Application requirements and checklist
+          </h3>
+          <div class="section-content">
+            
+            <div class="deadline-tag blue" style="margin-right: 8px;">
+              Summer App Open
+            </div>
+            <div class="deadline-tag" style="margin-right: 8px;">
+              Final Summer Deadline: Mid-Jan 2027
+            </div>
+
+            <p><strong>Application Checklist:</strong></p>
+            <ul style="margin-bottom: 24px;">
+              <li><strong>Interest Areas:</strong> Choose up to four research areas and highlight relevant experience.</li>
+              <li><strong>Essays:</strong> Short essays for each interest area, plus one Long Essay.</li>
+              <li><strong>Transcripts:</strong> Unofficial transcript uploaded by the student. Official transcript sent by the counselor.</li>
+              <li><strong>Counselor/Teacher Assessment:</strong> Official assessment must be sent by your counselor. Invite them at least a week prior to submission.</li>
+              <li><strong>Standardized Tests:</strong> Welcome, but optional.</li>
+              <li><strong>Required Interview:</strong> Candidates who pass the initial screening will be invited to a required interview.</li>
+            </ul>
+
+            <div class="action-links">
+              <a href="https://pioneeracademics.com/pioneer-research-institute/admission/" target="_blank" class="btn">Official Website</a>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Essays -->
+        <div class="section">
+          <h3 class="section-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+            Essay Questions
+          </h3>
+          <div class="section-content">
+            <div class="essay-card">
+              <h4>Short Essays</h4>
+              <p>Explain your interest in each of the research areas you selected (up to four).</p>
+            </div>
+            <div class="essay-card">
+              <h4>The Long Essay</h4>
+              <p>How does Pioneer's rigor support your goals?</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </article>
+
+  </main>
+
+</body>
+</html>

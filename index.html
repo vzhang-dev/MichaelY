@@ -92,21 +92,84 @@
             border: 1px solid rgba(255, 255, 255, 0.4);
         }
 
-        /* Academic Groups (iOS Settings Style) */
+        /* Academic Groups (Collapsible iOS Settings Style) */
         .academic-groups {
             display: flex;
             flex-direction: column;
-            gap: 24px;
+            gap: 16px;
         }
 
-        .academic-group h3 {
-            font-size: 14px;
+        details.academic-group {
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03);
+            overflow: hidden;
+        }
+
+        details.academic-group + details.academic-group {
+            margin-top: 0;
+        }
+
+        details.academic-group > summary.sub-header {
+            list-style: none;
+            cursor: pointer;
+            user-select: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px;
+            font-size: 15px;
             font-weight: 600;
-            color: var(--text-secondary);
-            margin-bottom: 8px;
-            padding-left: 12px;
-            text-transform: uppercase;
-            letter-spacing: 0.02em;
+            color: var(--text-primary);
+            letter-spacing: 0.01em;
+            transition: background-color 0.2s ease;
+        }
+
+        details.academic-group > summary.sub-header::-webkit-details-marker {
+            display: none;
+        }
+
+        details.academic-group > summary.sub-header:hover {
+            background-color: rgba(0, 0, 0, 0.02);
+        }
+
+        details.academic-group[open] > summary.sub-header {
+            border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+            background-color: rgba(0, 0, 0, 0.015);
+        }
+
+        .sub-toggle-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: rgba(0, 113, 227, 0.1);
+            color: var(--accent-blue);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 500;
+            line-height: 1;
+            flex-shrink: 0;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        details > summary .sub-toggle-icon::after {
+            content: "+";
+        }
+
+        details[open] > summary .sub-toggle-icon::after {
+            content: "−";
+        }
+
+        details.academic-group .list-card {
+            box-shadow: none;
+            border-radius: 0;
+        }
+
+        details.academic-group .sub-content {
+            padding: 16px;
+            background: #fbfbfd;
         }
 
         .list-card {
@@ -256,12 +319,17 @@
             border-radius: 12px;
         }
 
+        details.calendar-card > summary.cal-header {
+            justify-content: space-between;
+            padding: 0 4px;
+        }
+
         details.calendar-card > summary.cal-header .cal-toggle-badge::after {
-            content: "点击展开 ▾";
+            content: "+";
         }
 
         details.calendar-card[open] > summary.cal-header .cal-toggle-badge::after {
-            content: "点击收起 ▴";
+            content: "−";
         }
         
         .cal-grid {
@@ -367,109 +435,119 @@
     <section>
         <h2>Academic</h2>
         <div class="academic-groups">
-            <div class="academic-group">
-                <h3>Grades</h3>
+            <details class="academic-group">
+                <summary class="sub-header"><span>Grades</span><span class="sub-toggle-icon" aria-hidden="true"></span></summary>
                 <div class="list-card">
                     <a href="homework_status.html" class="list-item">GPA</a>
                 </div>
-            </div>
-            <div class="academic-group">
-                <h3>Exams</h3>
+            </details>
+            <details class="academic-group">
+                <summary class="sub-header"><span>Exams</span><span class="sub-toggle-icon" aria-hidden="true"></span></summary>
                 <div class="list-card">
                     <a href="Mid-term Scheduels.html" class="list-item">Mid-Term Schedules</a>
                 </div>
-            </div>
-            <div class="academic-group">
-                <h3>AP</h3>
+            </details>
+            <details class="academic-group">
+                <summary class="sub-header"><span>AP</span><span class="sub-toggle-icon" aria-hidden="true"></span></summary>
                 <div class="list-card">
+                    <a href="https://www.guixue.com/apps/tiku/ap" target="_blank" class="list-item">AP题库</a>
                     <a href="https://duola007.github.io/ap-physics1/" target="_blank" class="list-item">AP Physics练习</a>
                     <a href="https://static.gximg.cn/alevel/test_paper/10435/qp-2026-precalculus-frq.pdf" target="_blank" class="list-item">Pre-Calculus 2026 FRQ</a>
                     <a href="https://static.gximg.cn/alevel/test_paper/10435/qp-2025-precalculus-frq.pdf" target="_blank" class="list-item">Pre-Calculus 2025 FRQ</a>
                 </div>
-            </div>
+            </details>
         </div>
     </section>
 
     <!-- Section 2: Extracurricular Activities -->
     <section>
         <h2>Extracurricular Activities</h2>
+        <div class="academic-groups">
+            <details class="academic-group">
+                <summary class="sub-header"><span>Personal Projects</span><span class="sub-toggle-icon" aria-hidden="true"></span></summary>
+                <div class="list-card">
+                    <a href="project_portfolio.html" class="list-item">Project Portfolio 个人项目作品集 (AI &amp; Web Apps)</a>
+                </div>
+            </details>
 
-        <div class="academic-group" style="margin-bottom: 24px;">
-            <h3>Personal Projects</h3>
-            <div class="list-card">
-                <a href="project_portfolio.html" class="list-item">Project Portfolio 个人项目作品集 (AI &amp; Web Apps)</a>
-            </div>
-        </div>
+            <details class="academic-group">
+                <summary class="sub-header"><span>Summer Programs &amp; Competitions</span><span class="sub-toggle-icon" aria-hidden="true"></span></summary>
+                <div class="list-card">
+                    <a href="Summer School_Activities/all_activities_summary.html" class="list-item">2026 Summer School List (海狸）</a>
+                    <a href="Summer School_Activities/Summer_Programs_2027_Apple_Guide.html" class="list-item">2027 Summer School List (Ivy Compass)</a>
+                    <a href="Summer School_Activities/Summer_School_List.html" class="list-item">2027 Summer School List (101中学)</a>
+                    <a href="Summer School_Activities/Wharton_Programs.html" class="list-item">2027 Wharton Summer Programs (沃顿商学院夏校)</a>
+                    <a href="Summer School_Activities/pioneer_academics.html" class="list-item">Pioneer Academics Research Institute (先锋科研项目)</a>
+                    <a href="Summer School (School Intro).html" class="list-item">Summer School (School Intro)</a>
+                    <a href="Summer School_Activities/activities_to_deadline.html" class="list-item">即将报名截止的竞赛提醒 (Upcoming Competition Deadlines)</a>
+                </div>
+            </details>
 
-        <div class="academic-group" style="margin-bottom: 24px;">
-            <h3>Summer Programs &amp; Competitions</h3>
-            <div class="list-card">
-                <a href="Summer School_Activities/all_activities_summary.html" class="list-item">2026 Summer School List (海狸）</a>
-                <a href="Summer School_Activities/Summer_Programs_2027_Apple_Guide.html" class="list-item">2027 Summer School List (Ivy Compass)</a>
-                <a href="Summer School_Activities/Summer_School_List.html" class="list-item">2027 Summer School List (101中学)</a>
-                <a href="Summer School_Activities/Wharton_Programs.html" class="list-item">2027 Wharton Summer Programs (沃顿商学院夏校)</a>
-                <a href="Summer School_Activities/pioneer_academics.html" class="list-item">Pioneer Academics Research Institute (先锋科研项目)</a>
-                <a href="Summer School (School Intro).html" class="list-item">Summer School (School Intro)</a>
-                <a href="Summer School_Activities/activities_to_deadline.html" class="list-item">即将报名截止的竞赛提醒 (Upcoming Competition Deadlines)</a>
-            </div>
-        </div>
-
-        <div class="academic-group">
-            <h3>My Activities</h3>
-            <div class="card table-container">
-                <table>
-                <thead>
-                    <tr>
-                        <th>活动 (Activity)</th>
-                        <th>是否报名 (Enrolled)</th>
-                        <th>日期 (Date)</th>
-                        <th>Comments</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>AMC</td>
-                        <td><span class="badge yes">是 (Yes)</span></td>
-                        <td>11月14日 17:00–18:15</td>
-                        <td></td>
-                    </tr>
-                    <tr>
-                        <td>IEO</td>
-                        <td><span class="badge yes">是 (Yes)</span></td>
-                        <td>12月20日</td>
-                        <td></td>
-                    </tr>
-                    <tr>
-                        <td>康莱德 (Conrad)</td>
-                        <td><span class="badge yes">是 (Yes)</span></td>
-                        <td>待定 (TBD)</td>
-                        <td></td>
-                    </tr>
-                    <tr>
-                        <td>哥伦比亚大学全球中心2027英才计划</td>
-                        <td><span class="badge no">否 (No)</span></td>
-                        <td>2027年1月10日截止</td>
-                        <td><a href="https://qicenter.jinshuju.com/f/OXGOTk" target="_blank" class="link-text">报名链接</a></td>
-                    </tr>
-                    <tr>
-                        <td>哈佛交换生项目</td>
-                        <td><span class="badge yes">是 (Yes)</span></td>
-                        <td>2027年1月27日–2月3日<br>（12月6日报名截止）</td>
-                        <td><a href="https://rwz06e4m52t.feishu.cn/share/base/form/shrcnXmXNmjXOk0L7NTtCvrZqPb" target="_blank" class="link-text">报名链接</a></td>
-                    </tr>
-                </tbody>
-            </table>
-            </div>
+            <details class="academic-group">
+                <summary class="sub-header"><span>My Activities</span><span class="sub-toggle-icon" aria-hidden="true"></span></summary>
+                <div class="sub-content">
+                    <div class="list-card" style="margin-bottom: 16px; border-radius: 12px; border: 1px solid rgba(0,0,0,0.06);">
+                        <a href="Summer School_Activities/programs_directory.html" class="list-item">Selected Programs (Application Programs Directory)</a>
+                    </div>
+                    <div class="card table-container" style="background: #ffffff;">
+                        <table>
+                        <thead>
+                            <tr>
+                                <th>活动 (Activity)</th>
+                                <th>是否报名 (Enrolled)</th>
+                                <th>日期 (Date)</th>
+                                <th>Comments</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>AMC</td>
+                                <td><span class="badge yes">是 (Yes)</span></td>
+                                <td>11月14日 17:00–18:15</td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>IEO</td>
+                                <td><span class="badge yes">是 (Yes)</span></td>
+                                <td>12月20日</td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>康莱德 (Conrad)</td>
+                                <td><span class="badge yes">是 (Yes)</span></td>
+                                <td>待定 (TBD)</td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td>哥伦比亚大学全球中心2027英才计划</td>
+                                <td><span class="badge no">否 (No)</span></td>
+                                <td>2027年1月10日截止</td>
+                                <td><a href="https://qicenter.jinshuju.com/f/OXGOTk" target="_blank" class="link-text">报名链接</a></td>
+                            </tr>
+                            <tr>
+                                <td>哈佛交换生项目</td>
+                                <td><span class="badge yes">是 (Yes)</span></td>
+                                <td>2027年1月27日–2月3日<br>（12月6日报名截止）</td>
+                                <td><a href="https://rwz06e4m52t.feishu.cn/share/base/form/shrcnXmXNmjXOk0L7NTtCvrZqPb" target="_blank" class="link-text">报名链接</a></td>
+                            </tr>
+                        </tbody>
+                        </table>
+                    </div>
+                </div>
+            </details>
         </div>
     </section>
 
     <!-- Section 3: University Exploration -->
     <section>
         <h2>Universities and Majors</h2>
-        <div class="academic-group">
-            <div class="list-card">
-                <a href="university_list.html" class="list-item">Top 30大学信息</a>
-            </div>
+        <div class="academic-groups">
+            <details class="academic-group">
+                <summary class="sub-header"><span>Top 30 Universities</span><span class="sub-toggle-icon" aria-hidden="true"></span></summary>
+                <div class="list-card">
+                    <a href="university_list.html" class="list-item">Top 30大学信息</a>
+                </div>
+            </details>
         </div>
     </section>
 
@@ -477,7 +555,7 @@
     <section>
         <h2>Calendar</h2>
         <details class="calendar-card">
-            <summary class="cal-header">11月 (November) <span class="cal-toggle-badge"></span></summary>
+            <summary class="cal-header"><span>11月 (November)</span><span class="sub-toggle-icon" aria-hidden="true"></span></summary>
             <div class="cal-grid">
                 <!-- Weekdays -->
                 <div class="cal-weekday">日 (Sun)</div>
@@ -585,8 +663,8 @@
             </div>
         </details>
 
-        <div class="calendar-card">
-            <div class="cal-header">12月 (December)</div>
+        <details class="calendar-card">
+            <summary class="cal-header"><span>12月 (December)</span><span class="sub-toggle-icon" aria-hidden="true"></span></summary>
             <div class="cal-grid">
                 <!-- Weekdays -->
                 <div class="cal-weekday">日 (Sun)</div>
@@ -664,10 +742,10 @@
                 <div class="cal-day empty"></div>
                 <div class="cal-day empty"></div>
             </div>
-        </div>
+        </details>
 
-        <div class="calendar-card">
-            <div class="cal-header">2027年1月 (January 2027)</div>
+        <details class="calendar-card">
+            <summary class="cal-header"><span>2027年1月 (January 2027)</span><span class="sub-toggle-icon" aria-hidden="true"></span></summary>
             <div class="cal-grid">
                 <!-- Weekdays -->
                 <div class="cal-weekday">日 (Sun)</div>
@@ -747,7 +825,7 @@
                 <div class="cal-day empty"></div>
                 <div class="cal-day empty"></div>
             </div>
-        </div>
+        </details>
     </section>
 </div>
 

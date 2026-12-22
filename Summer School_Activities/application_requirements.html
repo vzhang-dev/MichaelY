@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2027 Summer Programs — Application Requirements & Checklist</title>
+    <style>
+        :root {
+            --bg-color: #f5f5f7;
+            --card-bg: #ffffff;
+            --text-primary: #1d1d1f;
+            --text-secondary: #515154;
+            --text-muted: #86868b;
+            --accent-blue: #0071e3;
+            --border-color: #e5e5ea;
+            --uchicago-maroon: #800000;
+            --wharton-navy: #011F5B;
+            --ffc-teal: #0d9488;
+            --pioneer-indigo: #3730a3;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.55;
+            padding: 32px 20px 60px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .breadcrumb-nav {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .breadcrumb-nav a {
+            color: var(--accent-blue);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 6px 14px;
+            background: #ffffff;
+            border-radius: 999px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+            transition: background-color 0.2s ease, transform 0.15s ease;
+        }
+
+        .breadcrumb-nav a:hover {
+            background: #e8e8ed;
+            transform: translateY(-1px);
+        }
+
+        .breadcrumb-sep {
+            color: var(--text-muted);
+            font-size: 13px;
+            user-select: none;
+        }
+
+        .breadcrumb-current {
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        header {
+            margin-bottom: 28px;
+        }
+
+        h1 {
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            margin-bottom: 6px;
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 15px;
+        }
+
+        .table-card {
+            background: var(--card-bg);
+            border-radius: 18px;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            min-width: 980px;
+        }
+
+        thead th {
+            background: #1d1d1f;
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 13.5px;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            padding: 16px 18px;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        tbody td {
+            padding: 20px 18px;
+            border-bottom: 1px solid var(--border-color);
+            vertical-align: top;
+            font-size: 14.5px;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr:hover {
+            background-color: rgba(0, 113, 227, 0.015);
+        }
+
+        .col-program { width: 20%; }
+        .col-deadline { width: 15%; }
+        .col-essay { width: 38%; }
+        .col-docs { width: 27%; }
+
+        .prog-name {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .prog-badge {
+            display: inline-block;
+            font-size: 11.5px;
+            font-weight: 600;
+            padding: 3px 9px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .badge-ffc { background: var(--ffc-teal); }
+        .badge-uchicago { background: var(--uchicago-maroon); }
+        .badge-pioneer { background: var(--pioneer-indigo); }
+        .badge-wharton { background: var(--wharton-navy); }
+
+        .course-list {
+            margin-top: 8px;
+            padding-left: 16px;
+            font-size: 13.5px;
+            color: var(--text-secondary);
+        }
+
+        .course-list li {
+            margin-bottom: 5px;
+        }
+
+        .deadline-box {
+            display: inline-block;
+            background: #fff8f0;
+            border: 1px solid #ffd8a8;
+            color: #c93400;
+            font-weight: 600;
+            font-size: 13px;
+            padding: 5px 10px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+        }
+
+        .deadline-box.regular {
+            background: #f5f5f7;
+            border-color: #d2d2d7;
+            color: var(--text-secondary);
+        }
+
+        .essay-block {
+            background: #f8f9fa;
+            border-left: 3px solid var(--accent-blue);
+            padding: 10px 12px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 10px;
+            font-size: 13.8px;
+        }
+
+        .essay-block:last-child {
+            margin-bottom: 0;
+        }
+
+        .essay-label {
+            font-weight: 700;
+            font-size: 12.5px;
+            text-transform: uppercase;
+            color: var(--accent-blue);
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .word-limit {
+            display: inline-block;
+            margin-top: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #6e6e73;
+            background: #e8e8ed;
+            padding: 2px 7px;
+            border-radius: 4px;
+        }
+
+        .doc-list {
+            padding-left: 18px;
+        }
+
+        .doc-list li {
+            margin-bottom: 8px;
+        }
+
+        .doc-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .action-link {
+            display: inline-block;
+            margin-top: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--accent-blue);
+            text-decoration: none;
+        }
+
+        .action-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <a href="../index.html">← Back to Home</a>
+        <span class="breadcrumb-sep">&gt;</span>
+        <span class="breadcrumb-current">2027 Application Requirements &amp; Checklist</span>
+    </nav>
+
+    <header>
+        <h1>2027 Summer Programs — Application Requirements</h1>
+        <p class="subtitle">Master checklist of target programs, deadlines, essay prompts, and required documents (Ordered by Priority Deadline).</p>
+    </header>
+
+    <div class="table-card">
+        <table>
+            <thead>
+                <tr>
+                    <th class="col-program">Program &amp; Selected Courses</th>
+                    <th class="col-deadline">Deadline</th>
+                    <th class="col-essay">Essay Prompt(s) &amp; Word Limits</th>
+                    <th class="col-docs">Other Application Documents Needed</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- 1. Fellowship For Change 2027 -->
+                <tr>
+                    <td>
+                        <span class="prog-badge badge-ffc">Qi Center &amp; Columbia Global Center</span>
+                        <span class="prog-name">Fellowship For Change 2027 (启创·英才计划)</span>
+                        <div style="font-size: 13px; color: var(--text-secondary);">1-Year Full Scholarship Social Innovation Fellowship (Beijing / Yunnan)</div>
+                        <a href="https://qicenter.jinshuju.com/f/OXGOTk" target="_blank" class="action-link">Apply Form ↗</a>
+                    </td>
+                    <td>
+                        <div class="deadline-box">Final: Jan 10, 2027<br><span style="font-weight: 400; font-size: 12px;">23:59 BJT</span></div>
+                    </td>
+                    <td>
+                        <div class="essay-block">
+                            <span class="essay-label">Question 1</span>
+                            What is something you can spend a significant amount of time learning about, working on, or thinking about simply because you find it meaningful or fascinating? Tell us why.
+                            <br><span class="word-limit">Max 200 words (EN) / 400 words (CN)</span>
+                        </div>
+                        <div class="essay-block">
+                            <span class="essay-label">Question 2</span>
+                            Tell us about a time when you noticed that someone or a community was struggling and chose to support them. What did you do, and what motivated you?
+                            <br><span class="word-limit">Max 200 words (EN) / 400 words (CN)</span>
+                        </div>
+                        <div class="essay-block">
+                            <span class="essay-label">Question 3</span>
+                            What makes you unique as a Fellowship For Change applicant?
+                            <br><span class="word-limit">Max 200 words (EN) / 400 words (CN)</span>
+                        </div>
+                    </td>
+                    <td>
+                        <ul class="doc-list">
+                            <li><strong>Activity List (Up to 5 activities):</strong> Organized or played an important role in within the past 3 years (Year(s), total hours, inside/outside school, description <strong>≤ 30 words EN / 60 words CN</strong> each).</li>
+                            <li><strong>Identity Proof:</strong> Copy of Chinese ID or passport front page.</li>
+                            <li><strong>School Report Card:</strong> Latest Fall 2026 grades + full 2025–2026 academic year grades (upload or email to <em>ffc@qi-center.org</em>).</li>
+                            <li><strong>English Video (Required):</strong> Max <strong>2-minute video in English</strong> introducing yourself and sharing something not covered in the application.</li>
+                            <li><strong>Reference Letters (Optional, 1–2):</strong> Include reference's phone or email (upload or email to <em>ffc@qi-center.org</em>).</li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <!-- 2. UChicago Summer Programs -->
+                <tr>
+                    <td>
+                        <span class="prog-badge badge-uchicago">University of Chicago</span>
+                        <span class="prog-name">UChicago Summer Session / Summer Academy 2027</span>
+                        <strong style="font-size: 13px;">Selected Courses (3):</strong>
+                        <ol class="course-list">
+                            <li><strong>Economics from an Experimental Perspective</strong> (Session 2, Chicago)</li>
+                            <li><strong>Pathways in Data Science</strong> (Chicago)</li>
+                            <li><strong>Introduction to Data Science and Machine Learning</strong> (Hong Kong, Jul 12–30, 2027)</li>
+                        </ol>
+                        <a href="https://applypcs.uchicago.edu/apply/" target="_blank" class="action-link">Apply Portal ↗</a>
+                    </td>
+                    <td>
+                        <div class="deadline-box">Priority: Jan 13, 2027</div>
+                        <br>
+                        <div class="deadline-box regular">Regular: Mar 3, 2027</div>
+                    </td>
+                    <td>
+                        <div class="essay-block">
+                            <span class="essay-label">Required General Essay (Covers All Selected Courses)</span>
+                            Why do you want to spend time at the University of Chicago this summer? Why did you choose the particular program(s)/course(s) for which you have applied? Please be as specific as possible, and make sure your response covers each of the courses you chose on the Course Selection page.
+                            <br><em style="font-size: 12.5px; color: var(--text-secondary);">(Or portal prompt: How does the University of Chicago Summer Session as you know it satisfy your desire for a particular learning community and future? Please address your own wishes and how they relate to attending UChicago this summer and the course(s) or program(s) you selected.)</em>
+                            <br><span class="word-limit">Limit: 500 words</span>
+                        </div>
+                    </td>
+                    <td>
+                        <ul class="doc-list">
+                            <li><strong>Unofficial Transcripts:</strong> All years in high school (Grade 9 LAHS transcript + current 2026–2027 Fall grade report).</li>
+                            <li><strong>Teacher Recommendation:</strong> <strong>1 required</strong> (up to 3 allowed) from a teacher in a subject related to the applied course(s) (teacher receives direct link).</li>
+                            <li><strong>Parent/Guardian Confirmation:</strong> Required online confirmation to complete processing.</li>
+                            <li><strong>English Proficiency:</strong> TOEFL iBT score (Michael's 110 / 5.5).</li>
+                            <li><strong>Application Fee:</strong> $75.</li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <!-- 3. Pioneer Academics -->
+                <tr>
+                    <td>
+                        <span class="prog-badge badge-pioneer">Pioneer Academics (Oberlin Credit)</span>
+                        <span class="prog-name">Pioneer Research Institute (2027 Summer Term)</span>
+                        <div style="font-size: 13px; color: var(--text-secondary);">Online 1-on-1 Undergraduate Research (Select up to 4 Research Areas, e.g., Economics, CS, Neuroscience/CogSci)</div>
+                        <a href="https://pioneeracademics.com/pioneer-research-institute/admission/" target="_blank" class="action-link">Official Admission Page ↗</a>
+                    </td>
+                    <td>
+                        <div class="deadline-box">Summer Deadline: Mid-Jan 2027</div>
+                        <div style="font-size: 12.5px; color: var(--text-secondary); margin-top: 4px;">(Info Session: Dec 25, 2026)</div>
+                    </td>
+                    <td>
+                        <div class="essay-block">
+                            <span class="essay-label">Short Essays (1 per Selected Research Area, up to 4)</span>
+                            Explain your academic interest in each of the research areas you selected and highlight relevant experience.
+                        </div>
+                        <div class="essay-block">
+                            <span class="essay-label">The Long Essay</span>
+                            How does Pioneer's academic rigor support your goals?
+                        </div>
+                        <div class="essay-block">
+                            <span class="essay-label">Interview Round Timed Writing</span>
+                            Proctored, timed online writing task completed during the interview stage.
+                        </div>
+                    </td>
+                    <td>
+                        <ul class="doc-list">
+                            <li><strong>Initial Application:</strong> Basic info, selection of up to 4 research areas, and student-uploaded <strong>unofficial transcript</strong>.</li>
+                            <li><strong>Official Transcript (within 2 weeks of submission):</strong> Sent directly by school counselor.</li>
+                            <li><strong>Counselor / Teacher Assessment:</strong> Official evaluation sent by counselor/teacher (invite at least 1 week before submitting).</li>
+                            <li><strong>Required Video Interview:</strong> Live video conference interview (school ID required) for candidates passing initial screening.</li>
+                            <li><strong>Standardized Tests (Optional):</strong> TOEFL (110) can be submitted.</li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <!-- 4. Wharton Global Youth -->
+                <tr>
+                    <td>
+                        <span class="prog-badge badge-wharton">UPenn Wharton</span>
+                        <span class="prog-name">Wharton Global Youth Summer Programs 2027</span>
+                        <strong style="font-size: 13px;">Selected Programs (2):</strong>
+                        <ol class="course-list">
+                            <li><strong>Essentials of Entrepreneurship</strong> (2 Weeks, In-Person)</li>
+                            <li><strong>Innovation and Startup Culture</strong> (In-Person)</li>
+                        </ol>
+                        <a href="https://globalyouth.wharton.upenn.edu/application-information/" target="_blank" class="action-link">Application Info ↗</a>
+                    </td>
+                    <td>
+                        <div class="deadline-box">Priority: Jan 27, 2027<br><span style="font-weight: 400; font-size: 12px;">5:00 pm ET</span></div>
+                        <br>
+                        <div class="deadline-box regular">Final: Mar 19, 2027<br><span style="font-weight: 400; font-size: 12px;">5:00 pm ET</span></div>
+                    </td>
+                    <td>
+                        <div class="essay-block">
+                            <span class="essay-label">Prompt 1 — Shared Across Both Programs</span>
+                            Tell us what we should know about you beyond your application. What has shaped your interests and goals, and why are you a strong fit for this program?
+                            <br><span class="word-limit">Written: 150–300 words OR Video: up to 60 seconds (public link)</span>
+                        </div>
+                        <div class="essay-block">
+                            <span class="essay-label">Prompt 2A — Essentials of Entrepreneurship Only</span>
+                            What cause are you passionate about, and how would you address it through entrepreneurship?
+                            <br><span class="word-limit">150–200 words</span>
+                        </div>
+                        <div class="essay-block">
+                            <span class="essay-label">Prompt 2B — Innovation and Startup Culture Only</span>
+                            Identify a product, business model, or system that feels inefficient or outdated. What would you change, and why?
+                            <br><span class="word-limit">150–200 words</span>
+                        </div>
+                    </td>
+                    <td>
+                        <ul class="doc-list">
+                            <li><strong>Separate Application &amp; Fee:</strong> Separate application required for each program ($100 non-refundable fee per program).</li>
+                            <li><strong>Academic Records (in English):</strong> High school transcripts/grade reports (Grade 9 LAHS + Grade 10 Fall report card/progress report) showing full name and school.</li>
+                            <li><strong>Teacher Recommendation:</strong> <strong>1 required</strong> from a counselor, teacher, or advisor (recommenders get 7 days after deadline to submit).</li>
+                            <li><strong>English Language Proficiency:</strong> Required if school's primary instruction is not English (Min: TOEFL iBT 100 / 5+ on new scale; Michael's TOEFL 110 / 5.5 meets this).</li>
+                            <li><strong>Standardized Tests:</strong> Not required for these two programs.</li>
+                        </ul>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>

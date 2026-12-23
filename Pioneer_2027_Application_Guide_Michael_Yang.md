@@ -228,7 +228,7 @@ maximum).
 <div class="answer-title">
 
 ✅ Economics — Research Interest & Openness Draft
-<span class="word-count-pill">147 Words (100–150 Range)</span>
+<span class="word-count-pill">152 Words (100–150 Range)</span>
 
 </div>
 
@@ -241,19 +241,19 @@ maximum).
 Leading sales and marketing for *StablAir X*, our Conrad Challenge
 bicycle crosswind warning box, showed me how microeconomics works in
 real life. Since each unit costs 95 RMB to make, we needed a smart
-pricing plan. However, talking to riders for our 40-person Beijing pilot
-showed me price elasticity of demand in action. Daily shared-bike
-commuters were very price-sensitive and hesitated to pay even 150 RMB
-because they thought crosswind crashes were rare. Meanwhile, serious
-road cyclists were happy to pay 600 RMB for better sensors and bike-shop
-installation. Similarly, deciding which features to keep free on my *AP
-Vocab* website and coding probability rules in my *Blackjack* game got
-me interested in how prices, risk, and incentives shape people’s
-choices.
+pricing plan. Talking to riders for our 40-person Beijing pilot showed
+me price elasticity of demand in action. Daily shared-bike commuters
+were very price-sensitive and hesitated to pay 150 RMB because they
+thought crosswind crashes were rare. Meanwhile, road cyclists gladly
+paid 600 RMB for better sensors and shop installation. Deciding which
+features to keep free on my *AP Vocab* site and coding probability rules
+in my *Blackjack* game also got me interested in how prices, risk, and
+incentives shape choices.
 
-Since my experience comes from student projects, I am excited to explore
-new areas at Pioneer, from macroeconomic policy and public goods to data
-analysis.
+Seeing how incentives work in single products made me curious about how
+markets behave on a larger scale. Beyond microeconomics, I am excited to
+explore wider topics at Pioneer, including macroeconomic policy, trade,
+and data analysis.
 
 </div>
 
@@ -379,7 +379,7 @@ maximum).
 <div class="answer-title">
 
 ✅ Business / STS — Research Interest & Openness Draft
-<span class="word-count-pill">142 Words (100–150 Range)</span>
+<span class="word-count-pill">143 Words (100–150 Range)</span>
 
 </div>
 
@@ -393,16 +393,16 @@ Learning AI-assisted coding in Silicon Valley and Beijing inspired me to
 build websites across four areas: study tools (*Formulatory.site*,
 *Crack AP*), student planning (*StudentOS*), music accessibility
 (*SoundSight* for hearing-impaired piano learners), and strategy games.
-Later, leading marketing and sales for our Conrad Challenge project,
-*StablAir X*, taught me that building a working device is only half the
-job. Turning our ESP32 sensor box into a real product meant calculating
-our 95 RMB unit cost, setting a 150 RMB commuter price versus a 600 RMB
-pro version, and working with bike shops for a 40-rider pilot test.
+Leading marketing and sales for our Conrad Challenge project, *StablAir
+X*, taught me that building a working device is only half the job.
+Turning our ESP32 sensor box into a real product meant calculating our
+95 RMB unit cost, setting a 150 RMB commuter price versus a 600 RMB pro
+version, and working with bike shops for a 40-rider pilot test.
 
-So far, my business experience comes from student apps and our Conrad
-marketing plan. At Pioneer, I want to learn how larger businesses and
-markets work, whether our seminar covers strategy, supply chains,
-consumer behavior, or technology in society.
+Launching projects from scratch made me curious about how larger
+companies and industries scale. Beyond product design and marketing, I
+am eager to explore wider topics at Pioneer, such as business strategy,
+supply chains, consumer behavior, or how technology shapes society.
 
 </div>
 
@@ -506,7 +506,7 @@ maximum).
 <div class="answer-title">
 
 ✅ CS / Cognitive Science — Research Interest & Openness Draft
-<span class="word-count-pill">139 Words (100–150 Range)</span>
+<span class="word-count-pill">136 Words (100–150 Range)</span>
 
 </div>
 
@@ -526,10 +526,10 @@ people beat the forgetting curve. Coding my *Blackjack Simulator* and
 *BattleGrid Commander* also made me curious about why human gut feelings
 often differ from math probability and computer logic.
 
-So far, I have explored these ideas mostly by writing code in Visual
-Studio. At Pioneer, I want to move beyond making apps and learn how
-researchers study human-computer interaction, machine learning, or
-cognitive psychology. I am open to any topic my professor introduces.
+Building these apps gave me a strong hands-on foundation, and now I want
+to study the deeper science behind them. At Pioneer, I am excited to
+explore new areas with my professor, from human-computer interaction and
+machine learning to cognitive psychology.
 
 </div>
 

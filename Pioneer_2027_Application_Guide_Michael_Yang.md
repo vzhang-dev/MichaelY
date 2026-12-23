@@ -598,7 +598,7 @@ Pioneer 四大硬核机制——**小班文献批判 Seminar**、**1-on-1
 
 <div class="answer-title">
 
-✅ Core Application Essay Final Draft <span class="word-count-pill">405
+✅ Core Application Essay Final Draft <span class="word-count-pill">397
 Words (300–400 Range)</span>
 
 </div>
@@ -615,21 +615,21 @@ games like *BattleGrid Commander* and *Blackjack Simulator* for fun,
 plus an AP Chinese review site for my class. Soon, I built web projects
 across education, student planning, and accessibility, including
 *Formulatory.site*, *Crack AP*, *StudentOS*, and a piano app for
-hearing-impaired learners called *SoundSight*. Turning an idea into a
-working website in days felt fast and exciting.
+hearing-impaired learners called *SoundSight*. Turning ideas into
+working websites felt fast and exciting.
 
-Yet moving from building projects to getting people to use them taught
-me that technology alone is not enough without economics. Deciding which
-features to keep free on my *AP Vocab* site and coding win probabilities
-in my *Blackjack* game showed me how cost, risk, and rewards affect
-people’s choices. This microeconomic lesson became clearer when I led
-marketing for our Conrad Challenge team. We built *StablAir X*, a
-bicycle sensor box that warns riders of crosswinds within 50
-milliseconds. With a 95 RMB unit cost, I first thought one low price
-would fit everyone. However, surveying riders for our 40-person Beijing
-pilot showed me price elasticity of demand in real life: daily commuters
-were price-sensitive and hesitated to pay 150 RMB, while road cyclists
-gladly paid 600 RMB for higher precision and installation.
+Yet moving from building projects to getting users taught me that
+technology is not enough without economics. Deciding which features to
+keep free on my *AP Vocab* site and coding win probabilities in my
+*Blackjack* game showed me how cost, risk, and rewards affect people’s
+choices. This microeconomic lesson became clearer when I led marketing
+for our Conrad Challenge team. We built *StablAir X*, a bicycle sensor
+box that warns riders of crosswinds within 50 milliseconds. With a 95
+RMB unit cost, I first thought one low price would fit everyone.
+However, surveying riders for our 40-person Beijing pilot showed me
+price elasticity of demand in real life: daily commuters were
+price-sensitive and hesitated to pay 150 RMB, while road cyclists gladly
+paid 600 RMB for higher precision and installation.
 
 Karen Mueller Coombs once wrote, “Often the right path is the one that
 may be hardest for you to follow. But the hard path is also the one that

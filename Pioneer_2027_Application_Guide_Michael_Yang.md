@@ -228,7 +228,7 @@ maximum).
 <div class="answer-title">
 
 ✅ Economics — Research Interest & Openness Draft
-<span class="word-count-pill">152 Words (100–150 Range)</span>
+<span class="word-count-pill">150 Words (100–150 Range)</span>
 
 </div>
 
@@ -242,12 +242,12 @@ Leading sales and marketing for *StablAir X*, our Conrad Challenge
 bicycle crosswind warning box, showed me how microeconomics works in
 real life. Since each unit costs 95 RMB to make, we needed a smart
 pricing plan. Talking to riders for our 40-person Beijing pilot showed
-me price elasticity of demand in action. Daily shared-bike commuters
-were very price-sensitive and hesitated to pay 150 RMB because they
-thought crosswind crashes were rare. Meanwhile, road cyclists gladly
-paid 600 RMB for better sensors and shop installation. Deciding which
-features to keep free on my *AP Vocab* site and coding probability rules
-in my *Blackjack* game also got me interested in how prices, risk, and
+me price elasticity of demand in action. Daily commuters were
+price-sensitive and hesitated to pay 150 RMB because they thought
+crosswind crashes were rare. Meanwhile, road cyclists gladly paid 600
+RMB for better sensors and shop installation. Deciding which features to
+keep free on my *AP Vocab* site and coding probability rules in my
+*Blackjack* game also got me interested in how prices, risk, and
 incentives shape choices.
 
 Seeing how incentives work in single products made me curious about how

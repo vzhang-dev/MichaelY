@@ -1,5 +1,7 @@
 <div class="container">
 
+<a href="index.html" class="back-home-btn">← Back to Home</a>
+
 <div>
 
 <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 14px; margin-bottom: 10px;">
@@ -181,19 +183,20 @@ Words / 100 Max</span>
 
 <div id="econ-q1" class="answer-content">
 
-1.  **AP Microeconomics & Reading**: Earned top A grade; studied
-    Mankiw’s *Principles of Economics* and Thaler’s *Nudge*.
+1.  **AP Microeconomics & Reading**: Earned top A grade; read Mankiw’s
+    *Principles of Economics* and Thaler’s *Nudge*.
 2.  **International Economics Olympiad Challenge (IEOC)**: Completed
     preliminary exam after studying microeconomics, macroeconomics, and
     finance.
 3.  **Conrad Challenge Captain & Marketing Lead**: Set two-tier pricing
     (150 vs. 600 RMB) and a 40-rider pilot for our *StablAir X* cycling
     wind-warning box.
-4.  **Behavioral Economics App (*AP Lexicon*)**: Built a study app using
-    behavioral nudges and habit loops to reduce student procrastination.
-5.  **Quantitative Modeling**: Completed Beijing 101’s Math Modeling
-    Seminar; coded *Blackjack Simulator* and *Formulatory.site* to model
-    expected value.
+4.  **Study App Creator (*AP Vocab*)**: Built a vocabulary site using
+    daily reminders and small rewards to help students beat
+    procrastination.
+5.  **Math Modeling & Probability**: Completed Beijing 101’s Math
+    Modeling Seminar; coded *Blackjack Simulator* and
+    *Formulatory.site*.
 
 </div>
 
@@ -225,7 +228,7 @@ maximum).
 <div class="answer-title">
 
 ✅ Economics — Research Interest & Openness Draft
-<span class="word-count-pill">148 Words (100–150 Range)</span>
+<span class="word-count-pill">147 Words (100–150 Range)</span>
 
 </div>
 
@@ -236,21 +239,21 @@ maximum).
 <div id="econ-q2" class="answer-content">
 
 Leading sales and marketing for *StablAir X*, our Conrad Challenge
-bicycle crosswind warning box, showed me how microeconomics shapes real
-markets. With a 95 RMB unit cost, we needed a sustainable pricing model.
-Yet surveying riders for our 40-person Beijing pilot revealed two very
-different demand curves. Daily shared-bike commuters had highly elastic
-demand and hesitated to pay even 150 RMB because they undervalued
-low-probability wind risks. Meanwhile, road cyclists had much higher
-willingness to pay, allowing us to price our pro version at 600 RMB with
-paid shop installation. Similarly, testing freemium incentives on my *AP
-Vocab* platform and modeling expected value in my *Blackjack Simulator*
-made me fascinated by how price elasticity, marginal utility, and risk
-perception drive economic choices.
+bicycle crosswind warning box, showed me how microeconomics works in
+real life. Since each unit costs 95 RMB to make, we needed a smart
+pricing plan. However, talking to riders for our 40-person Beijing pilot
+showed me price elasticity of demand in action. Daily shared-bike
+commuters were very price-sensitive and hesitated to pay even 150 RMB
+because they thought crosswind crashes were rare. Meanwhile, serious
+road cyclists were happy to pay 600 RMB for better sensors and bike-shop
+installation. Similarly, deciding which features to keep free on my *AP
+Vocab* website and coding probability rules in my *Blackjack* game got
+me interested in how prices, risk, and incentives shape people’s
+choices.
 
-Since my experience comes from student projects, I am eager to explore
-broader topics at Pioneer, from macroeconomic policy and public goods to
-econometric analysis.
+Since my experience comes from student projects, I am excited to explore
+new areas at Pioneer, from macroeconomic policy and public goods to data
+analysis.
 
 </div>
 
@@ -333,18 +336,18 @@ experience per line (100 words maximum).
 
 <div id="biz-q1" class="answer-content">
 
-1.  **Conrad Captain & Marketing Lead**: Planned unit economics (33%
-    margin), a 40-rider pilot, and bike-shop channels for *StablAir X*.
-2.  **Creator of 9+ Web Platforms**: Built apps across education,
-    counseling, accessibility, and gaming (*Formulatory.site*, *Crack
+1.  **Conrad Captain & Marketing Lead**: Calculated 95 RMB unit cost and
+    33% margin, planned a 40-rider pilot, and set channels for *StablAir
+    X*.
+2.  **Creator of 9+ Web Projects**: Built websites across education,
+    counseling, accessibility, and games (*Formulatory.site*, *Crack
     AP*, *StudentOS*, *SoundSight*).
-3.  **Co-Founder & President, Vibe Coding Club**: Led workshops on
-    AI-assisted prototyping, product design, and user testing at Beijing
-    101.
-4.  **AP Microeconomics & IEOC**: Applied cost-benefit analysis, price
-    discrimination, and market structure to real business cases.
-5.  **Fablab & Hardware Prototyping**: Completed Beijing 101’s Fablab
-    and Arduino camps, linking hardware sensors with user needs.
+3.  **Co-Founder, Vibe Coding Club**: Led workshops on AI-assisted
+    coding, app design, and user testing at Beijing 101.
+4.  **AP Microeconomics & IEOC**: Applied cost-benefit analysis,
+    two-tier pricing, and market structure to business cases.
+5.  **Fablab & Hardware Camps**: Completed Beijing 101’s Fablab and
+    Arduino camps, linking hardware with user needs.
 
 </div>
 
@@ -376,7 +379,7 @@ maximum).
 <div class="answer-title">
 
 ✅ Business / STS — Research Interest & Openness Draft
-<span class="word-count-pill">144 Words (100–150 Range)</span>
+<span class="word-count-pill">142 Words (100–150 Range)</span>
 
 </div>
 
@@ -387,21 +390,19 @@ maximum).
 <div id="biz-q2" class="answer-content">
 
 Learning AI-assisted coding in Silicon Valley and Beijing inspired me to
-build web platforms across four areas: education (*Formulatory.site*,
-*Crack AP*), student counseling (*StudentOS*), music accessibility
+build websites across four areas: study tools (*Formulatory.site*,
+*Crack AP*), student planning (*StudentOS*), music accessibility
 (*SoundSight* for hearing-impaired piano learners), and strategy games.
 Later, leading marketing and sales for our Conrad Challenge project,
-*StablAir X*, taught me that building a prototype is only half the
-battle. Turning an ESP32 sensor box into a real product meant
-calculating our 95 RMB unit cost, setting a 150 RMB commuter price
-versus a 600 RMB pro version, and planning local bike-shop channels for
-a 40-rider pilot test.
+*StablAir X*, taught me that building a working device is only half the
+job. Turning our ESP32 sensor box into a real product meant calculating
+our 95 RMB unit cost, setting a 150 RMB commuter price versus a 600 RMB
+pro version, and working with bike shops for a 40-rider pilot test.
 
-Because my background is rooted in independent web projects and
-early-stage marketing, I am eager to explore wider questions at Pioneer.
-Whether our seminar covers business strategy, supply chains, consumer
-behavior, or how technology impacts society, I am open to new
-directions.
+So far, my business experience comes from student apps and our Conrad
+marketing plan. At Pioneer, I want to learn how larger businesses and
+markets work, whether our seminar covers strategy, supply chains,
+consumer behavior, or technology in society.
 
 </div>
 
@@ -452,7 +453,7 @@ experience per line (100 words maximum).
 <div class="answer-title">
 
 ✅ CS / Cognitive Science — 5 Qualifications Draft
-<span class="word-count-pill">99 Words / 100 Max</span>
+<span class="word-count-pill">100 Words / 100 Max</span>
 
 </div>
 
@@ -463,16 +464,15 @@ experience per line (100 words maximum).
 <div id="cs-q1" class="answer-content">
 
 1.  **SoundSight Creator (Accessibility App)**: Built a web app turning
-    real-time piano notes into visual patterns for hearing-impaired
-    learners.
-2.  **Adaptive Study Tools (*Crack AP* & *AP Lexicon*)**: Coded web
-    platforms using spaced-repetition schedules (1, 3, 7, 14, 30 days)
-    to improve memory.
-3.  **Beijing 101 Summer Research**: Completed hands-on training in math
+    real-time piano notes into moving colors and shapes for
+    hearing-impaired learners.
+2.  **Study Platforms (*Crack AP* & *AP Vocab*)**: Coded websites using
+    spaced-repetition schedules (1, 3, 7, 14, 30 days) to help students
+    remember concepts.
+3.  **Beijing 101 Summer Research**: Completed training in math
     modeling, AI algorithms, Fablab, and Arduino sensors.
-4.  **Probability & Strategy Simulators**: Programmed *Blackjack
-    Simulator* and *BattleGrid Commander* to test probability and
-    decision logic.
+4.  **Probability & Strategy Games**: Programmed *Blackjack Simulator*
+    and *BattleGrid Commander* to test probability and game logic.
 5.  **Pre-AP Biology & AP Precalculus**: Earned A grades in both classes
     (93.2% in Biology), focusing on perception and modeling.
 
@@ -506,7 +506,7 @@ maximum).
 <div class="answer-title">
 
 ✅ CS / Cognitive Science — Research Interest & Openness Draft
-<span class="word-count-pill">135 Words (100–150 Range)</span>
+<span class="word-count-pill">139 Words (100–150 Range)</span>
 
 </div>
 
@@ -517,21 +517,19 @@ maximum).
 <div id="cs-q2" class="answer-content">
 
 My interest in computer science and cognitive science grew as I built
-projects across music accessibility, education, and gaming. Combining my
-piano background with coding, I created *SoundSight* to help
-hearing-impaired learners perceive musical notes as synchronized visual
-patterns. When designing adaptive study platforms like *Crack AP* and
-*AP Lexicon*, I explored how spaced-repetition schedules (1, 3, 7, 14,
-and 30 days) can match human forgetting curves. Programming my
-*Blackjack Simulator* and *BattleGrid Commander* also made me curious
-about how human intuition differs from probability and algorithmic
-logic.
+projects in music, education, and gaming. Combining my piano background
+with coding, I created *SoundSight* so hearing-impaired learners can see
+piano notes as moving visual patterns on screen. When building study
+websites like *Crack AP* and *AP Vocab*, I looked into how
+spaced-repetition review schedules (1, 3, 7, 14, and 30 days) help
+people beat the forgetting curve. Coding my *Blackjack Simulator* and
+*BattleGrid Commander* also made me curious about why human gut feelings
+often differ from math probability and computer logic.
 
 So far, I have explored these ideas mostly by writing code in Visual
-Studio. At Pioneer, I want to move beyond building apps and learn how
-researchers formally study human-computer interaction, machine learning,
-or cognitive psychology. I am open to exploring any topic my professor
-introduces.
+Studio. At Pioneer, I want to move beyond making apps and learn how
+researchers study human-computer interaction, machine learning, or
+cognitive psychology. I am open to any topic my professor introduces.
 
 </div>
 
@@ -600,7 +598,7 @@ Pioneer 四大硬核机制——**小班文献批判 Seminar**、**1-on-1
 
 <div class="answer-title">
 
-✅ Core Application Essay Final Draft <span class="word-count-pill">398
+✅ Core Application Essay Final Draft <span class="word-count-pill">405
 Words (300–400 Range)</span>
 
 </div>
@@ -611,45 +609,45 @@ Words (300–400 Range)</span>
 
 <div id="main-essay" class="answer-content">
 
-Last February in Silicon Valley, I started building web projects using
-AI-assisted coding and Visual Studio. At first, I made strategy and
-probability games like *BattleGrid Commander* and *Blackjack Simulator*
-for fun, plus an AP Chinese review site for my class. Soon, I expanded
-into building web platforms across education, counseling, and
-accessibility, including *Formulatory.site*, *Crack AP*, *StudentOS*,
-and a piano app for hearing-impaired learners called *SoundSight*.
-Turning ideas into working websites in days felt fast and rewarding.
+Last February in Silicon Valley, I started building websites using
+AI-assisted coding and Visual Studio. At first, I made strategy and card
+games like *BattleGrid Commander* and *Blackjack Simulator* for fun,
+plus an AP Chinese review site for my class. Soon, I built web projects
+across education, student planning, and accessibility, including
+*Formulatory.site*, *Crack AP*, *StudentOS*, and a piano app for
+hearing-impaired learners called *SoundSight*. Turning an idea into a
+working website in days felt fast and exciting.
 
-Yet moving from building products to bringing them to market taught me
-that technology alone is not enough without economics. Exploring
-freemium incentives for my *AP Vocab* app and modeling expected value in
-my *Blackjack Simulator* showed me how costs, risk, and incentives shape
-user choices. This microeconomic puzzle became even clearer when I led
+Yet moving from building projects to getting people to use them taught
+me that technology alone is not enough without economics. Deciding which
+features to keep free on my *AP Vocab* site and coding win probabilities
+in my *Blackjack* game showed me how cost, risk, and rewards affect
+people’s choices. This microeconomic lesson became clearer when I led
 marketing for our Conrad Challenge team. We built *StablAir X*, a
-bicycle sensor box that warns riders of sudden crosswinds within 50
-milliseconds. With a 95 RMB unit cost, I initially thought one low price
+bicycle sensor box that warns riders of crosswinds within 50
+milliseconds. With a 95 RMB unit cost, I first thought one low price
 would fit everyone. However, surveying riders for our 40-person Beijing
-pilot revealed two distinct demand curves: daily commuters had elastic
-demand and hesitated to pay 150 RMB, while road cyclists willingly paid
-600 RMB for precision and installation.
+pilot showed me price elasticity of demand in real life: daily commuters
+were price-sensitive and hesitated to pay 150 RMB, while road cyclists
+gladly paid 600 RMB for higher precision and installation.
 
 Karen Mueller Coombs once wrote, “Often the right path is the one that
 may be hardest for you to follow. But the hard path is also the one that
 will make you grow as a human being.” For me, the easy path is staying
 in my comfort zone as a fast builder who just writes code and moves on.
-The hard path is slowing down to analyze the economic forces behind how
-people value risk, time, and money. That question led me to study AP
-Microeconomics, read *Nudge*, and compete in the IEOC. My goal is to
-explore the intersection of economics, market design, and technology.
+The hard path is slowing down to study why people weigh cost, risk, and
+time the way they do. That question led me to take AP Microeconomics,
+read *Nudge*, and join the IEOC. My goal is to study economics and
+design solutions that work in real life.
 
-High school classes and competitions teach useful frameworks, but they
-always have an answer key. Pioneer requires open-ended research. In
-Pioneer’s small-group seminars, debating college-level papers with
-global peers will test my assumptions. Later, working one-on-one with a
-professor to write a paper meeting Oberlin College credit standards will
-stretch me far beyond coding. Reviewing literature, backing claims with
-data, and revising through the Pioneer Writing Center will teach me
-patience and humility, helping me grow into a disciplined researcher.
+High school classes and competitions teach helpful concepts, but every
+problem has an answer key. Pioneer requires open-ended research. In
+Pioneer’s small-group seminars, discussing college-level papers with
+students worldwide will push me to question my ideas. Later, working
+one-on-one with a professor to write a paper for Oberlin College credit
+will challenge me far beyond coding. Reading studies, supporting claims
+with data, and revising through the Pioneer Writing Center will teach me
+patience and help me grow into a careful researcher.
 
 </div>
 
@@ -693,7 +691,7 @@ application, and describe why they are meaningful to you. (each activity
 <div class="answer-title">
 
 First Activity: Independent Web Developer — Creator of 10+ Educational &
-Accessibility Apps <span class="word-count-pill">74 Words / 75
+Accessibility Apps <span class="word-count-pill">73 Words / 75
 Max</span>
 
 </div>
@@ -704,14 +702,13 @@ Max</span>
 
 <div id="act-1" class="answer-content">
 
-Using Visual Studio and AI-assisted coding, I built a portfolio of web
-projects across four areas: classroom and self-study platforms (*AP
-Chinese Review*, *Formulatory.site*, *Crack AP*, and *AP Vocab* with
-behavioral nudges), student counseling (*StudentOS*), music
+Using Visual Studio and AI-assisted coding, I built web projects across
+four areas: study tools (*AP Chinese Review*, *Formulatory.site*, *Crack
+AP*, and *AP Vocab*), student planning (*StudentOS*), music
 accessibility (*SoundSight* for hearing-impaired piano learners), and
 strategy games (*Blackjack Simulator*). Building these projects is
-meaningful to me because it turns creative ideas and behavioral insights
-into practical tools.
+meaningful to me because I enjoy turning ideas in my head into free,
+practical tools that people can actually use.
 
 </div>
 
@@ -734,13 +731,13 @@ Second Activity: Co-Founder & President, Beijing 101 Vibe Coding Club
 
 <div id="act-2" class="answer-content">
 
-Many classmates wanted to build apps but felt intimidated by traditional
+Many classmates wanted to make apps but felt scared of traditional
 programming syntax, so I co-founded our school’s Vibe Coding Club. At
 first, my co-founder and I disagreed on what to teach. We solved this by
 splitting roles: he teaches basic coding online, while I lead offline
-workshops on AI-assisted prototyping, product design, and user testing.
-Helping classmates turn their own ideas into working projects is much
-more rewarding than coding alone.
+workshops on AI-assisted coding, app design, and user testing. Helping
+classmates turn their own ideas into working projects is much more
+rewarding than coding alone.
 
 </div>
 
@@ -765,11 +762,11 @@ Third Activity: Team Captain & Business Lead, Conrad Challenge
 
 I recruited classmates across grades to build *StablAir X*, a bicycle
 crosswind warning box using ESP32 and wind sensors. As captain and
-marketing lead, I mediated design debates between our hardware and
-business members, calculated our 95 RMB unit cost, set a two-tier
-pricing model (150 RMB for commuters and 600 RMB for pro cyclists), and
-planned a 40-rider pilot in Beijing. It taught me how economics brings
-engineering into the real world.
+marketing lead, I helped settle design debates between our hardware and
+business members, calculated our 95 RMB unit cost, set a two-tier price
+(150 RMB for commuters and 600 RMB for pro cyclists), and planned a
+40-rider pilot in Beijing. It taught me how economics brings engineering
+into the real world.
 
 </div>
 

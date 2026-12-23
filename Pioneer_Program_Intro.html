@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pioneer Academics 2027 — Program Overview, 30 Research Areas & Requirements</title>
+    <style>
+        :root {
+            --bg-color: #f5f5f7;
+            --card-bg: #ffffff;
+            --text-primary: #1d1d1f;
+            --text-secondary: #515154;
+            --text-muted: #86868b;
+            --accent-blue: #0071e3;
+            --accent-blue-light: #e8f2ff;
+            --accent-purple: #5e5ce6;
+            --success-green: #248a3d;
+            --success-bg: #e9f7ec;
+            --warning-orange: #c93400;
+            --warning-bg: #fff3eb;
+            --border-color: #e5e5ea;
+            --radius-lg: 18px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+            --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.07);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+            padding: 32px 20px 80px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 1020px;
+            margin: 0 auto;
+        }
+
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--card-bg);
+            color: var(--accent-blue);
+            border: 1px solid var(--border-color);
+            padding: 9px 16px;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.2s;
+        }
+
+        .back-btn:hover {
+            background: var(--accent-blue);
+            color: #ffffff;
+            border-color: var(--accent-blue);
+        }
+
+        header {
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            color: #ffffff;
+            padding: 36px 40px;
+            border-radius: var(--radius-lg);
+            margin-bottom: 28px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .header-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.16);
+            color: #8ce0ff;
+            font-size: 12.5px;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        header h1 {
+            font-size: 30px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 15px;
+            max-width: 820px;
+        }
+
+        /* Quick KPI Grid */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+        .kpi-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-md);
+            padding: 18px 20px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .kpi-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .kpi-value {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .kpi-sub {
+            font-size: 12.5px;
+            color: var(--text-secondary);
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 28px 32px;
+            margin-bottom: 22px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+        }
+
+        .card h2 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 14px;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .highlight-box {
+            background: var(--accent-blue-light);
+            border-left: 4px solid var(--accent-blue);
+            padding: 14px 18px;
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            margin: 14px 0;
+            font-size: 14px;
+            color: #1d1d1f;
+        }
+
+        /* 30 Areas Grid */
+        .areas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+            gap: 10px;
+            list-style: none;
+            margin-top: 14px;
+        }
+
+        .areas-grid li {
+            background: #f8f8fa;
+            border: 1px solid var(--border-color);
+            padding: 10px 14px;
+            border-radius: var(--radius-sm);
+            font-size: 13.5px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .areas-grid li.recommended-1 {
+            background: #e8f2ff;
+            border: 2px solid #0071e3;
+            color: #004085;
+            font-weight: 700;
+        }
+
+        .areas-grid li.recommended-2 {
+            background: #efeffe;
+            border: 2px solid #5e5ce6;
+            color: #3634a3;
+            font-weight: 700;
+        }
+
+        .areas-grid li.recommended-3 {
+            background: #e6f7fa;
+            border: 2px solid #007aff;
+            color: #004c6d;
+            font-weight: 700;
+        }
+
+        .rec-tag {
+            font-size: 10.5px;
+            padding: 2px 6px;
+            border-radius: 999px;
+            background: #0071e3;
+            color: #fff;
+            font-weight: 700;
+        }
+
+        .rec-tag.p2 { background: #5e5ce6; }
+        .rec-tag.p3 { background: #007aff; }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+            font-size: 14px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 13px 16px;
+            border-bottom: 1px solid var(--border-color);
+            vertical-align: top;
+        }
+
+        th {
+            background: var(--bg-color);
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .step-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .step-item {
+            background: #fafafa;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 14px 18px;
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+        }
+
+        .step-num {
+            background: var(--accent-blue);
+            color: #fff;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 700;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        @media (max-width: 768px) {
+            .kpi-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            header {
+                padding: 24px;
+            }
+            .card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Top Navigation -->
+    <div class="top-nav">
+        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <a href="index.html" class="back-btn">&larr; Back to Home</a>
+            <a href="Pioneer_2027_Application_Guide.html" class="back-btn">&larr; Back to Michael Pioneer Application</a>
+        </div>
+        <a href="https://pioneeracademics.com/" target="_blank" class="back-btn" style="color: var(--text-secondary);">🌐 Pioneer Official Website &nearr;</a>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="header-badge">Pioneer Research Institute · Program Basic Information</div>
+        <h1>先锋研习院 (Pioneer Academics) 2027 项目总览与申请要求</h1>
+        <p>全球首个且唯一获得美国文理学院（Oberlin College）官方学术认证与第三方监管的线上本科级高中生科研项目。由美国顶尖名校在职正教授 1 对 1 指导产出独立研究论文。</p>
+    </header>
+
+    <!-- 4 Key Highlights -->
+    <div class="kpi-grid">
+        <div class="kpi-card">
+            <div class="kpi-label">Application Deadline</div>
+            <div class="kpi-value" style="color: var(--warning-orange);">1月第2周公布</div>
+            <div class="kpi-sub">Summer 2027 最终截止期 (Rolling 滚动审核)</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-label">College Credit</div>
+            <div class="kpi-value" style="color: var(--accent-blue);">4 学分 (Oberlin)</div>
+            <div class="kpi-sub">Oberlin College 官方可转大学学分</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-label">Weekly Commitment</div>
+            <div class="kpi-value">10–20 hrs/wk</div>
+            <div class="kpi-sub">Summer 期每周投入（春夏季前半程 5-10h）</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-label">Selectivity &amp; Tuition</div>
+            <div class="kpi-value">~15%–25%</div>
+            <div class="kpi-sub">历史学费约 $7,465 USD（设助学金池）</div>
+        </div>
+    </div>
+
+    <!-- 1. All 30 Research Areas -->
+    <div class="card">
+        <h2>🧭 1. Pioneer 官方 30 个研究领域全览 (30 Available Research Areas)</h2>
+        <p style="font-size: 14px; color: var(--text-secondary);">
+            每位申请人最多可选择 <strong>4 个研究领域 (Areas of Interest)</strong>，并将 <strong>10 分兴趣权重 (10 Points)</strong> 分配给所选领域（第一志愿必须获最高分）。以下标亮项为根据 Michael 背景定制的 <strong>黄金 3 选组合</strong>：
+        </p>
+
+        <ul class="areas-grid">
+            <li>Anthropology</li>
+            <li>Architecture</li>
+            <li>Art History</li>
+            <li>Astronomy</li>
+            <li>Biology</li>
+            <li class="recommended-2">Business <span class="rec-tag p2">2nd (3 pts)</span></li>
+            <li>Chemistry</li>
+            <li class="recommended-3">Computer Science <span class="rec-tag p3">3rd (2 pts)</span></li>
+            <li>Criminology</li>
+            <li>Culture Studies</li>
+            <li>Ecology</li>
+            <li class="recommended-1">Economics <span class="rec-tag">1st (5 pts)</span></li>
+            <li>Education</li>
+            <li>Engineering</li>
+            <li>Environmental Studies</li>
+            <li>Film Studies</li>
+            <li>Gender Studies</li>
+            <li>History</li>
+            <li>International Relations</li>
+            <li>Literature</li>
+            <li>Mathematics</li>
+            <li>Media Studies</li>
+            <li>Music / Music Theory</li>
+            <li>Neuroscience</li>
+            <li>Philosophy</li>
+            <li>Physics</li>
+            <li>Political Science</li>
+            <li class="recommended-3">Psychology / CogSci <span class="rec-tag p3">Alt 3rd</span></li>
+            <li class="recommended-2">STS (Tech &amp; Society) <span class="rec-tag p2">Alt 2nd</span></li>
+            <li>Sociology</li>
+        </ul>
+
+        <div class="highlight-box" style="margin-top: 18px;">
+            <strong>💡 Professor-Blind 盲选原则：</strong> Pioneer 严禁学生在文书中点名申请某一位特定教授或把研究题目写死（防止“课题投机”）。因此每个领域的 150 词短文必须同时展现 <strong>具体学术好奇心 (Specific Interest)</strong> 与 <strong>对未知子领域的高度开放性 (Broad Openness)</strong>。
+        </div>
+    </div>
+
+    <!-- 2. Program Structure & Timeline -->
+    <div class="card">
+        <h2>🗓️ 2. 项目两阶段培养机制与时间线 (Program Structure &amp; Terms)</h2>
+        <p style="font-size: 14px; color: var(--text-secondary);">
+            Pioneer 全程在线开展，分为 <strong>Phase 1（跨国小班研讨 Seminar）</strong> 与 <strong>Phase 2（名校教授 1 对 1 独立论文指导）</strong> 两个阶段，不占用暑期赴美参加住校夏校（如 UChicago Immersion）的实地窗口：
+        </p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 22%;">申请学期 (Term)</th>
+                    <th style="width: 39%;">Phase 1: 小班教授 Seminar 与文献精读</th>
+                    <th style="width: 39%;">Phase 2: 1-on-1 教授科研指导与论文定稿</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Spring-through-Summer</strong><br><span style="font-size: 12.5px; color: var(--text-muted);">2 月 – 7 月</span></td>
+                    <td>
+                        • 5 次小班 Seminar 研讨课（每次 1.5 小时）<br>
+                        • 每周投入 <strong>5–10 小时</strong> 文献阅读与作业<br>
+                        • 5 月休整期确定个人独立研究课题 (Topic Proposal)
+                    </td>
+                    <td>
+                        • 5 次教授 1 对 1 指导会议（每次 45–60 分钟）<br>
+                        • 每周投入 <strong>10–20 小时</strong> 深度研究与写作<br>
+                        • 7 月底提交 15–25 页本科级原创学术论文
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Summer Term</strong><br><span style="font-size: 12.5px; color: var(--text-muted);">6 月 – 8 月</span></td>
+                    <td>
+                        • 5 次每周密集小班 Seminar（每次 1.5 小时）<br>
+                        • 每周投入 <strong>10–20 小时</strong> 密集阅读与课题打磨
+                    </td>
+                    <td>
+                        • 5 次教授 1 对 1 指导会议（每次 45–60 分钟）<br>
+                        • 每周投入 <strong>10–20 小时</strong> 独立研究与论文撰写<br>
+                        • 8 月底完成终稿并参评优秀论文集 (Pioneer Review)
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- 3. Full Application Requirements & Process -->
+    <div class="card">
+        <h2>📋 3. 2027 申请材料清单与四步选拔流程 (Application Requirements &amp; Process)</h2>
+
+        <div class="step-list">
+            <div class="step-item">
+                <div class="step-num">1</div>
+                <div>
+                    <strong>网申文书与活动表 (Online Application Essays &amp; Activities)</strong><br>
+                    <span style="font-size: 13.5px; color: var(--text-secondary);">
+                        • <strong>每个所选领域 2 道必答题</strong>：① 最多 5 项学术/活动背景列表（一行一项，≤100 词）；② 为什么想研究该领域及对未知方向的开放度（100–150 词）。<br>
+                        • <strong>10 分兴趣权重分配 (Research Area Ranking)</strong>：将 10 分分配给所选领域。<br>
+                        • <strong>核心必答主文书 (Application Essay, 300–400 词)</strong>：回应 Karen Mueller Coombs 名言，阐述学术目标及 Pioneer 具体机制如何助力成长（严禁 AI 代写）。<br>
+                        • <strong>3 项核心课外活动 (Activities, 每项 ≤75 词)</strong> + <strong>Optional 补充说明 (≤150 词)</strong>。
+                    </span>
+                </div>
+            </div>
+
+            <div class="step-item">
+                <div class="step-num">2</div>
+                <div>
+                    <strong>成绩单与授权表 (Unofficial + Official Transcripts)</strong><br>
+                    <span style="font-size: 13.5px; color: var(--text-secondary);">
+                        • 申请人自行上传一份 <strong>Unofficial 成绩单</strong>（至少含 2 个学期：G9 LAHS 全 A 成绩单 + G10 101 中学第一学期成绩单）。<br>
+                        • 填写一位学校 <strong>Counselor / 班主任信息</strong>（姓名、性别、单位、电话、职位、学校官方域名邮箱），系统将发送专属链接由老师在<strong>申请提交后两周内</strong>上传 Official Transcript。<br>
+                        • 上传由<strong>申请人与家长共同签字</strong>的《Transcript Release Authorization Form》。
+                    </span>
+                </div>
+            </div>
+
+            <div class="step-item">
+                <div class="step-num">3</div>
+                <div>
+                    <strong>学科老师推荐信与标化成绩 (Recommendation &amp; Test Scores)</strong><br>
+                    <span style="font-size: 13.5px; color: var(--text-secondary);">
+                        • <strong>1 位推荐人信息</strong>（首选：<strong>北京 101 中学 AP Microeconomics 老师</strong>）：需提供姓名、性别、单位、电话、职位、学校官方域名邮箱，在申请提交后两周内通过邮件专属链接在线完成评估与推荐信提交。<br>
+                        • <strong>标准化考试成绩（如有）</strong>：上传 <strong>TOEFL iBT 110 (5.5, 听力满分 6.0)</strong> 与 <strong>AP Chinese 5 分</strong> 报告/截图（不强制要求 SAT/PSAT）。<br>
+                        • <strong>Supplementary Work（可选补充作品）</strong>：可上传 1–2 页 PDF 作品集（展示 Vibe Coding 10+ 网站与康莱德商业分析）。
+                    </span>
+                </div>
+            </div>
+
+            <div class="step-item">
+                <div class="step-num">4</div>
+                <div>
+                    <strong>视频面试与限时监控写作 (Video Interview &amp; Timed Proctored Writing)</strong><br>
+                    <span style="font-size: 13.5px; color: var(--text-secondary);">
+                        • 初审通过后，Pioneer 会邀请申请人参加<strong>一对一视频面试</strong>（需出示学生证 School ID），并在面试环节完成一篇<strong>在线限时监控写作 (Timed Writing Task)</strong>，以核实真实英语思辨与写作水平（整个审核周期约 6–8 周）。
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div style="text-align: center; margin-top: 28px;">
+        <a href="Pioneer_2027_Application_Guide.html" class="back-btn" style="background: var(--accent-blue); color: #fff; padding: 12px 28px; font-size: 15px;">
+            &larr; 返回查看 Michael 的 3 大领域文书与全套答案 (Back to Application Essays)
+        </a>
+    </div>
+</div>
+
+</body>
+</html>
